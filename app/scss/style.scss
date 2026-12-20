@@ -1,0 +1,111 @@
+@use "reset";
+@use "vars";
+@use "fonts";
+@use "global";
+
+@use "../../node_modules/swiper/swiper-bundle.css";
+
+@use "home";
+@use "media";
+@use "hero";
+@use "header";
+@use "poster";
+@use "magic-world";
+@use "tickets";
+@use "locations";
+@use "workshops";
+@use "certificates";
+
+
+/* ========================================
+   UNIFIED SECTION HEADERS
+   TICKETS / LOCATIONS / WORKSHOPS
+======================================== */
+
+.magic-world {
+
+  // EYEBROW
+  .tickets__eyebrow,
+  .locations__eyebrow,
+  .workshops__eyebrow {
+    color: #e5bd70;
+
+    span {
+      color: #fff0c9;
+    }
+  }
+
+  // MAIN TITLES
+  .tickets__heading,
+  .locations__heading,
+  .workshops__title {
+    color: #f5e5c0;
+  }
+
+  // SUBTITLES
+  .tickets__subtitle,
+  .locations__subtitle,
+  .workshops__subtitle {
+    color: #fff0c9;
+  }
+
+  // DECORATIVE LINES
+  .tickets__line,
+  .locations__line,
+  .workshops__line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #e8bd70,
+      #fff0c9,
+      #e8bd70,
+      transparent
+    );
+  }
+
+  // DECORATIVE BIRD
+  .tickets__bird,
+  .locations__bird,
+  .workshops__bird {
+    display: block;
+    flex: 0 0 105px;
+    width: 105px;
+    height: 46px;
+    object-fit: contain;
+  }
+
+}
+
+// TABLET
+@media (max-width: 780px) {
+
+  .magic-world {
+
+    .tickets__bird,
+    .locations__bird,
+    .workshops__bird {
+      flex-basis: 85px;
+      width: 85px;
+      height: 38px;
+    }
+
+  }
+
+}
+
+// MOBILE
+@media (max-width: 480px) {
+
+  .magic-world {
+
+    .tickets__bird,
+    .locations__bird,
+    .workshops__bird {
+      flex-basis: 72px;
+      width: 72px;
+      height: 34px;
+    }
+
+  }
+
+}

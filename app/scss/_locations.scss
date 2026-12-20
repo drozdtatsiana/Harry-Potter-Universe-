@@ -1,0 +1,1184 @@
+
+@use "vars" as *;
+
+// ========================================
+// THEMATIC LOCATIONS
+// ========================================
+
+.locations {
+
+  --gold: #e8bd70;
+  --gold-light: #ffe6a6;
+  --purple: #321641;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  padding: 75px 0 65px;
+  overflow: hidden;
+
+  background-color: #0b1428 !important;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 15, 32, .12),
+      rgba(8, 15, 32, .18)
+    ),
+    url("../images/locations-bg.png") !important;
+
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+
+  // ======================================
+  // GOLDEN SECTION BORDERS
+  // ======================================
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 10;
+    pointer-events: none;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #bd8a42 15%,
+      #ffe8a5 50%,
+      #bd8a42 85%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 8px rgba(232, 189, 112, .6),
+      0 0 18px rgba(232, 189, 112, .25);
+  }
+
+  &::before { top: 0; }
+  &::after { bottom: 0; }
+
+  // ======================================
+  // CONTAINER
+  // ======================================
+
+  > .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 45px;
+  }
+
+  // ======================================
+  // SECTION HEADER
+  // ======================================
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 10px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+
+    span {
+      color: var(--gold);
+      font-size: 15px;
+    }
+  }
+
+  &__heading {
+    width: 100%;
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(36px, 4vw, 50px);
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+
+    color: #f6dfad;
+
+    text-shadow:
+      0 0 12px rgba(232, 189, 112, .2);
+  }
+
+  // ======================================
+  // BIRD + GOLDEN LINES
+  // ======================================
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 380px;
+    margin: 15px auto 5px;
+  }
+
+  &__line {
+    display: block;
+    flex: 1 1 auto;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #bd8a42 25%,
+      #ffe6a6 50%,
+      #bd8a42 75%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 7px rgba(232, 189, 112, .35);
+  }
+
+  &__bird {
+    display: block;
+    flex: 0 0 105px;
+    width: 105px;
+    height: 46px;
+    object-fit: contain;
+
+    filter:
+      drop-shadow(0 0 5px rgba(232, 189, 112, .3));
+  }
+
+  &__subtitle {
+    margin: 8px 0 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    color: #e0e3e7;
+    text-align: center;
+  }
+
+  // ======================================
+  // CAROUSEL
+  // ======================================
+
+  &__carousel {
+    position: relative;
+    width: 100%;
+  }
+
+  &__viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 35px 0;
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    width: max-content;
+    min-width: 100%;
+    padding: 10px 8px;
+
+    transition:
+      transform .85s cubic-bezier(.22, .61, .36, 1);
+  }
+
+  // ======================================
+  // CARD
+  // ======================================
+
+  &__card {
+    position: relative;
+
+    flex: 0 0 300px;
+    width: 300px;
+    height: 390px;
+    min-width: 0;
+
+    perspective: 1800px;
+    perspective-origin: center;
+
+    border: none;
+    outline: none;
+    border-radius: 14px;
+
+    background: transparent;
+    box-shadow: none;
+
+    filter: brightness(.92);
+
+    --frame-x: 16px;
+    --frame-y: 18px;
+
+    transition:
+      flex-basis .7s cubic-bezier(.22, .61, .36, 1),
+      height .7s cubic-bezier(.22, .61, .36, 1),
+      filter .5s ease;
+
+    &.is-active {
+      flex: 0 0 330px;
+      width: 330px;
+      height: 425px;
+
+      filter: brightness(1);
+      z-index: 5;
+
+      --frame-x: 22px;
+      --frame-y: 26px;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+  }
+
+  // ======================================
+  // CARD INNER — 3D
+  // ======================================
+
+  &__card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+
+    transition:
+      transform 1.2s cubic-bezier(.45, .05, .25, 1);
+
+    will-change: transform;
+  }
+
+  &__card.is-flipped &__card-inner {
+    transform: rotateY(180deg);
+  }
+
+  // ======================================
+  // FRONT AND BACK
+  // ======================================
+
+  &__front,
+  &__back {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 100px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  // ======================================
+  // FRONT
+  // ======================================
+
+  &__front {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    transform: rotateY(0deg);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+
+      background-image:
+        url("../images/src/location-card-inactive.png");
+
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+
+      left: 40px;
+      bottom: 18px;
+
+      width: 250px;
+      height: 65%;
+
+      z-index: 2;
+      pointer-events: none;
+
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(8, 10, 24, .18) 30%,
+        rgba(8, 10, 24, .65) 70%,
+        rgba(8, 10, 24, .88) 100%
+      );
+
+      border-radius: 0 0 30px 30px;
+    }
+  }
+
+  &__card.is-active &__front::after {
+    background-image:
+      url("../images/src/location-card-active-ornate.png");
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  // ======================================
+  // IMAGE
+  // ======================================
+
+  &__image {
+    position: absolute;
+
+    top: 55px;
+    left: 42px;
+
+    display: block;
+
+    width: 240px;
+    height: 327px;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 25px;
+
+    filter: brightness(.85) saturate(.85);
+
+    transition:
+      filter .5s ease,
+      transform .7s ease;
+
+    z-index: 1;
+  }
+
+  &__card:not(.is-active) &__image {
+    width: 227px;
+    height: 325px;
+    top: 45px;
+    left: 45px;
+    border-radius: 30px;
+  }
+
+  &__card.is-active &__image {
+    filter: brightness(.92) saturate(.9);
+  }
+
+  @media (hover: hover) {
+    &__card:hover &__image {
+      transform: scale(1.025);
+      filter: brightness(.95) saturate(.95);
+    }
+  }
+
+  // ======================================
+  // FRONT TITLE
+  // ======================================
+
+  &__front-title {
+    position: absolute;
+
+    left: calc(var(--frame-x) + 12px);
+    right: calc(var(--frame-x) + 12px);
+    bottom: calc(var(--frame-y) + 28px);
+
+    z-index: 6;
+
+    margin: 0;
+    padding: 0 6px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.15;
+
+    text-align: center;
+    color: #fff0c9;
+
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, .9);
+  }
+
+  // ======================================
+  // BACK
+  // ======================================
+
+  &__back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+      calc(var(--frame-y) + 42px)
+      calc(var(--frame-x) + 26px);
+
+    transform: rotateY(180deg);
+    overflow: hidden;
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(110, 62, 135, .85),
+        transparent 80%
+      ),
+      linear-gradient(
+        145deg,
+        #4a215d,
+        #251133
+      );
+
+    box-sizing: border-box;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      z-index: 4;
+      pointer-events: none;
+
+      background-image:
+        url("../images/src/location-card-inactive.png");
+
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+  }
+
+  &__card.is-active &__back::after {
+    background-image:
+      url("../images/src/location-card-active-ornate.png");
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  // ======================================
+  // BACK CONTENT
+  // ======================================
+
+  &__back > * {
+    position: relative;
+    z-index: 3;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+
+  &__crest {
+    display: none !important;
+  }
+
+  &__back-label {
+    margin-bottom: 15px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  &__title {
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.12;
+
+    text-align: center;
+    color: #f6dfad;
+
+    overflow-wrap: break-word;
+  }
+
+  &__description {
+    width: 100%;
+    max-width: 220px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+
+    text-align: center;
+    color: #f3e6f1;
+  }
+
+  &__divider {
+    margin-top: 15px;
+
+    color: var(--gold-light);
+    font-size: 20px;
+
+    text-shadow:
+      0 0 10px rgba(232, 189, 112, .6);
+  }
+
+  // ======================================
+  // INACTIVE CARD TEXT
+  // ======================================
+
+  &__card:not(.is-active) {
+
+    .locations__front-title {
+      bottom: 50px;
+      font-size: 1.1em;
+      transform: translateX(6px);
+    }
+
+    .locations__back > * {
+      position: relative;
+      left: 8px;
+      top: -23px;
+    }
+
+    .locations__back-label {
+      font-size: 12px;
+    }
+
+    .locations__title {
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .locations__description {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+  }
+
+  // ACTIVE CARD TEXT
+
+  &__card.is-active {
+
+    .locations__front-title {
+      bottom: 75px;
+
+      font-size: 1.5em;
+      font-weight: 600;
+      line-height: 1.15;
+
+      transform: translate(6px, -5px);
+    }
+  }
+
+  // ======================================
+  // ARROWS
+  // ======================================
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 8;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: #28143b;
+
+    color: var(--gold-light);
+    font-size: 24px;
+
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    transition:
+      background .3s ease,
+      box-shadow .3s ease,
+      opacity .3s ease;
+
+    &:hover:not(:disabled) {
+      background: #603c7b;
+
+      box-shadow:
+        0 0 15px rgba(232, 189, 112, .4);
+    }
+
+    &:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    &--prev { left: -20px; }
+    &--next { right: -20px; }
+  }
+
+  // ======================================
+  // PAGINATION
+  // ======================================
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  &__dot {
+    display: block;
+    flex: 0 0 11px;
+
+    width: 11px;
+    height: 11px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid #d7a9cf;
+    border-radius: 50%;
+
+    background: transparent;
+    cursor: pointer;
+    opacity: 1;
+
+    transition:
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease,
+      transform .3s ease;
+
+    &:hover {
+      border-color: var(--gold-light);
+      transform: scale(1.15);
+    }
+
+    &.is-active {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+
+      box-shadow:
+        0 0 10px rgba(232, 189, 112, .7);
+
+      transform: scale(1.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+  }
+
+  // ======================================
+  // HINT
+  // ======================================
+
+  &__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    margin: 25px 0 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+
+    color: #e5d1e9;
+    text-align: center;
+
+    span {
+      color: var(--gold-light);
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 1200
+// ========================================
+
+@media (max-width: 1200px) {
+  .locations {
+    padding: 65px 0 55px;
+
+    > .container {
+      padding: 0 35px;
+    }
+
+    &__card {
+      flex-basis: 245px;
+      width: 245px;
+      height: 365px;
+
+      --frame-x: 14px;
+      --frame-y: 16px;
+
+      &.is-active {
+        flex-basis: 295px;
+        height: 395px;
+
+        --frame-x: 18px;
+        --frame-y: 22px;
+      }
+    }
+
+    &__back {
+      padding: 60px 35px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 1024
+// ========================================
+
+@media (max-width: 1024px) {
+  .locations {
+
+    > .container {
+      padding: 0 30px;
+    }
+
+    &__bird {
+      flex-basis: 90px;
+      width: 90px;
+      height: 42px;
+    }
+
+    &__decoration {
+      max-width: 340px;
+    }
+
+    &__card {
+      flex-basis: 230px;
+      width: 230px;
+      height: 350px;
+
+      &.is-active {
+        flex-basis: 275px;
+        height: 380px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 780
+// ========================================
+
+@media (max-width: 780px) {
+  .locations {
+    padding: 55px 0 45px;
+
+    > .container {
+      padding: 0 25px;
+    }
+
+    &__header {
+      margin-bottom: 30px;
+    }
+
+    &__heading {
+      font-size: 36px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    &__decoration {
+      max-width: 300px;
+      gap: 12px;
+    }
+
+    &__bird {
+      flex-basis: 85px;
+      width: 85px;
+      height: 38px;
+    }
+
+    &__card {
+      flex-basis: 220px;
+      width: 220px;
+      height: 340px;
+
+      --frame-x: 12px;
+      --frame-y: 14px;
+
+      &.is-active {
+        flex-basis: 260px;
+        height: 370px;
+
+        --frame-x: 16px;
+        --frame-y: 20px;
+      }
+    }
+
+    &__back {
+      padding: 55px 30px;
+    }
+
+    &__title {
+      font-size: 23px;
+    }
+
+    &__description {
+      font-size: 12px;
+    }
+
+    &__arrow {
+      width: 38px;
+      height: 38px;
+      font-size: 20px;
+
+      &--prev { left: -15px; }
+      &--next { right: -15px; }
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 480
+// ========================================
+
+@media (max-width: 480px) {
+  .locations {
+    padding: 45px 0;
+
+    > .container {
+      padding: 0 18px;
+    }
+
+    &__heading {
+      font-size: 29px;
+      line-height: 1.15;
+    }
+
+    &__eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+      gap: 8px;
+    }
+
+    &__decoration {
+      max-width: 245px;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    &__bird {
+      flex-basis: 72px;
+      width: 72px;
+      height: 34px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    &__card {
+      flex-basis: 205px;
+      width: 205px;
+      height: 315px;
+
+      --frame-x: 10px;
+      --frame-y: 12px;
+
+      &.is-active {
+        flex-basis: 230px;
+        height: 340px;
+
+        --frame-x: 14px;
+        --frame-y: 18px;
+      }
+    }
+
+    &__image {
+      top: 45px;
+      left: 28px;
+      width: 175px;
+      height: 255px;
+      max-width: calc(100% - 20px);
+    }
+
+    &__card:not(.is-active) &__image {
+      top: 40px;
+      left: 27px;
+      width: 165px;
+      height: 250px;
+    }
+
+    &__front::before {
+      left: 25px;
+      width: calc(100% - 50px);
+    }
+
+    &__back {
+      padding: 48px 25px;
+    }
+
+    &__title {
+      font-size: 21px;
+    }
+
+    &__description {
+      font-size: 11px;
+      line-height: 1.5;
+      max-width: 180px;
+    }
+
+    &__front-title {
+      font-size: 20px;
+      bottom: calc(var(--frame-y) + 22px);
+    }
+
+    &__arrow {
+      width: 32px;
+      height: 32px;
+
+      &--prev { left: -12px; }
+      &--next { right: -12px; }
+    }
+
+    &__pagination {
+      gap: 9px;
+    }
+
+    &__dot {
+      flex-basis: 9px;
+      width: 9px;
+      height: 9px;
+    }
+
+    &__hint {
+      font-size: 13px;
+      gap: 7px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 360
+// ========================================
+
+@media (max-width: 360px) {
+  .locations {
+
+    > .container {
+      padding: 0 12px;
+    }
+
+    &__heading {
+      font-size: 27px;
+    }
+
+    &__card {
+      flex-basis: 195px;
+      width: 195px;
+      height: 300px;
+
+      &.is-active {
+        flex-basis: 215px;
+        height: 325px;
+      }
+    }
+
+    &__image {
+      left: 25px;
+      width: 165px;
+      height: 245px;
+    }
+
+    &__card:not(.is-active) &__image {
+      left: 25px;
+      width: 155px;
+      height: 240px;
+    }
+
+    &__front-title {
+      font-size: 18px;
+    }
+
+    &__title {
+      font-size: 19px;
+    }
+
+    &__description {
+      font-size: 10px;
+    }
+
+    &__arrow {
+      width: 29px;
+      height: 29px;
+      font-size: 17px;
+    }
+  }
+}
+
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .locations,
+  .locations * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ========================================
+// FIX — STABLE LOCATION CAROUSEL
+// Убираем скачки изображений при переключении
+// ========================================
+
+.locations {
+
+  // Размер карточки всегда одинаковый
+  &__card {
+    flex: 0 0 300px !important;
+
+    width: 300px !important;
+    height: 390px !important;
+
+    transition:
+      filter .5s ease !important;
+
+    // Одинаковая зона изображения
+    --frame-x: 16px;
+    --frame-y: 18px;
+  }
+
+  // Активная карточка не меняет размеры
+  &__card.is-active {
+    flex: 0 0 300px !important;
+
+    width: 300px !important;
+    height: 390px !important;
+
+    --frame-x: 16px;
+    --frame-y: 18px;
+
+    filter: brightness(1);
+    z-index: 5;
+  }
+
+  // Фотография сохраняет положение
+  &__image {
+    top: 45px !important;
+    left: 36px !important;
+
+    width: 228px !important;
+    height: 325px !important;
+
+    max-width: none !important;
+
+    object-fit: cover;
+
+    transition:
+      filter .5s ease !important;
+  }
+
+  // Убираем отдельные размеры неактивных фото
+  &__card:not(.is-active) &__image {
+    top: 45px !important;
+    left: 36px !important;
+
+    width: 228px !important;
+    height: 325px !important;
+  }
+
+  // Активная фотография не смещается
+  &__card.is-active &__image {
+    top: 45px !important;
+    left: 36px !important;
+
+    width: 228px !important;
+    height: 325px !important;
+  }
+
+  // Плавное перемещение слайдера
+  &__track {
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  &__card-inner {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+}

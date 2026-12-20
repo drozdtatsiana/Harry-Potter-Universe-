@@ -1,0 +1,26 @@
+# System files
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.sublime*
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.*
+*.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+app/css/*
+app/*.html
+app/js/main.min.js
