@@ -1,0 +1,1843 @@
+/* ========================================
+   REVIEWS — ПИСЬМА ИЗ МИРА МАГИИ
+======================================== */
+
+.reviews {
+  --gold: #e8bd70;
+  --gold-light: #ffe6a6;
+  --cream: #f6dfad;
+  --dark: #101626;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  padding: 80px 0 85px;
+
+  background-color: #101626;
+  background-image:
+    linear-gradient(
+      rgba(16, 22, 38, 0.45),
+      rgba(16, 22, 38, 0.45)
+    ),
+    url("../images/reviews-bg.webp");
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  font-family: "Manrope", sans-serif;
+  color: var(--cream);
+  scroll-margin-top: 100px;
+
+  /* GOLD SECTION BORDERS */
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #98703b 15%,
+      #e8bd70 35%,
+      #ffe6a6 50%,
+      #e8bd70 65%,
+      #98703b 85%,
+      transparent 100%
+    );
+
+    box-shadow: 0 0 12px rgba(232, 189, 112, 0.3);
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  /* CONTAINER */
+
+  .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* SECTION HEADER */
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0 auto 35px;
+    text-align: center;
+  }
+
+  &__heading {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #f6dfad;
+    text-shadow: 0 0 18px rgba(232, 189, 112, 0.15);
+  }
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 380px;
+    margin: 15px auto 5px;
+  }
+
+  &__bird {
+    display: block;
+    flex: 0 0 100px;
+    width: 100px !important;
+    min-width: 100px;
+    max-width: 100px !important;
+    height: 46px !important;
+  }
+
+  &__line {
+    display: block;
+    flex: 1;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #e8bd70,
+      transparent
+    );
+  }
+
+  &__subtitle {
+    max-width: 850px;
+    margin: 12px auto 0;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #f6dfad;
+  }
+
+  /* ========================================
+     SLIDER
+  ======================================== */
+
+  &__slider-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1260px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 0 45px;
+    box-sizing: border-box;
+  }
+
+  &__slider {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 35px 0 30px;
+    overflow: hidden;
+
+    .swiper-wrapper {
+      align-items: center;
+    }
+  }
+
+  /* REVIEW CARDS */
+
+  &__slider &__card {
+    position: relative;
+    display: block;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    overflow: visible;
+    opacity: 0.75;
+    z-index: 1;
+
+    transition: opacity 0.7s ease;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    &.swiper-slide-prev {
+      opacity: 0.85;
+
+      .reviews__letter {
+        transform: scale(0.88) rotate(-3deg);
+      }
+    }
+
+    &.swiper-slide-next {
+      opacity: 0.85;
+
+      .reviews__letter {
+        transform: scale(0.88) rotate(3deg);
+      }
+    }
+
+    &.swiper-slide-active {
+      opacity: 1;
+      z-index: 3;
+
+      .reviews__letter {
+        transform: scale(1);
+      }
+
+      .reviews__letter::before {
+        filter:
+          brightness(1.05)
+          drop-shadow(0 0 5px #ffda80)
+          drop-shadow(0 0 12px #ffac35);
+      }
+    }
+  }
+
+  /* ========================================
+     MAGIC PARCHMENT
+  ======================================== */
+
+  &__letter {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    padding: 17% 15% 28%;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    text-align: center;
+    color: #382414;
+
+    transform: scale(0.84);
+    transition: transform 0.7s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background-image:
+        url("../images/reviews-letter-active.png");
+
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+
+      filter:
+        brightness(0.85)
+        saturate(0.8);
+
+      transition: filter 0.7s ease;
+
+      z-index: -1;
+      pointer-events: none;
+    }
+  }
+
+  /* STARS AND QUOTE */
+
+  &__rating {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  &__quote {
+    position: absolute;
+    top: -10px;
+    left: -4%;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 54px;
+    font-weight: 700;
+    line-height: 1;
+
+    color: #78451b;
+  }
+
+  &__stars {
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    color: #b78120;
+
+    text-shadow:
+      0 1px 0 rgba(128, 80, 12, 0.4),
+      0 0 5px rgba(255, 202, 67, 0.5);
+  }
+
+  /* REVIEW TEXT */
+
+  &__text {
+    width: 100%;
+    margin: 0 0 12px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(12px, 1.05vw, 16px);
+    font-weight: 500;
+    line-height: 1.5;
+
+    color: #382414;
+    overflow-wrap: break-word;
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    width: 85%;
+    margin: 0 auto 8px;
+
+    font-size: 14px;
+    color: #986025;
+
+    span {
+      flex: 1;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #986025
+      );
+
+      &:last-child {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &__author {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #382414;
+  }
+
+  &__date {
+    margin-top: 4px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    color: #76512c;
+  }
+
+  /* ========================================
+     NAVIGATION
+  ======================================== */
+
+  &__prev,
+  &__next {
+    position: absolute;
+    top: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+
+    border: 1px solid #e8bd70;
+    border-radius: 50%;
+    background: rgba(25, 16, 40, 0.85);
+
+    color: #ffe6a6;
+    transform: translateY(-50%);
+
+    box-shadow:
+      0 0 8px rgba(232, 189, 112, 0.6),
+      0 0 20px rgba(255, 157, 36, 0.3),
+      inset 0 0 10px rgba(232, 189, 112, 0.2);
+
+    cursor: pointer;
+    z-index: 5;
+
+    transition:
+      background 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    &:hover {
+      transform: translateY(-50%) scale(1.08);
+      background: rgba(100, 54, 65, 0.8);
+
+      box-shadow:
+        0 0 12px #ffce75,
+        0 0 25px rgba(255, 157, 36, 0.6);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffe6a6;
+      outline-offset: 5px;
+    }
+
+    &.swiper-button-disabled {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+  }
+
+  &__prev {
+    left: 0;
+  }
+
+  &__next {
+    right: 0;
+  }
+
+  /* PAGINATION */
+
+  &__pagination {
+    position: static;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 10px;
+
+    .swiper-pagination-bullet {
+      width: 10px;
+      height: 10px;
+      margin: 0 !important;
+
+      border: 1px solid #e8bd70;
+      border-radius: 50%;
+      background: transparent;
+
+      opacity: 1;
+
+      transition:
+        width 0.4s ease,
+        background 0.4s ease,
+        box-shadow 0.4s ease;
+
+      &-active {
+        width: 32px;
+        border-radius: 20px;
+        background: #e8bd70;
+
+        box-shadow:
+          0 0 6px #ffe6a6,
+          0 0 15px rgba(232, 189, 112, 0.7);
+      }
+    }
+  }
+
+  /* ========================================
+     BOTTOM CONTENT
+  ======================================== */
+
+  &__bottom {
+    position: relative;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  &__invite {
+    margin: 0 0 24px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #f6dfad;
+    text-shadow: 0 0 12px rgba(232, 189, 112, 0.25);
+  }
+
+  /* GOLD BUTTON */
+
+  &__btn,
+  &__button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    min-width: 280px;
+    min-height: 60px;
+    padding: 14px 30px;
+
+    border: 1px solid #ffe6a6;
+    border-radius: 40px;
+
+    background: linear-gradient(
+      110deg,
+      #fff0c8 0%,
+      #e8bd70 48%,
+      #f6dfad 100%
+    );
+
+    box-shadow:
+      0 0 15px rgba(232, 189, 112, 0.45),
+      0 0 35px rgba(232, 189, 112, 0.15),
+      inset 0 0 12px rgba(255, 255, 255, 0.3);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #321641;
+    cursor: pointer;
+
+    transition:
+      transform 0.4s ease,
+      box-shadow 0.4s ease;
+
+    svg {
+      display: block;
+      width: 25px;
+      height: 25px;
+    }
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      top: -50%;
+      left: -100%;
+
+      width: 45%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+      );
+
+      transform: skewX(-25deg);
+      pointer-events: none;
+
+      animation:
+        reviews-button-shine
+        6s ease-in-out infinite;
+    }
+
+    &:not(:disabled):hover {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 25px rgba(232, 189, 112, 0.7),
+        0 0 50px rgba(232, 189, 112, 0.35),
+        inset 0 0 15px rgba(255, 255, 255, 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffe6a6;
+      outline-offset: 5px;
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  /* ========================================
+     MAGIC PARTICLES
+  ======================================== */
+
+  &__particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &__particle {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+    background: #fff4cf;
+
+    box-shadow:
+      0 0 4px #fff4cf,
+      0 0 8px #ffd478,
+      0 0 14px #ffb83d,
+      0 0 22px rgba(255, 157, 30, 0.7);
+
+    opacity: 0;
+    pointer-events: none;
+
+    animation:
+      reviews-magic-particle
+      var(--duration)
+      ease-in-out
+      var(--delay)
+      infinite;
+
+    &--star {
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+
+      &::before,
+      &::after {
+        content: "";
+
+        position: absolute;
+        top: 50%;
+        left: 50%;
+
+        background: #fff4cf;
+        border-radius: 50%;
+
+        transform: translate(-50%, -50%);
+
+        box-shadow:
+          0 0 5px #ffe6a6,
+          0 0 10px #ffb83d,
+          0 0 20px #ff9d24;
+      }
+
+      &::before {
+        width: 1.5px;
+        height: 12px;
+      }
+
+      &::after {
+        width: 12px;
+        height: 1.5px;
+      }
+    }
+  }
+}
+
+/* ========================================
+   BACKGROUND FIX
+======================================== */
+
+section.reviews {
+  background-color: #101626 !important;
+
+  background-image:
+    linear-gradient(
+      rgba(16, 22, 38, 0.45),
+      rgba(16, 22, 38, 0.45)
+    ),
+    url("../images/reviews-bg.webp") !important;
+
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+/* ========================================
+   MAGIC PARTICLES ANIMATION
+======================================== */
+
+@keyframes reviews-magic-particle {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 15px, 0) scale(0.3);
+  }
+
+  25% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate3d(var(--move-x), -15px, 0)
+      scale(1.3);
+  }
+
+  75% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(var(--move-x), -60px, 0)
+      scale(0.2);
+  }
+}
+
+/* ========================================
+   BUTTON SHINE
+======================================== */
+
+@keyframes reviews-button-shine {
+  0%,
+  65% {
+    left: -100%;
+  }
+
+  85%,
+  100% {
+    left: 150%;
+  }
+}
+
+/* ========================================
+   REVIEW DIALOG — MAGIC LETTER
+======================================== */
+
+.review-dialog {
+  position: fixed;
+  inset: 0;
+
+  width: min(760px, calc(100% - 24px));
+  max-width: 760px;
+
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+
+  box-sizing: border-box;
+
+  margin: auto;
+  padding: 0;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  font-family: "Manrope", sans-serif;
+  color: #543313;
+
+  /* HIDE SCROLLBAR */
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    display: block;
+
+    animation:
+      review-dialog-appear
+      0.45s ease both;
+  }
+
+  &::before,
+  &::after {
+    display: none;
+  }
+
+  &::backdrop {
+    background: rgba(8, 10, 25, 0.85);
+    backdrop-filter: blur(7px);
+  }
+
+  /* ========================================
+     ORIGINAL MAGIC PARCHMENT
+  ======================================== */
+
+  &__paper {
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    /* SPACE FOR WINGED EMBLEM */
+
+    padding: 180px 110px 125px;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      display: block;
+
+      background-image:
+        url("../images/reviews-modal-bg.png");
+
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+
+      border: none;
+      border-radius: 0;
+      filter: none;
+
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    &:has(.review-dialog__status:not(:empty)) {
+      .review-dialog__note {
+        display: none;
+      }
+    }
+  }
+
+  /* ========================================
+     CLOSE BUTTON
+  ======================================== */
+
+  &__close {
+    position: absolute;
+
+    top: 24px;
+    right: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    border: 1px solid #e8bd70;
+    border-radius: 50%;
+    background: #211a35;
+
+    color: #ffe6a6;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 10;
+
+    box-shadow: 0 0 10px rgba(232, 189, 112, 0.5);
+
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      background: #49305e;
+      transform: rotate(90deg);
+
+      box-shadow:
+        0 0 20px rgba(232, 189, 112, 0.8);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #e8bd70;
+      outline-offset: 4px;
+    }
+  }
+
+  /* ========================================
+     MODAL HEADER
+  ======================================== */
+
+  &__emblem {
+    display: none;
+  }
+
+  &__title {
+    width: 100%;
+
+    margin: 0 0 8px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.1;
+
+    text-align: center;
+    color: #543313;
+  }
+
+  &__subtitle {
+    max-width: 440px;
+    margin: 0 auto;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+    color: #75502b;
+  }
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    max-width: 230px;
+
+    margin: 8px auto 12px;
+
+    font-size: 18px;
+    line-height: 1;
+
+    color: #985b20;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #985b20,
+        transparent
+      );
+    }
+  }
+
+  /* ========================================
+     FORM
+  ======================================== */
+
+  &__form {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+
+    z-index: 2;
+
+    > label,
+    legend {
+      display: block;
+      margin: 0;
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.2;
+
+      color: #543313;
+    }
+
+    > input,
+    > textarea {
+      display: block;
+
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+
+      box-sizing: border-box;
+
+      margin: 0;
+      padding: 8px 14px;
+
+      border: 1px solid rgba(139, 86, 31, 0.5);
+      border-radius: 8px;
+
+      background: rgba(255, 247, 215, 0.85);
+
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+
+      color: #543313;
+      outline: none;
+
+      box-shadow:
+        inset 0 2px 6px rgba(122, 70, 20, 0.06);
+
+      transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+      &::placeholder {
+        color: #80613d;
+      }
+
+      &:focus {
+        border-color: #b98538;
+
+        box-shadow:
+          0 0 0 3px rgba(185, 133, 56, 0.15);
+      }
+    }
+
+    > input {
+      min-height: 40px;
+    }
+
+    > textarea {
+      height: 80px;
+      min-height: 80px;
+      max-height: 80px;
+
+      resize: none;
+    }
+  }
+
+  /* ========================================
+     STAR RATING
+  ======================================== */
+
+  &__rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    margin: 4px 0;
+    padding: 0;
+
+    border: none;
+
+    legend {
+      float: left;
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  &__stars {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 5px;
+
+    input {
+      position: absolute;
+
+      width: 1px;
+      height: 1px;
+
+      margin: 0;
+      padding: 0;
+
+      opacity: 0;
+    }
+
+    label {
+      display: block;
+      margin: 0;
+
+      font-size: 28px;
+      line-height: 1.2;
+
+      color: rgba(138, 79, 24, 0.25);
+      cursor: pointer;
+
+      transition:
+        color 0.25s ease,
+        transform 0.25s ease,
+        text-shadow 0.25s ease;
+    }
+
+    input:checked ~ label {
+      color: #b87513;
+
+      text-shadow:
+        0 0 8px rgba(255, 188, 50, 0.6);
+    }
+
+    &:has(label:hover) label {
+      color: rgba(138, 79, 24, 0.25);
+      text-shadow: none;
+    }
+
+    label:hover,
+    label:hover ~ label {
+      color: #d28a16;
+
+      text-shadow:
+        0 0 10px rgba(255, 188, 50, 0.8);
+    }
+
+    label:hover {
+      transform: scale(1.12);
+    }
+
+    input:focus-visible + label {
+      outline: 2px solid #8d4817;
+      outline-offset: 3px;
+    }
+  }
+
+  /* ========================================
+     CHARACTER COUNTER
+  ======================================== */
+
+  &__counter {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+
+    width: 100%;
+
+    margin: -2px 0 2px;
+    padding: 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    color: #75502b;
+
+    #visitor-counter {
+      display: inline;
+      width: auto;
+
+      margin: 0;
+      padding: 0;
+
+      font: inherit;
+      color: inherit;
+    }
+  }
+
+  /* ========================================
+     SUBMIT BUTTON
+  ======================================== */
+
+  &__submit {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+
+    width: auto;
+    min-width: 220px;
+    min-height: 44px;
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 4px auto 0;
+    padding: 10px 25px;
+
+    border: 1px solid #b98538;
+    border-radius: 50px;
+
+    background: linear-gradient(
+      110deg,
+      #d8a64e 0%,
+      #fff0c4 50%,
+      #e8bd70 100%
+    );
+
+    font-family: "Manrope", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #543313;
+    cursor: pointer;
+
+    box-shadow:
+      0 4px 14px rgba(139, 86, 31, 0.2),
+      0 0 15px rgba(255, 185, 60, 0.3);
+
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:not(:disabled):hover {
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 5px 20px rgba(139, 86, 31, 0.35),
+        0 0 20px rgba(255, 185, 60, 0.5);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #8d4817;
+      outline-offset: 4px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+      transform: none;
+    }
+  }
+
+  /* ========================================
+     STATUS MESSAGE
+  ======================================== */
+
+  &__status {
+    position: relative;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    margin: 6px 0 0;
+    padding: 10px 14px;
+
+    border: 1px solid rgba(139, 86, 31, 0.35);
+    border-radius: 8px;
+
+    background: #fff3d4;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    color: #543313;
+    z-index: 3;
+
+    &:empty {
+      display: none;
+    }
+
+    &.is-success,
+    &--success {
+      background: #f5efd2;
+      border-color: #8d9d65;
+      color: #3e6036;
+    }
+
+    &.is-error,
+    &--error {
+      background: #fbe0d5;
+      border-color: #b76b55;
+      color: #963c30;
+    }
+  }
+
+  /* ========================================
+     MODERATION NOTE
+  ======================================== */
+
+  &__note {
+    margin: 6px 0 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    text-align: center;
+    color: #75502b;
+  }
+}
+
+/* ========================================
+   MODAL ANIMATION
+======================================== */
+
+@keyframes review-dialog-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.review-dialog-open {
+  overflow: hidden;
+}
+
+/* ========================================
+   RESPONSIVE — 1200px
+======================================== */
+
+@media (max-width: 1200px) {
+  .reviews {
+    padding: 70px 0;
+
+    .container {
+      padding: 0 35px;
+    }
+
+    &__slider-wrapper {
+      padding: 0 35px;
+    }
+
+    &__stars {
+      font-size: 22px;
+    }
+
+    &__author {
+      font-size: 18px;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE — 1024px
+======================================== */
+
+@media (max-width: 1024px) {
+  .reviews {
+    &__prev,
+    &__next {
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+    }
+
+    &__text {
+      font-size: 13px;
+    }
+
+    &__quote {
+      font-size: 45px;
+    }
+
+    &__stars {
+      font-size: 22px;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE — 768px
+======================================== */
+
+@media (max-width: 768px) {
+  .reviews {
+    padding: 55px 0;
+
+    .container {
+      padding: 0 20px;
+    }
+
+    &__header {
+      margin-bottom: 25px;
+    }
+
+    &__heading {
+      font-size: 40px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+    }
+
+    &__decoration {
+      max-width: 300px;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE — MOBILE SLIDER
+======================================== */
+
+@media (max-width: 767px) {
+  .reviews {
+    &__slider-wrapper {
+      max-width: 440px;
+      padding: 0 10px;
+    }
+
+    &__slider {
+      padding: 20px 0 25px;
+    }
+
+    &__letter {
+      padding: 17% 15% 28%;
+    }
+
+    &__rating {
+      margin-bottom: 8px;
+    }
+
+    &__quote {
+      top: -7px;
+      font-size: 40px;
+    }
+
+    &__stars {
+      font-size: 21px;
+      letter-spacing: 2px;
+    }
+
+    &__text {
+      margin-bottom: 8px;
+      font-size: clamp(11px, 3.2vw, 15px);
+      line-height: 1.4;
+    }
+
+    &__divider {
+      margin-bottom: 5px;
+    }
+
+    &__author {
+      font-size: 18px;
+    }
+
+    &__date {
+      font-size: 11px;
+    }
+
+    &__prev,
+    &__next {
+      width: 34px;
+      height: 34px;
+      padding: 7px;
+    }
+
+    &__prev {
+      left: -5px;
+    }
+
+    &__next {
+      right: -5px;
+    }
+
+    &__pagination {
+      margin-top: 0;
+    }
+
+    &__bottom {
+      margin-top: 25px;
+    }
+
+    &__invite {
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    &__btn,
+    &__button {
+      min-width: 0;
+      max-width: 100%;
+      min-height: 54px;
+
+      padding: 12px 25px;
+
+      font-size: 16px;
+    }
+  }
+
+  /* ========================================
+     MODAL — TABLET
+  ======================================== */
+
+  .review-dialog {
+    width: calc(100% - 20px);
+    padding: 0;
+
+    &__paper {
+      padding: 155px 13% 20%;
+    }
+
+    &__close {
+      top: 16px;
+      right: 16px;
+    }
+
+    &__title {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 12px;
+    }
+  }
+}
+
+/* ========================================
+   RESPONSIVE — 480px
+======================================== */
+
+@media (max-width: 480px) {
+  .reviews {
+    padding: 45px 0;
+
+    .container {
+      padding: 0 16px;
+    }
+
+    &__heading {
+      font-size: 34px;
+    }
+
+    &__invite {
+      font-size: 20px;
+    }
+
+    &__stars {
+      font-size: 18px;
+    }
+
+    &__quote {
+      font-size: 34px;
+    }
+
+    &__author {
+      font-size: 16px;
+    }
+
+    &__btn,
+    &__button {
+      min-height: 52px;
+      font-size: 14px;
+    }
+  }
+
+  /* ========================================
+     MODAL — MOBILE
+  ======================================== */
+
+  .review-dialog {
+    width: calc(100% - 12px);
+
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+
+    padding: 0;
+
+    &__paper {
+      padding: 135px 12% 25%;
+    }
+
+    &__close {
+      top: 12px;
+      right: 12px;
+
+      width: 30px;
+      height: 30px;
+
+      font-size: 21px;
+    }
+
+    &__title {
+      font-size: 26px;
+    }
+
+    &__subtitle {
+      font-size: 12px;
+    }
+
+    &__decoration {
+      margin: 8px auto 10px;
+    }
+
+    &__form {
+      gap: 6px;
+
+      > label,
+      legend {
+        font-size: 19px;
+      }
+
+      > input,
+      > textarea {
+        font-size: 16px;
+        padding: 8px 10px;
+      }
+
+      > textarea {
+        height: 80px;
+        min-height: 80px;
+        max-height: 80px;
+      }
+    }
+
+    &__rating {
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+
+      margin: 2px 0;
+
+      legend {
+        float: none;
+        margin: 0 auto;
+        text-align: center;
+      }
+    }
+
+    &__stars {
+      gap: 5px;
+
+      label {
+        font-size: 26px;
+      }
+    }
+
+    &__submit {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+
+      padding: 10px 12px;
+
+      font-size: 13px;
+    }
+
+    &__status {
+      padding: 8px;
+      font-size: 11px;
+    }
+
+    &__note {
+      font-size: 11px;
+    }
+  }
+}
+
+/* ========================================
+   SMALL SCREEN HEIGHT
+======================================== */
+
+@media (max-height: 850px) and (min-width: 768px) {
+  .review-dialog {
+    max-width: 700px;
+
+    &__paper {
+      padding: 155px 100px 110px;
+    }
+
+    &__title {
+      font-size: 32px;
+    }
+
+    &__decoration {
+      margin: 6px auto 8px;
+    }
+
+    &__form {
+      gap: 5px;
+
+      > textarea {
+        height: 75px;
+        min-height: 75px;
+        max-height: 75px;
+      }
+    }
+
+    &__note {
+      margin-top: 4px;
+    }
+  }
+}
+
+/* ========================================
+   VERY SMALL SCREEN HEIGHT
+======================================== */
+
+@media (max-height: 760px) and (min-width: 768px) {
+  .review-dialog {
+    max-width: 650px;
+
+    &__paper {
+      padding: 145px 90px 100px;
+    }
+
+    &__title {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 12px;
+    }
+
+    &__decoration {
+      margin: 6px auto 8px;
+    }
+
+    &__form {
+      gap: 4px;
+
+      > label,
+      legend {
+        font-size: 19px;
+      }
+
+      > input {
+        min-height: 36px;
+      }
+
+      > textarea {
+        height: 65px;
+        min-height: 65px;
+        max-height: 65px;
+      }
+    }
+
+    &__stars {
+      label {
+        font-size: 25px;
+      }
+    }
+
+    &__submit {
+      min-height: 40px;
+      padding: 8px 20px;
+    }
+
+    &__note {
+      margin-top: 4px;
+    }
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews {
+    &__particle,
+    &__btn::before,
+    &__button::before {
+      animation: none;
+    }
+
+    &__particle {
+      opacity: 0.35;
+    }
+
+    &__card,
+    &__letter,
+    &__letter::before,
+    &__prev,
+    &__next,
+    &__btn,
+    &__button {
+      transition: none;
+    }
+  }
+
+  .review-dialog,
+  .review-dialog * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

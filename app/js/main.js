@@ -621,3 +621,639 @@ if (document.readyState === 'loading') {
   initCertificatesParticles();
 
 }
+
+
+// =====================================
+// REVIEWS SLIDER
+// =====================================
+
+function initReviewsSlider() {
+  const section = document.querySelector('.reviews');
+
+  if (!section) return;
+
+  const slider = section.querySelector('.reviews__slider');
+
+  if (!slider || typeof Swiper === 'undefined') return;
+
+  if (slider.swiper) return;
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  new Swiper(slider, {
+
+    // Основные настройки
+
+    slidesPerView: 1,
+    slidesPerGroup: 1,
+
+    centeredSlides: true,
+    initialSlide: 1,
+
+    loop: false,
+    rewind: true,
+
+    spaceBetween: 15,
+
+    speed: reducedMotion ? 0 : 800,
+
+    grabCursor: true,
+    slideToClickedSlide: true,
+    watchSlidesProgress: true,
+
+    observer: true,
+    observeParents: true,
+
+    // Стрелки
+
+    navigation: {
+      nextEl: section.querySelector('.reviews__next'),
+      prevEl: section.querySelector('.reviews__prev'),
+    },
+
+    // Пагинация
+
+    pagination: {
+      el: section.querySelector('.reviews__pagination'),
+      clickable: true,
+    },
+
+    // Управление клавиатурой
+
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true,
+    },
+
+    // Адаптивность
+
+    breakpoints: {
+
+      320: {
+        slidesPerView: 1,
+        spaceBetween: 15,
+      },
+
+      768: {
+        slidesPerView: 1.8,
+        spaceBetween: 5,
+      },
+
+      1024: {
+        slidesPerView: 3,
+        spaceBetween: 0,
+      },
+
+      1280: {
+        slidesPerView: 3,
+        spaceBetween: -15,
+      },
+
+    },
+
+  });
+}
+
+// =====================================
+// REVIEWS MAGIC PARTICLES
+// =====================================
+
+function initReviewsParticles() {
+  const container = document.querySelector(
+    '.reviews__particles'
+  );
+
+  if (!container) return;
+
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+  const isMobile = window.innerWidth < 768;
+
+  const count = reducedMotion
+    ? 30
+    : isMobile
+      ? 65
+      : 160;
+
+  const fragment = document.createDocumentFragment();
+
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement('span');
+
+    particle.classList.add('reviews__particle');
+
+    const isStar = Math.random() < 0.12;
+
+    if (isStar) {
+      particle.classList.add('reviews__particle--star');
+    }
+
+    const size = isStar
+      ? 5 + Math.random() * 5
+      : 1 + Math.random() * 3;
+
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+
+    const duration = 4 + Math.random() * 7;
+    const delay = -Math.random() * 10;
+
+    const moveX = -40 + Math.random() * 80;
+
+    particle.style.setProperty('--x', `${x}%`);
+    particle.style.setProperty('--y', `${y}%`);
+    particle.style.setProperty('--size', `${size}px`);
+
+    particle.style.setProperty(
+      '--duration',
+      `${duration}s`
+    );
+
+    particle.style.setProperty(
+      '--delay',
+      `${delay}s`
+    );
+
+    particle.style.setProperty(
+      '--move-x',
+      `${moveX}px`
+    );
+
+    fragment.appendChild(particle);
+  }
+
+  container.replaceChildren(fragment);
+}
+
+
+
+
+
+// =====================================
+// SUPABASE — REVIEWS DATABASE
+// =====================================
+
+const REVIEWS_SUPABASE_URL =
+  'https://ocgcgtcujvqygmqapcqz.supabase.co';
+
+const REVIEWS_SUPABASE_KEY =
+  'sb_publishable_b4A-BMjdb5Ad03oEsHcaSw_lP1qu2Vx';
+
+const REVIEWS_API =
+  `${REVIEWS_SUPABASE_URL}/rest/v1/reviews`;
+
+// =====================================
+// SUPABASE REQUEST
+// =====================================
+
+async function reviewsRequest(query = '', options = {}) {
+
+  const response = await fetch(
+    `${REVIEWS_API}${query}`,
+    {
+      ...options,
+
+      headers: {
+        apikey: REVIEWS_SUPABASE_KEY,
+
+        'Content-Type': 'application/json',
+
+        ...options.headers,
+      },
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error(await response.text());
+  }
+
+  const text = await response.text();
+
+  return text ? JSON.parse(text) : null;
+}
+
+
+// =====================================
+// REVIEW DIALOG
+// =====================================
+
+function initReviewsModal() {
+
+  const modal = document.querySelector(
+    '#review-dialog'
+  );
+
+  const openButton = document.querySelector(
+    '[data-review-open]'
+  );
+
+  if (!modal || !openButton) return;
+
+  if (modal.dataset.initialized) return;
+
+  const closeButton = modal.querySelector(
+    '.review-dialog__close'
+  );
+
+  const form = modal.querySelector(
+    '#review-form'
+  );
+
+  const message = modal.querySelector(
+    '#visitor-message'
+  );
+
+  const counter = modal.querySelector(
+    '#visitor-counter'
+  );
+
+  const status = modal.querySelector(
+    '.review-dialog__status'
+  );
+
+  const submitButton = form?.querySelector(
+    '[type="submit"]'
+  );
+
+  if (
+    !closeButton ||
+    !form ||
+    !message ||
+    !counter ||
+    !status ||
+    !submitButton
+  ) return;
+
+  modal.dataset.initialized = 'true';
+
+  openButton.disabled = false;
+
+
+  // OPEN MODAL
+
+  openButton.addEventListener('click', (event) => {
+
+    event.preventDefault();
+
+    if (modal.open) return;
+
+    modal.showModal();
+
+    document.body.classList.add(
+      'review-dialog-open'
+    );
+
+  });
+
+
+  // CLOSE MODAL
+
+  closeButton.addEventListener('click', () => {
+
+    modal.close();
+
+  });
+
+  modal.addEventListener('close', () => {
+
+    document.body.classList.remove(
+      'review-dialog-open'
+    );
+
+    openButton.focus();
+
+  });
+
+
+  // CLOSE ON BACKDROP CLICK
+
+  modal.addEventListener('click', (event) => {
+
+    if (event.target !== modal) return;
+
+    const rect = modal.getBoundingClientRect();
+
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (outside) {
+      modal.close();
+    }
+
+  });
+
+
+  // CHARACTER COUNTER
+
+  message.addEventListener('input', () => {
+
+    counter.textContent = message.value.length;
+
+  });
+
+
+  // SUBMIT REVIEW
+
+  form.addEventListener('submit', async (event) => {
+
+    event.preventDefault();
+
+    if (submitButton.disabled) return;
+
+    const formData = new FormData(form);
+
+    const review = {
+
+      name: String(
+        formData.get('name') || ''
+      ).trim(),
+
+      rating: Number(
+        formData.get('rating')
+      ),
+
+      message: String(
+        formData.get('message') || ''
+      ).trim(),
+
+    };
+
+    status.textContent = '';
+
+    status.classList.remove('is-error');
+
+
+    // VALIDATION
+
+    if (
+      review.name.length < 2 ||
+      review.name.length > 60 ||
+      review.message.length < 10 ||
+      review.message.length > 500 ||
+      !Number.isInteger(review.rating) ||
+      review.rating < 1 ||
+      review.rating > 5
+    ) {
+
+      status.textContent =
+        'Пожалуйста, проверьте заполнение полей.';
+
+      status.classList.add('is-error');
+
+      return;
+    }
+
+
+    // LOADING STATE
+
+    submitButton.disabled = true;
+
+    submitButton.textContent =
+      'Сова доставляет письмо...';
+
+
+    // SEND TO SUPABASE
+
+    try {
+
+      await reviewsRequest('', {
+
+        method: 'POST',
+
+        headers: {
+          Prefer: 'return=minimal',
+        },
+
+        body: JSON.stringify(review),
+
+      });
+
+
+      // SUCCESS
+
+      form.reset();
+
+      counter.textContent = '0';
+
+      status.textContent =
+        'Ваше письмо доставлено! ' +
+        'Спасибо за волшебную историю. ' +
+        'Отзыв появится после модерации.';
+
+    } catch (error) {
+
+      console.error(
+        'Review submit error:',
+        error
+      );
+
+      status.textContent =
+        'Не удалось отправить письмо. ' +
+        'Попробуйте ещё раз немного позже.';
+
+      status.classList.add('is-error');
+
+    } finally {
+
+      submitButton.disabled = false;
+
+      submitButton.textContent =
+        'Отправить письмо ✦';
+
+    }
+
+  });
+
+}
+
+
+// =====================================
+// CREATE REVIEW CARD
+// =====================================
+
+function createReviewCard(review) {
+
+  const card = document.createElement('article');
+
+  card.className =
+    'reviews__card swiper-slide';
+
+  card.innerHTML = `
+    <div class="reviews__letter">
+
+      <div class="reviews__rating">
+
+        <span class="reviews__quote"
+              aria-hidden="true">“</span>
+
+        <span class="reviews__stars"></span>
+
+      </div>
+
+      <p class="reviews__text"></p>
+
+      <div class="reviews__divider"
+           aria-hidden="true">
+
+        <span></span>
+        ✦
+        <span></span>
+
+      </div>
+
+      <div class="reviews__author"></div>
+
+      <div class="reviews__date"></div>
+
+    </div>
+  `;
+
+  const rating = Math.min(
+    5,
+    Math.max(
+      1,
+      Math.round(Number(review.rating) || 1)
+    )
+  );
+
+  const stars = card.querySelector(
+    '.reviews__stars'
+  );
+
+  stars.textContent =
+    '★'.repeat(rating) +
+    '☆'.repeat(5 - rating);
+
+  stars.setAttribute(
+    'aria-label',
+    `Оценка ${rating} из 5`
+  );
+
+  card.querySelector(
+    '.reviews__text'
+  ).textContent = review.message;
+
+  card.querySelector(
+    '.reviews__author'
+  ).textContent = review.name;
+
+  card.querySelector(
+    '.reviews__date'
+  ).textContent = new Date(
+    review.created_at
+  ).toLocaleDateString('ru-RU', {
+
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+
+  });
+
+  return card;
+
+}
+
+
+// =====================================
+// LOAD APPROVED REVIEWS
+// =====================================
+
+async function loadApprovedReviews() {
+
+  const slider = document.querySelector(
+    '.reviews__slider'
+  );
+
+  const wrapper = slider?.querySelector(
+    '.swiper-wrapper'
+  );
+
+  if (!wrapper) return;
+
+  try {
+
+    const reviews = await reviewsRequest(
+
+      '?select=id,name,rating,message,created_at' +
+      '&approved=eq.true' +
+      '&order=created_at.desc' +
+      '&limit=50'
+
+    );
+
+    if (!Array.isArray(reviews)) return;
+
+    // Пока нет настоящих отзывов,
+    // сохраняем подписанные примеры
+
+    if (!reviews.length) return;
+
+    const fragment =
+      document.createDocumentFragment();
+
+    reviews.forEach((review) => {
+
+      fragment.appendChild(
+        createReviewCard(review)
+      );
+
+    });
+
+    wrapper.replaceChildren(fragment);
+
+  } catch (error) {
+
+    console.error(
+      'Reviews loading error:',
+      error
+    );
+
+  }
+
+}
+
+// =====================================
+// INIT REVIEWS
+// =====================================
+
+async function initReviews() {
+
+  initReviewsParticles();
+
+  initReviewsModal();
+
+  try {
+
+    await loadApprovedReviews();
+
+  } catch (error) {
+
+    console.error('Reviews loading error:', error);
+
+  } finally {
+
+    initReviewsSlider();
+
+  }
+
+}
+
+if (document.readyState === 'loading') {
+
+  document.addEventListener(
+    'DOMContentLoaded',
+    initReviews
+  );
+
+} else {
+
+  initReviews();
+
+}
