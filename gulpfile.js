@@ -1,4 +1,3 @@
-
 const {
   src,
   dest,
@@ -38,6 +37,10 @@ const paths = {
 
   js: 'app/js/main.js',
 
+ additionalScripts: [
+  'app/js/gallery.js'
+],
+
   pages: 'app/pages/*.html',
 
   components: 'app/components/**/*.html',
@@ -52,15 +55,22 @@ const paths = {
 // ========================================
 
 function sprites() {
-  return src('app/images/sprite/*.svg', {
+
+  return src(paths.sprites, {
     allowEmpty: false
   })
+
     .pipe(svgstore({
       inlineSvg: true
     }))
+
     .pipe(dest('app/images'))
+
     .pipe(browserSync.stream());
+
 }
+
+
 // ========================================
 // HTML PAGES
 // ========================================
@@ -232,6 +242,7 @@ function server(done) {
     },
 
     notify: false,
+
     open: true
 
   });
@@ -247,20 +258,48 @@ function server(done) {
 
 function watching() {
 
+  // SCSS
+
   watch(paths.scss, styles);
+
+
+  // IMAGES
 
   watch(paths.images, images);
 
+
+  // SVG SPRITES
+
   watch(paths.sprites, sprites);
+
+
+  // HTML
 
   watch([
     paths.pages,
     paths.components
   ], pages);
 
+
+  // MAIN JAVASCRIPT
+
   watch(paths.js, scripts);
 
+
+  // ADDITIONAL JAVASCRIPT
+
+  watch(paths.additionalScripts).on(
+    'change',
+    browserSync.reload
+  );
+
+
+  // FONTS
+
   watch(paths.fonts, fonts);
+
+
+  // HTML RELOAD
 
   watch('app/*.html').on(
     'change',
@@ -277,8 +316,11 @@ function watching() {
 function cleanDist() {
 
   return src('dist', {
+
     read: false,
+
     allowEmpty: true
+
   })
 
     .pipe(clean());
@@ -294,19 +336,41 @@ function building() {
 
   return src([
 
+    // HTML PAGES
+
     'app/*.html',
+
+
+    // MAIN JAVASCRIPT
 
     'app/js/main.min.js',
 
+
+    // ADDITIONAL JAVASCRIPT
+
+    ...paths.additionalScripts,
+
+
+    // CSS STYLES
+
     'app/css/style.min.css',
 
+
+    // IMAGES
+
     'app/images/**/*',
+
+
+    // FONTS
 
     'app/fonts/*.woff2'
 
   ], {
+
     base: 'app',
-    allowEmpty: true
+
+    allowEmpty: false
+
   })
 
     .pipe(dest('dist'));
@@ -315,49 +379,71 @@ function building() {
 
 
 // ========================================
-// BUILD
+// BUILD ASSETS
 // ========================================
 
 const buildAssets = parallel(
+
   styles,
+
   images,
+
   sprites,
+
   scripts,
+
   pages,
+
   fonts
-);
 
-exports.styles = styles;
-exports.watching = watching;
-exports.scripts = scripts;
-exports.images = images;
-exports.fonts = fonts;
-exports.sprites = sprites;
-exports.pages = pages;
-exports.cleanDist = cleanDist;
-exports.building = building;
-
-exports.build = series(
-  cleanDist,
-  buildAssets,
-  building
 );
 
 
 // ========================================
-// DEFAULT
+// EXPORT TASKS
+// ========================================
+
+exports.styles = styles;
+
+exports.watching = watching;
+
+exports.scripts = scripts;
+
+exports.images = images;
+
+exports.fonts = fonts;
+
+exports.sprites = sprites;
+
+exports.pages = pages;
+
+exports.cleanDist = cleanDist;
+
+exports.building = building;
+
+
+// ========================================
+// PRODUCTION BUILD
+// ========================================
+
+exports.build = series(
+
+  cleanDist,
+
+  buildAssets,
+
+  building
+
+);
+
+
+// ========================================
+// DEFAULT — DEVELOPMENT
 // ========================================
 
 exports.default = series(
 
-  parallel(
-    styles,
-    images,
-    sprites,
-    scripts,
-    pages,
-    fonts
-  ),
+  buildAssets,
 
   server,
 
