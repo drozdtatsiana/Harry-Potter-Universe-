@@ -1,0 +1,1924 @@
+/* ========================================
+   BIRTHDAY — ДЕНЬ РОЖДЕНИЯ
+======================================== */
+
+.birthday {
+  --birthday-gold: #e8bd70;
+  --birthday-gold-light: #ffe6a6;
+  --birthday-cream: #f6dfad;
+  --birthday-dark: #101626;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 85px 0 55px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      rgba(91, 45, 72, 0.16),
+      transparent 55%
+    ),
+    #101626;
+
+  color: var(--birthday-cream);
+  font-family: "Manrope", sans-serif;
+
+  scroll-margin-top: 100px;
+
+  /* SECTION BORDERS */
+
+  &::before,
+  &::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #98703b,
+      #e8bd70,
+      #ffe6a6,
+      #e8bd70,
+      #98703b,
+      transparent
+    );
+
+    box-shadow: 0 0 12px rgba(232, 189, 112, 0.35);
+
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  &__container {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ========================================
+     SECTION HEADER
+  ======================================== */
+
+  &__header {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 25px;
+
+    text-align: center;
+    z-index: 3;
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+
+    margin-bottom: 12px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    color: var(--birthday-gold);
+  }
+
+  &__heading {
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+
+    color: var(--birthday-cream);
+
+    text-shadow: 0 0 20px rgba(232, 189, 112, 0.2);
+  }
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    width: 100%;
+    max-width: 380px;
+
+    margin: 15px auto 5px;
+  }
+
+  &__line {
+    flex: 1;
+
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--birthday-gold),
+      transparent
+    );
+  }
+
+  &__bird {
+    display: block;
+
+    flex: 0 0 100px;
+
+    width: 100px;
+    height: 46px;
+
+    color: var(--birthday-gold);
+
+    filter: drop-shadow(
+      0 0 5px rgba(232, 189, 112, 0.5)
+    );
+  }
+
+  &__subtitle {
+    max-width: 800px;
+
+    margin: 12px auto 0;
+
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+
+    color: var(--birthday-cream);
+  }
+
+  /* ========================================
+     MAIN CONTENT
+  ======================================== */
+
+  &__inner {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 58%)
+      minmax(0, 42%);
+
+    align-items: center;
+
+    min-height: 480px;
+
+    margin-bottom: 35px;
+  }
+
+  &__visual {
+    position: relative;
+
+    align-self: stretch;
+
+    min-height: 480px;
+
+    background-image: url("../images/birthday-bg.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    &::after {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      background:
+        linear-gradient(
+          90deg,
+          #101626 0%,
+          transparent 8%,
+          transparent 68%,
+          #101626 100%
+        ),
+        linear-gradient(
+          180deg,
+          #101626 0%,
+          transparent 14%,
+          transparent 80%,
+          #101626 100%
+        );
+
+      pointer-events: none;
+    }
+  }
+
+  /* DESCRIPTION */
+
+  &__content {
+    position: relative;
+
+    padding: 30px 0 30px 20px;
+
+    z-index: 2;
+  }
+
+  &__title {
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(28px, 3vw, 39px);
+    font-weight: 600;
+    line-height: 1.2;
+
+    color: var(--birthday-gold);
+  }
+
+  &__description {
+    margin: 0 0 25px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.8;
+
+    color: var(--birthday-cream);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 18px;
+
+    margin: 0 0 32px;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    font-size: 17px;
+    line-height: 1.5;
+
+    color: var(--birthday-cream);
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 23px;
+
+      color: var(--birthday-gold);
+
+      text-shadow: 0 0 12px rgba(255, 207, 113, 0.65);
+    }
+  }
+
+  /* ========================================
+     MAIN BUTTON
+  ======================================== */
+
+  &__button {
+    position: relative;
+
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 22px;
+
+    min-height: 58px;
+
+    padding: 15px 30px;
+
+    border: 1px solid #ffe6a6;
+    border-radius: 40px;
+
+    background: linear-gradient(
+      110deg,
+      #fff0c8,
+      #e8bd70,
+      #f6dfad
+    );
+
+    font-size: 16px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    color: #321641;
+
+    box-shadow:
+      0 0 15px rgba(232, 189, 112, 0.45),
+      0 0 35px rgba(232, 189, 112, 0.15);
+
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      top: -50%;
+      left: -100%;
+
+      width: 45%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.65),
+        transparent
+      );
+
+      transform: skewX(-25deg);
+
+      animation: birthday-shine 6s ease-in-out infinite;
+
+      pointer-events: none;
+    }
+
+    span {
+      font-size: 22px;
+
+      transition: transform 0.3s ease;
+    }
+
+    &:hover,
+    &:focus-visible {
+      transform: translateY(-3px);
+
+      box-shadow:
+        0 0 25px rgba(232, 189, 112, 0.7),
+        0 0 50px rgba(232, 189, 112, 0.3);
+
+      span {
+        transform: translateX(5px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffe6a6;
+      outline-offset: 4px;
+    }
+  }
+
+  &__note {
+    margin: 18px 0 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+    font-style: italic;
+
+    color: var(--birthday-gold);
+  }
+
+  /* ========================================
+     BIRTHDAY PACKAGES
+  ======================================== */
+
+  &__packages {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 20px;
+
+    width: 100%;
+
+    z-index: 3;
+
+    @media (max-width: 1200px) {
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      grid-template-columns: minmax(0, 580px);
+
+      justify-content: center;
+
+      gap: 22px;
+    }
+
+    @media (max-width: 480px) {
+      gap: 16px;
+    }
+  }
+
+  /* ========================================
+     PACKAGE CARD
+  ======================================== */
+
+  &__card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    container-type: inline-size;
+
+    box-sizing: border-box;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    aspect-ratio: 3 / 2;
+
+    padding: 4%;
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    border-radius: 4px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+    transition:
+      transform 0.4s ease,
+      box-shadow 0.4s ease;
+
+    /* STANDARD */
+
+    &--standard {
+      background-color: #05221d;
+
+      background-image:
+        url("../images/birthday-standard-v2.png");
+
+      background-image: image-set(
+        url("../images/birthday-standard-v2.avif")
+          type("image/avif"),
+        url("../images/birthday-standard-v2.webp")
+          type("image/webp"),
+        url("../images/birthday-standard-v2.png")
+          type("image/png")
+      );
+    }
+
+    /* PREMIUM */
+
+    &--premium {
+      background-color: #280811;
+
+      background-image:
+        url("../images/birthday-premium-v2.png");
+
+      background-image: image-set(
+        url("../images/birthday-premium-v2.avif")
+          type("image/avif"),
+        url("../images/birthday-premium-v2.webp")
+          type("image/webp"),
+        url("../images/birthday-premium-v2.png")
+          type("image/png")
+      );
+    }
+
+    /* VIP */
+
+    &--vip {
+      background-color: #190b25;
+
+      background-image:
+        url("../images/birthday-vip-v2.png");
+
+      background-image: image-set(
+        url("../images/birthday-vip-v2.avif")
+          type("image/avif"),
+        url("../images/birthday-vip-v2.webp")
+          type("image/webp"),
+        url("../images/birthday-vip-v2.png")
+          type("image/png")
+      );
+    }
+
+    &:hover,
+    &:focus-within {
+      transform: translateY(-5px);
+
+      box-shadow:
+        0 0 15px rgba(232, 189, 112, 0.35),
+        0 0 30px rgba(232, 189, 112, 0.15),
+        0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover,
+      &:focus-within {
+        transform: none;
+      }
+    }
+  }
+
+  /* ========================================
+     CARD CONTENT
+  ======================================== */
+
+  &__card-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 55%;
+    min-width: 0;
+
+    margin-left: auto;
+
+    padding: 0;
+
+    text-align: center;
+
+    z-index: 2;
+  }
+
+  /* CARD TITLE */
+
+  &__card-title {
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(24px, 7cqi, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #ffe6a6;
+
+    text-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.6),
+      0 0 15px rgba(232, 189, 112, 0.15);
+
+    @media (max-width: 480px) {
+      font-size: clamp(22px, 7cqi, 30px);
+    }
+  }
+
+  /* CARD DECORATION */
+
+  &__card-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 200px;
+
+    margin:
+      clamp(5px, 2cqi, 12px)
+      auto
+      clamp(7px, 3cqi, 18px);
+
+    font-size: clamp(12px, 3cqi, 18px);
+    line-height: 1;
+
+    color: #e8bd70;
+
+    span {
+      flex: 1;
+
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #e8bd70
+      );
+
+      &:last-child {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  /* ========================================
+     CARD INFORMATION
+  ======================================== */
+
+  &__card-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: clamp(5px, 2cqi, 12px);
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin:
+      0
+      auto
+      clamp(8px, 3cqi, 20px);
+
+    padding: 0;
+
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+
+      gap: 7px;
+
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(12px, 3.2cqi, 16px);
+      font-weight: 500;
+      line-height: 1.4;
+
+      text-align: left;
+
+      color: #f6dfad;
+    }
+
+    svg {
+      display: block;
+
+      flex-shrink: 0;
+
+      width: clamp(16px, 4cqi, 23px);
+      height: clamp(16px, 4cqi, 23px);
+
+      color: #e8bd70;
+
+      filter: drop-shadow(
+        0 0 4px rgba(232, 189, 112, 0.25)
+      );
+    }
+
+    @media (max-width: 480px) {
+      li {
+        gap: 5px;
+
+        font-size: 12px;
+      }
+    }
+  }
+
+  /* ========================================
+     PRICE — GOLDEN TICKET
+  ======================================== */
+
+  &__price {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    width: 85%;
+    max-width: 260px;
+
+    min-height: clamp(38px, 13cqi, 70px);
+
+    margin:
+      0
+      auto
+      clamp(8px, 3cqi, 18px);
+
+    padding: 7px 12px;
+
+    border: none;
+    border-radius: 0;
+
+    background-image:
+      url("../images/workshop-price-frame.png");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(18px, 5.2cqi, 31px);
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: #4b290d;
+
+    text-align: center;
+    white-space: nowrap;
+
+    text-shadow: 0 1px 0 rgba(255, 239, 179, 0.5);
+
+    filter: drop-shadow(
+      0 3px 6px rgba(0, 0, 0, 0.35)
+    );
+
+    @media (max-width: 480px) {
+      min-height: 44px;
+
+      padding: 6px 8px;
+
+      font-size: clamp(18px, 5.2cqi, 24px);
+    }
+
+    @media (max-width: 360px) {
+      min-height: 38px;
+
+      font-size: 17px;
+    }
+  }
+
+  /* ========================================
+     CARD BUTTON
+  ======================================== */
+
+  &__card-button {
+    position: relative;
+
+    appearance: none;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85%;
+    max-width: 205px;
+
+    min-height: clamp(32px, 8cqi, 44px);
+
+    padding: 6px 12px;
+
+    border: 1px solid #e8bd70;
+    border-radius: 40px;
+
+    background: rgba(0, 0, 0, 0.14);
+
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(12px, 3.2cqi, 15px);
+    font-weight: 600;
+    line-height: 1.3;
+
+    text-decoration: none;
+
+    color: #f6dfad;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: #e8bd70;
+
+      color: #302319;
+
+      box-shadow: 0 0 15px rgba(232, 189, 112, 0.5);
+
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #ffe6a6;
+      outline-offset: 4px;
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      min-height: 34px;
+
+      font-size: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+
+      &:hover,
+      &:focus-visible {
+        transform: none;
+      }
+    }
+  }
+
+  /* ========================================
+     MAGIC PARTICLES
+  ======================================== */
+
+  &__particles {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    span {
+      position: absolute;
+
+      width: 3px;
+      height: 3px;
+
+      border-radius: 50%;
+
+      background: #fff4cf;
+
+      box-shadow:
+        0 0 6px #ffe6a6,
+        0 0 12px #ffb83d,
+        0 0 20px #ff9d24;
+
+      opacity: 0;
+
+      animation: birthday-spark 5s ease-in-out infinite;
+
+      &:nth-child(1) {
+        left: 5%;
+        top: 15%;
+        animation-delay: -1s;
+      }
+
+      &:nth-child(2) {
+        left: 20%;
+        top: 6%;
+        animation-delay: -3s;
+      }
+
+      &:nth-child(3) {
+        left: 35%;
+        top: 18%;
+        animation-delay: -2s;
+      }
+
+      &:nth-child(4) {
+        left: 62%;
+        top: 12%;
+        animation-delay: -4s;
+      }
+
+      &:nth-child(5) {
+        left: 87%;
+        top: 30%;
+        animation-delay: -0.5s;
+      }
+
+      &:nth-child(6) {
+        left: 96%;
+        top: 60%;
+        animation-delay: -2.5s;
+      }
+
+      &:nth-child(7) {
+        left: 12%;
+        top: 82%;
+        animation-delay: -3.5s;
+      }
+
+      &:nth-child(8) {
+        left: 70%;
+        top: 94%;
+        animation-delay: -1.5s;
+      }
+    }
+  }
+}
+
+
+/* ========================================
+   BIRTHDAY MODAL
+======================================== */
+
+.birthday-modal {
+  --modal-brown: #603719;
+  --modal-gold: #ad7834;
+
+  --modal-size: min(
+    600px,
+    calc(100vw - 32px),
+    calc(100dvh - 32px)
+  );
+
+  position: fixed;
+  inset: 0;
+
+  box-sizing: border-box;
+
+  width: var(--modal-size);
+  height: var(--modal-size);
+
+  aspect-ratio: 1 / 1;
+
+  max-width: none;
+  max-height: none;
+
+  margin: auto;
+
+  padding:
+    calc(var(--modal-size) * 0.12)
+    calc(var(--modal-size) * 0.075)
+    calc(var(--modal-size) * 0.19);
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 12px;
+
+  background-color: #f5dfb4;
+  background-image: url("../images/birthday-modal-bg.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  color: var(--modal-brown);
+
+  font-family: "Manrope", sans-serif;
+
+  box-shadow:
+    0 20px 80px rgba(0, 0, 0, 0.7),
+    0 0 35px rgba(230, 176, 75, 0.2);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+
+    animation: birthday-modal-appear 0.4s ease both;
+  }
+
+  &:not([open]) {
+    display: none;
+  }
+
+  /* BACKDROP */
+
+  &::backdrop {
+    background: rgba(7, 10, 23, 0.85);
+
+    backdrop-filter: blur(7px);
+  }
+
+  /* PARCHMENT CONTENT */
+
+  &__paper {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+
+    flex: 1 1 auto;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: 0 5px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b18745 transparent;
+
+    z-index: 1;
+
+    > * {
+      flex-shrink: 0;
+    }
+  }
+
+  /* ========================================
+     CLOSE BUTTON
+  ======================================== */
+
+  &__close {
+    position: absolute;
+    top: 6%;
+    right: 9%;
+
+    z-index: 3;
+
+    appearance: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 50%;
+
+    color: #633511;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      background-color: #713b20;
+
+      color: #f9e6b3;
+
+      transform: rotate(90deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #98611f;
+      outline-offset: 4px;
+    }
+  }
+
+  /* ========================================
+     MODAL HEADER
+  ======================================== */
+
+  &__header {
+    margin-bottom: 12px;
+
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0 0 5px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(
+      32px,
+      calc(var(--modal-size) * 0.063),
+      48px
+    );
+
+    font-weight: 700;
+    line-height: 1;
+
+    color: #875017;
+
+    text-shadow:
+      0 1px 0 #ffe8ab,
+      0 2px 0 #bc8136,
+      0 3px 4px rgba(94, 46, 12, 0.25);
+  }
+
+  &__theme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    p {
+      margin: 0;
+
+      font-family: "Cormorant Garamond", serif;
+
+      font-size: clamp(
+        22px,
+        calc(var(--modal-size) * 0.035),
+        28px
+      );
+
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.15;
+
+      color: #63341c;
+    }
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 16px;
+
+      color: #b9832e;
+    }
+  }
+
+  &__info {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: #603a20;
+  }
+
+  /* ========================================
+     MODAL PRICES
+  ======================================== */
+
+  &__prices {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    width: 100%;
+
+    margin: 0 auto 8px;
+  }
+
+  &__price {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 7px 12px;
+
+    border: 3px double #ad7834;
+    border-radius: 5px 14px;
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 243, 209, 0.65),
+      rgba(207, 152, 75, 0.2)
+    );
+
+    font-family: "Cormorant Garamond", serif;
+
+    box-shadow: inset 0 0 12px rgba(157, 95, 21, 0.12);
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      inset: 3px;
+
+      border: 1px solid rgba(173, 120, 52, 0.4);
+      border-radius: inherit;
+
+      pointer-events: none;
+    }
+
+    span {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.2;
+
+      color: #653611;
+    }
+
+    strong {
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.1;
+
+      white-space: nowrap;
+
+      color: #653611;
+    }
+  }
+
+  /* ========================================
+     DECORATIVE DIVIDER
+  ======================================== */
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin: 7px auto;
+
+    font-size: 16px;
+    line-height: 1;
+
+    color: #b17c2f;
+
+    span {
+      flex: 1;
+
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #b17c2f
+      );
+
+      &:last-child {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  /* PROGRAM HEADING */
+
+  &__heading {
+    margin: 0 0 12px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    text-align: center;
+
+    color: #643718;
+  }
+
+  /* PROGRAM LIST */
+
+  &__list {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    align-items: start;
+
+    column-gap: 22px;
+    row-gap: 6px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__item {
+    position: relative;
+
+    padding-left: 18px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    overflow-wrap: break-word;
+
+    color: #543018;
+
+    &::before {
+      content: "✦";
+
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      font-size: 15px;
+
+      color: #a16b20;
+
+      text-shadow: 0 1px 0 #ffedb2;
+    }
+  }
+
+  &__extra {
+    margin: 7px 0 0;
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-align: center;
+
+    color: #63391c;
+  }
+
+  /* ========================================
+     MODAL — SMALL DESKTOP
+  ======================================== */
+
+  @media (min-width: 769px) and (max-height: 800px) {
+
+    &__header {
+      margin-bottom: 8px;
+    }
+
+    &__theme {
+      margin-bottom: 7px;
+    }
+
+    &__info {
+      font-size: 13px;
+    }
+
+    &__prices {
+      gap: 10px;
+
+      margin-bottom: 5px;
+    }
+
+    &__price {
+      min-height: 40px;
+
+      padding: 5px 8px;
+
+      span {
+        font-size: 18px;
+      }
+
+      strong {
+        font-size: 23px;
+      }
+    }
+
+    &__decoration {
+      margin: 5px auto;
+
+      font-size: 14px;
+    }
+
+    &__heading {
+      margin-bottom: 8px;
+
+      font-size: 26px;
+    }
+
+    &__list {
+      column-gap: 15px;
+      row-gap: 4px;
+    }
+
+    &__item {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    &__extra {
+      font-size: 12px;
+    }
+  }
+
+  /* ========================================
+     MODAL — TABLET
+  ======================================== */
+
+  @media (max-width: 768px) {
+
+    &__title {
+      font-size: 36px;
+    }
+
+    &__theme p {
+      font-size: 23px;
+    }
+
+    &__price {
+      min-height: 42px;
+
+      padding: 6px 8px;
+
+      span {
+        font-size: 18px;
+      }
+
+      strong {
+        font-size: 23px;
+      }
+    }
+
+    &__heading {
+      font-size: 26px;
+    }
+
+    &__list {
+      column-gap: 15px;
+      row-gap: 5px;
+    }
+
+    &__item {
+      font-size: 12px;
+    }
+  }
+
+  /* ========================================
+     MODAL — MOBILE
+  ======================================== */
+
+  @media (max-width: 600px) {
+
+    --modal-size: min(
+      520px,
+      calc(100vw - 24px)
+    );
+
+    width: var(--modal-size);
+
+    height: min(
+      700px,
+      calc(100dvh - 24px)
+    );
+
+    aspect-ratio: auto;
+
+    padding:
+      calc(var(--modal-size) * 0.24)
+      22px
+      calc(var(--modal-size) * 0.21);
+
+    border: 3px double #ad7834;
+    border-radius: 10px;
+
+    background-color: #f8e3b9;
+    background-image: none;
+
+    &::before,
+    &::after {
+      content: "";
+
+      position: absolute;
+      left: 0;
+      right: 0;
+
+      background-image:
+        url("../images/birthday-modal-bg.png");
+
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+
+      pointer-events: none;
+
+      z-index: 0;
+    }
+
+    &::before {
+      top: 0;
+
+      height: calc(var(--modal-size) * 0.23);
+
+      background-position: center top;
+
+      mask-image: linear-gradient(
+        to bottom,
+        #000 75%,
+        transparent
+      );
+    }
+
+    &::after {
+      bottom: 0;
+
+      height: calc(var(--modal-size) * 0.2);
+
+      background-position: center bottom;
+
+      mask-image: linear-gradient(
+        to top,
+        #000 75%,
+        transparent
+      );
+    }
+
+    &__paper {
+      justify-content: flex-start;
+
+      padding: 0 4px;
+    }
+
+    &__close {
+      top: 4%;
+      right: 7%;
+
+      width: 30px;
+      height: 30px;
+
+      font-size: 25px;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__theme {
+      gap: 6px;
+
+      p {
+        font-size: 23px;
+      }
+
+      span {
+        font-size: 13px;
+      }
+    }
+
+    &__info {
+      font-size: 12px;
+    }
+
+    &__prices {
+      grid-template-columns: 1fr;
+
+      gap: 7px;
+
+      max-width: 280px;
+    }
+
+    &__price {
+      min-height: 40px;
+
+      padding: 6px 10px;
+
+      span {
+        font-size: 18px;
+      }
+
+      strong {
+        font-size: 24px;
+      }
+    }
+
+    &__heading {
+      font-size: 26px;
+    }
+
+    &__list {
+      grid-template-columns: 1fr;
+
+      gap: 7px;
+    }
+
+    &__item {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    &__extra {
+      font-size: 12px;
+    }
+  }
+
+  /* MODAL — 360px */
+
+  @media (max-width: 360px) {
+
+    padding-left: 15px;
+    padding-right: 15px;
+
+    &__title {
+      font-size: 30px;
+    }
+
+    &__theme p {
+      font-size: 20px;
+    }
+
+    &__heading {
+      font-size: 23px;
+    }
+
+    &__price {
+      span {
+        font-size: 17px;
+      }
+
+      strong {
+        font-size: 22px;
+      }
+    }
+
+    &__item {
+      font-size: 12px;
+    }
+  }
+}
+
+
+/* ========================================
+   PAGE SCROLL LOCK
+======================================== */
+
+html:has(.birthday-modal[open]) {
+  overflow: hidden;
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes birthday-shine {
+  0%,
+  65% {
+    left: -100%;
+  }
+
+  85%,
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes birthday-spark {
+  0% {
+    opacity: 0;
+
+    transform: translateY(12px) scale(0.3);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: translateY(-15px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: translateY(-40px) scale(0.2);
+  }
+}
+
+@keyframes birthday-modal-appear {
+  from {
+    opacity: 0;
+
+    transform: translateY(25px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — 1024px
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .birthday {
+    padding: 70px 0;
+
+    &__inner {
+      grid-template-columns:
+        minmax(0, 55%)
+        minmax(0, 45%);
+
+      min-height: 400px;
+    }
+
+    &__visual {
+      min-height: 400px;
+    }
+
+    &__content {
+      padding-left: 15px;
+    }
+
+    &__description {
+      font-size: 15px;
+    }
+
+    &__item {
+      font-size: 15px;
+    }
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — 768px
+======================================== */
+
+@media (max-width: 768px) {
+
+  .birthday {
+    padding: 55px 0;
+
+    &__header {
+      margin-bottom: 10px;
+    }
+
+    &__heading {
+      font-size: 39px;
+    }
+
+    &__subtitle {
+      font-size: 14px;
+    }
+
+    &__inner {
+      grid-template-columns: 1fr;
+
+      margin-bottom: 30px;
+    }
+
+    &__visual {
+      min-height: 0;
+
+      aspect-ratio: 3 / 2;
+
+      background-position: center;
+
+      &::after {
+        background:
+          linear-gradient(
+            180deg,
+            #101626 0%,
+            transparent 12%,
+            transparent 75%,
+            #101626 100%
+          ),
+          linear-gradient(
+            90deg,
+            #101626,
+            transparent 8%,
+            transparent 92%,
+            #101626
+          );
+      }
+    }
+
+    &__content {
+      max-width: 550px;
+
+      margin: 0 auto;
+
+      padding: 5px 15px 20px;
+
+      text-align: center;
+    }
+
+    &__title {
+      font-size: 34px;
+    }
+
+    &__description {
+      line-height: 1.7;
+    }
+
+    &__list {
+      width: fit-content;
+
+      margin: 0 auto 25px;
+
+      text-align: left;
+    }
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — 480px
+======================================== */
+
+@media (max-width: 480px) {
+
+  .birthday {
+    padding: 45px 0;
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    &__heading {
+      font-size: 32px;
+    }
+
+    &__decoration {
+      max-width: 280px;
+    }
+
+    &__subtitle {
+      font-size: 13px;
+    }
+
+    &__title {
+      font-size: 29px;
+    }
+
+    &__description {
+      font-size: 14px;
+    }
+
+    &__item {
+      font-size: 14px;
+    }
+
+    &__button {
+      min-height: 52px;
+      max-width: 100%;
+
+      padding: 12px 20px;
+
+      font-size: 14px;
+    }
+
+    &__note {
+      font-size: 16px;
+    }
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — 360px
+======================================== */
+
+@media (max-width: 360px) {
+
+  .birthday {
+    &__heading {
+      font-size: 29px;
+    }
+  }
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .birthday {
+    &__particles span,
+    &__button::before {
+      animation: none;
+    }
+
+    &__particles span {
+      opacity: 0.45;
+    }
+
+    &__button,
+    &__button span,
+    &__card,
+    &__card-button {
+      transition: none;
+    }
+
+    &__button:hover,
+    &__card:hover,
+    &__card-button:hover {
+      transform: none;
+    }
+  }
+
+  .birthday-modal {
+    &[open] {
+      animation: none;
+    }
+
+    &__close {
+      transition: none;
+
+      &:hover {
+        transform: none;
+      }
+    }
+  }
+}

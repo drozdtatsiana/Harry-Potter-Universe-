@@ -1257,3 +1257,381 @@ if (document.readyState === 'loading') {
   initReviews();
 
 }
+
+// ========================================
+// BIRTHDAY MODAL
+// ========================================
+
+function initBirthdayModal() {
+
+  const modal = document.querySelector(
+    "#birthday-modal"
+  );
+
+  const buttons = document.querySelectorAll(
+    "[data-birthday-open]"
+  );
+
+  if (!modal || !buttons.length) return;
+
+  if (modal.dataset.initialized === "true") return;
+
+  const closeButton = modal.querySelector(
+    "[data-birthday-close]"
+  );
+
+  const paper = modal.querySelector(
+    ".birthday-modal__paper"
+  );
+
+  const title = modal.querySelector(
+    "#birthday-modal-title"
+  );
+
+  const theme = modal.querySelector(
+    "#birthday-modal-theme"
+  );
+
+  const info = modal.querySelector(
+    "#birthday-modal-info"
+  );
+
+  const weekday = modal.querySelector(
+    "#birthday-modal-weekday"
+  );
+
+  const weekend = modal.querySelector(
+    "#birthday-modal-weekend"
+  );
+
+  const list = modal.querySelector(
+    "#birthday-modal-list"
+  );
+
+  const extra = modal.querySelector(
+    "#birthday-modal-extra"
+  );
+
+  if (
+    !closeButton ||
+    !paper ||
+    !title ||
+    !theme ||
+    !info ||
+    !weekday ||
+    !weekend ||
+    !list ||
+    !extra
+  ) return;
+
+  modal.dataset.initialized = "true";
+
+  let activeButton = null;
+
+
+  // ========================================
+  // TARIF DATA
+  // ========================================
+
+  const tariffs = {
+
+    // ========================================
+    // STANDARD
+    // ========================================
+
+    standard: {
+
+      title: "Стандарт",
+
+      theme: "Хогсмид: Сладкое королевство",
+
+      info:
+        "7 детей + именинник бесплатно • 3 часа",
+
+      weekday: "52 500 ₽",
+
+      weekend: "60 000 ₽",
+
+      items: [
+
+        "Банкетная комната — 3 часа",
+
+        "Украшение комнаты гелиевыми шарами",
+
+        "Индивидуальная экскурсия-квест — 1,5 часа",
+
+        "Вынос торта от волшебника",
+
+        "Прокат волшебных мантий",
+
+        "Электронные приглашения",
+
+        "Диплом «Ученик Хогвартса» каждому участнику",
+
+        "Мастер-класс на выбор: волшебная палочка, мыловарение, зельеварение или письмо из Хогвартса"
+
+      ],
+
+      extra:
+        "Дополнительный ребёнок — 3 600 ₽ в будни / 3 800 ₽ в выходные"
+
+    },
+
+
+    // ========================================
+    // PREMIUM
+    // ========================================
+
+    premium: {
+
+      title: "Премиум",
+
+      theme: "Святочный бал",
+
+      info:
+        "7 детей + именинник бесплатно • 4 часа",
+
+      weekday: "72 000 ₽",
+
+      weekend: "78 000 ₽",
+
+      items: [
+
+        "Банкетная комната — 4 часа",
+
+        "Украшение комнаты гелиевыми шарами",
+
+        "Индивидуальная экскурсия-квест с двумя героями — 1,5 часа",
+
+        "Вынос торта от волшебника",
+
+        "Прокат волшебных мантий",
+
+        "Электронные приглашения",
+
+        "Диплом «Ученик Хогвартса» каждому участнику",
+
+        "Мастер-класс на выбор: волшебная палочка, мыловарение, зельеварение или письмо из Хогвартса",
+
+        "Тематическая сервировка стола одноразовой посудой",
+
+        "Дискотека — 30 минут",
+
+        "Фотограф — 1 час",
+
+        "Подарок имениннику"
+
+      ],
+
+      extra:
+        "Дополнительный ребёнок — 4 000 ₽"
+
+    },
+
+
+    // ========================================
+    // VIP
+    // ========================================
+
+    vip: {
+
+      title: "ВИП",
+
+      theme: "Министерство магии",
+
+      info:
+        "15 детей + именинник бесплатно • 4,5 часа • зал — 5 часов",
+
+      weekday: "114 000 ₽",
+
+      weekend: "126 000 ₽",
+
+      items: [
+
+        "Банкетная комната — 5 часов",
+
+        "Украшение комнаты гелиевыми шарами",
+
+        "Индивидуальная экскурсия-квест с двумя героями — 2 часа",
+
+        "Вынос торта от волшебника",
+
+        "Прокат волшебных мантий",
+
+        "Электронные приглашения",
+
+        "Диплом «Ученик Хогвартса» каждому участнику",
+
+        "Мастер-класс на выбор: волшебная палочка, мыловарение, зельеварение или письмо из Хогвартса",
+
+        "Тематическая сервировка стола одноразовой посудой",
+
+        "Дискотека",
+
+        "Подарок каждому участнику",
+
+        "Шоу на выбор: бумажное, химическое, квиз или фокусник",
+
+        "Фотограф — 2 часа"
+
+      ],
+
+      extra:
+        "Дополнительный ребёнок — 4 500 ₽"
+
+    }
+
+  };
+
+
+  // ========================================
+  // RENDER TARIF
+  // ========================================
+
+  function renderTarif(tarifName) {
+
+    const tarif = tariffs[tarifName];
+
+    if (!tarif) return false;
+
+    title.textContent = tarif.title;
+
+    theme.textContent = tarif.theme;
+
+    info.textContent = tarif.info;
+
+    weekday.textContent = tarif.weekday;
+
+    weekend.textContent = tarif.weekend;
+
+    extra.textContent = tarif.extra;
+
+    const fragment =
+      document.createDocumentFragment();
+
+    tarif.items.forEach(function (text) {
+
+      const item = document.createElement("li");
+
+      item.className = "birthday-modal__item";
+
+      item.textContent = text;
+
+      fragment.appendChild(item);
+
+    });
+
+    list.replaceChildren(fragment);
+
+    modal.dataset.tarif = tarifName;
+
+    return true;
+
+  }
+
+
+  // ========================================
+  // OPEN MODAL
+  // ========================================
+
+  buttons.forEach(function (button) {
+
+    button.addEventListener("click", function (event) {
+
+      event.preventDefault();
+
+      const tarifName =
+        button.dataset.birthdayOpen;
+
+      if (!renderTarif(tarifName)) return;
+
+      activeButton = button;
+
+      if (!modal.open) {
+        modal.showModal();
+      }
+
+      paper.scrollTop = 0;
+
+      closeButton.focus();
+
+    });
+
+  });
+
+
+  // ========================================
+  // CLOSE MODAL
+  // ========================================
+
+  closeButton.addEventListener(
+    "click",
+    function () {
+
+      modal.close();
+
+    }
+  );
+
+
+  // ========================================
+  // CLOSE ON BACKDROP CLICK
+  // ========================================
+
+  modal.addEventListener("click", function (event) {
+
+    if (event.target !== modal) return;
+
+    const rect = modal.getBoundingClientRect();
+
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (outside) {
+      modal.close();
+    }
+
+  });
+
+
+  // ========================================
+  // RESTORE FOCUS
+  // ========================================
+
+  modal.addEventListener("close", function () {
+
+    if (activeButton) {
+
+      activeButton.focus({
+        preventScroll: true
+      });
+
+    }
+
+    activeButton = null;
+
+  });
+
+}
+
+
+// ========================================
+// INITIALIZATION
+// ========================================
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initBirthdayModal,
+    { once: true }
+  );
+
+} else {
+
+  initBirthdayModal();
+
+}
