@@ -1635,3 +1635,859 @@ if (document.readyState === "loading") {
   initBirthdayModal();
 
 }
+
+/* ========================================
+   FAQ — MAGIC GOLD PARTICLES
+======================================== */
+
+(function () {
+
+  function initMagicFaq() {
+
+    const faq = document.querySelector('.faq');
+
+    if (!faq || faq.dataset.initialized === 'true') {
+      return;
+    }
+
+    faq.dataset.initialized = 'true';
+
+    const tabsContainer = faq.querySelector('.faq__tabs');
+    const tabs = faq.querySelectorAll('[data-faq-tab]');
+    const panels = faq.querySelectorAll('[data-faq-panel]');
+    const items = faq.querySelectorAll('.faq__item');
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    );
+
+    const mobile = window.matchMedia(
+      '(max-width: 768px)'
+    );
+
+    // ANIMATION SETTINGS
+
+    const settings = {
+
+      openDuration: 2800,
+
+      closeDuration: 650,
+
+      desktopParticles: 2400,
+
+      mobileParticles: 1000
+
+    };
+
+    const colors = [
+
+      '#fff7d6',
+      '#ffe5a1',
+      '#ffd478',
+      '#e8bd70',
+      '#d7a044',
+      '#b98535'
+
+    ];
+
+    let activeAnimation = null;
+
+
+    // ========================================
+    // HELPERS
+    // ========================================
+
+    function random(min, max) {
+
+      return Math.random() * (max - min) + min;
+
+    }
+
+
+    function clamp(value, min, max) {
+
+      return Math.min(Math.max(value, min), max);
+
+    }
+
+
+    function lerp(start, end, progress) {
+
+      return start + (end - start) * progress;
+
+    }
+
+
+    function easeInOutCubic(t) {
+
+      return t < 0.5
+
+        ? 4 * t * t * t
+
+        : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    }
+
+
+    function easeOutCubic(t) {
+
+      return 1 - Math.pow(1 - t, 3);
+
+    }
+
+
+    function smoothStep(t) {
+
+      t = clamp(t, 0, 1);
+
+      return t * t * (3 - 2 * t);
+
+    }
+
+
+    // ========================================
+    // FINISH ANIMATION
+    // ========================================
+
+    function finishAnimation() {
+
+      if (!activeAnimation) {
+        return;
+      }
+
+      const {
+        item,
+        answer,
+        canvas,
+        frame,
+        opening
+      } = activeAnimation;
+
+      cancelAnimationFrame(frame);
+
+      if (canvas) {
+        canvas.remove();
+      }
+
+      item.open = opening;
+
+      item.style.removeProperty('height');
+      answer.style.removeProperty('opacity');
+
+      item.classList.remove('is-animating');
+
+      activeAnimation = null;
+
+    }
+
+
+    // ========================================
+    // CREATE TEXT MASK
+    // ========================================
+
+    function createTextMask(
+      item,
+      text,
+      width,
+      height
+    ) {
+
+      const mask = document.createElement('canvas');
+
+      mask.width = Math.ceil(width);
+      mask.height = Math.ceil(height);
+
+      const ctx = mask.getContext('2d');
+
+      if (!ctx) {
+        return [];
+      }
+
+      const itemRect = item.getBoundingClientRect();
+
+      const walker = document.createTreeWalker(
+        text,
+        NodeFilter.SHOW_TEXT
+      );
+
+      const range = document.createRange();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'alphabetic';
+
+      let node;
+
+      while ((node = walker.nextNode())) {
+
+        const value = node.nodeValue || '';
+
+        const style = getComputedStyle(
+          node.parentElement
+        );
+
+        ctx.font = [
+          style.fontStyle,
+          style.fontWeight,
+          style.fontSize,
+          style.fontFamily
+        ].join(' ');
+
+        Array.from(value).forEach(function () {});
+
+        for (let i = 0; i < value.length; i++) {
+
+          const char = value[i];
+
+          if (!char.trim()) {
+            continue;
+          }
+
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+
+          const rect = range.getBoundingClientRect();
+
+          if (!rect.width || !rect.height) {
+            continue;
+          }
+
+          const metrics = ctx.measureText(char);
+
+          const fontSize = parseFloat(style.fontSize);
+
+          const ascent =
+            metrics.fontBoundingBoxAscent ||
+            fontSize * 0.8;
+
+          const descent =
+            metrics.fontBoundingBoxDescent ||
+            fontSize * 0.2;
+
+          const x =
+            rect.left -
+            itemRect.left -
+            item.clientLeft;
+
+          const y =
+            rect.top -
+            itemRect.top -
+            item.clientTop +
+            (rect.height - ascent - descent) / 2 +
+            ascent;
+
+          ctx.fillText(char, x, y);
+
+        }
+      }
+
+      const pixels = ctx.getImageData(
+        0,
+        0,
+        mask.width,
+        mask.height
+      ).data;
+
+      const points = [];
+
+      const step = mobile.matches ? 3 : 2;
+
+      for (let y = 0; y < mask.height; y += step) {
+
+        for (let x = 0; x < mask.width; x += step) {
+
+          const index =
+            (y * mask.width + x) * 4;
+
+          if (pixels[index + 3] > 100) {
+
+            points.push({
+              x: x,
+              y: y
+            });
+
+          }
+        }
+      }
+
+      return points;
+
+    }
+
+
+    // ========================================
+    // CREATE PARTICLES
+    // ========================================
+
+    function createParticles(points, item) {
+
+      const icon = item.querySelector('.faq__icon');
+
+      const itemRect = item.getBoundingClientRect();
+      const iconRect = icon.getBoundingClientRect();
+
+      const originX =
+        iconRect.left -
+        itemRect.left +
+        iconRect.width / 2;
+
+      const originY =
+        iconRect.top -
+        itemRect.top +
+        iconRect.height / 2;
+
+      const limit = mobile.matches
+
+        ? settings.mobileParticles
+
+        : settings.desktopParticles;
+
+      // Перемешиваем координаты, чтобы частицы
+      // равномерно заполняли весь текст.
+
+      for (let i = points.length - 1; i > 0; i--) {
+
+        const j = Math.floor(
+          Math.random() * (i + 1)
+        );
+
+        const temporary = points[i];
+
+        points[i] = points[j];
+        points[j] = temporary;
+
+      }
+
+      return points.slice(0, limit).map(function (point) {
+
+        return {
+
+          startX: originX + random(-22, 22),
+
+          startY: originY + random(-15, 15),
+
+          endX: point.x,
+
+          endY: point.y,
+
+          curveX: random(-100, 100),
+
+          curveY: random(-85, 85),
+
+          size: random(0.45, 1.5),
+
+          delay: random(0, 0.25),
+
+          phase: random(0, Math.PI * 2),
+
+          color: colors[
+            Math.floor(Math.random() * colors.length)
+          ]
+
+        };
+
+      });
+
+    }
+
+
+    // ========================================
+    // OPEN ANSWER
+    // ========================================
+
+    function openAnswer(item) {
+
+      const answer = item.querySelector('.faq__answer');
+      const text = item.querySelector('.faq__text');
+
+      if (!answer || !text) {
+
+        item.open = true;
+        return;
+
+      }
+
+      // Закрываем остальные вопросы.
+
+      items.forEach(function (other) {
+
+        if (other !== item) {
+          other.open = false;
+        }
+
+      });
+
+      const closedHeight =
+        item.getBoundingClientRect().height;
+
+      item.open = true;
+
+      if (reducedMotion.matches) {
+        return;
+      }
+
+      const openedHeight =
+        item.getBoundingClientRect().height;
+
+      const width = item.clientWidth;
+      const height = item.clientHeight;
+
+      const points = createTextMask(
+        item,
+        text,
+        width,
+        height
+      );
+
+      const particles = createParticles(points, item);
+
+      // CANVAS
+
+      const canvas = document.createElement('canvas');
+
+      canvas.className = 'faq__canvas';
+
+      canvas.setAttribute('aria-hidden', 'true');
+
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+      canvas.width = Math.ceil(width * dpr);
+      canvas.height = Math.ceil(height * dpr);
+
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+
+      const ctx = canvas.getContext('2d');
+
+      if (!ctx) {
+        return;
+      }
+
+      ctx.scale(dpr, dpr);
+
+      item.appendChild(canvas);
+
+      item.classList.add('is-animating');
+
+      answer.style.opacity = '0';
+
+      item.style.height = closedHeight + 'px';
+
+      let startTime = null;
+
+      activeAnimation = {
+        item: item,
+        answer: answer,
+        canvas: canvas,
+        frame: null,
+        opening: true
+      };
+
+
+      // ========================================
+      // ANIMATION LOOP
+      // ========================================
+
+      function animate(timestamp) {
+
+        if (startTime === null) {
+          startTime = timestamp;
+        }
+
+        const elapsed = timestamp - startTime;
+
+        const progress = clamp(
+          elapsed / settings.openDuration,
+          0,
+          1
+        );
+
+
+        // PHASE 1
+        // Плавное раскрытие карточки.
+
+        const expandProgress = easeInOutCubic(
+
+          clamp(progress / 0.30, 0, 1)
+
+        );
+
+        item.style.height = lerp(
+          closedHeight,
+          openedHeight,
+          expandProgress
+        ) + 'px';
+
+
+        ctx.clearRect(0, 0, width, height);
+
+
+        // PHASE 2
+        // Золотые частицы собираются в буквы.
+
+        if (progress < 0.98) {
+
+          particles.forEach(function (particle) {
+
+            const localProgress = clamp(
+
+              (progress - particle.delay) / 0.55,
+
+              0,
+              1
+
+            );
+
+            if (localProgress <= 0) {
+              return;
+            }
+
+            const movement =
+              easeInOutCubic(localProgress);
+
+            const curve =
+              Math.sin(Math.PI * movement);
+
+            const x = lerp(
+
+              particle.startX,
+              particle.endX,
+              movement
+
+            ) + curve * particle.curveX;
+
+            const y = lerp(
+
+              particle.startY,
+              particle.endY,
+              movement
+
+            ) + curve * particle.curveY;
+
+            const appear = smoothStep(
+              localProgress / 0.15
+            );
+
+            const sparkle =
+              0.82 +
+              Math.sin(
+                elapsed * 0.004 + particle.phase
+              ) * 0.18;
+
+            const disappear = 1 - smoothStep(
+
+              (progress - 0.72) / 0.26
+
+            );
+
+            const opacity =
+              appear * sparkle * disappear;
+
+            // Мягкое золотистое свечение.
+
+            ctx.globalAlpha = opacity * 0.12;
+
+            ctx.fillStyle = particle.color;
+
+            ctx.beginPath();
+
+            ctx.arc(
+              x,
+              y,
+              particle.size * 3,
+              0,
+              Math.PI * 2
+            );
+
+            ctx.fill();
+
+
+            // Основная частица.
+
+            ctx.globalAlpha = opacity;
+
+            ctx.beginPath();
+
+            ctx.arc(
+              x,
+              y,
+              particle.size,
+              0,
+              Math.PI * 2
+            );
+
+            ctx.fill();
+
+          });
+
+        }
+
+        ctx.globalAlpha = 1;
+
+
+        // PHASE 3
+        // Частицы плавно превращаются в текст.
+
+        const textProgress = smoothStep(
+
+          (progress - 0.63) / 0.35
+
+        );
+
+        answer.style.opacity = textProgress;
+
+
+        // COMPLETE
+
+        if (progress < 1) {
+
+          activeAnimation.frame =
+            requestAnimationFrame(animate);
+
+        } else {
+
+          finishAnimation();
+
+        }
+
+      }
+
+      activeAnimation.frame =
+        requestAnimationFrame(animate);
+
+    }
+
+
+    // ========================================
+    // CLOSE ANSWER
+    // ========================================
+
+    function closeAnswer(item) {
+
+      const answer = item.querySelector('.faq__answer');
+
+      if (!answer || reducedMotion.matches) {
+
+        item.open = false;
+        return;
+
+      }
+
+      const openedHeight =
+        item.getBoundingClientRect().height;
+
+      item.open = false;
+
+      const closedHeight =
+        item.getBoundingClientRect().height;
+
+      item.open = true;
+
+      item.style.height = openedHeight + 'px';
+
+      item.classList.add('is-animating');
+
+      let startTime = null;
+
+      activeAnimation = {
+
+        item: item,
+
+        answer: answer,
+
+        canvas: null,
+
+        frame: null,
+
+        opening: false
+
+      };
+
+
+      function animate(timestamp) {
+
+        if (startTime === null) {
+          startTime = timestamp;
+        }
+
+        const progress = clamp(
+
+          (timestamp - startTime) /
+          settings.closeDuration,
+
+          0,
+          1
+
+        );
+
+        const fade = smoothStep(
+          progress / 0.65
+        );
+
+        answer.style.opacity = 1 - fade;
+
+        const collapse = easeInOutCubic(
+          progress
+        );
+
+        item.style.height = lerp(
+
+          openedHeight,
+          closedHeight,
+          collapse
+
+        ) + 'px';
+
+        if (progress < 1) {
+
+          activeAnimation.frame =
+            requestAnimationFrame(animate);
+
+        } else {
+
+          finishAnimation();
+
+        }
+
+      }
+
+      activeAnimation.frame =
+        requestAnimationFrame(animate);
+
+    }
+
+
+    // ========================================
+    // ACCORDION EVENTS
+    // ========================================
+
+    items.forEach(function (item) {
+
+      const question = item.querySelector(
+        '.faq__question'
+      );
+
+      if (!question) {
+        return;
+      }
+
+      question.addEventListener('click', function (event) {
+
+        event.preventDefault();
+
+        finishAnimation();
+
+        if (item.open) {
+
+          closeAnswer(item);
+
+        } else {
+
+          openAnswer(item);
+
+        }
+
+      });
+
+    });
+
+
+    // ========================================
+    // CATEGORY TABS
+    // ========================================
+
+    function activateTab(category) {
+
+      finishAnimation();
+
+      items.forEach(function (item) {
+
+        item.open = false;
+
+      });
+
+      tabs.forEach(function (tab) {
+
+        const active =
+          tab.dataset.faqTab === category;
+
+        tab.classList.toggle(
+          'is-active',
+          active
+        );
+
+        tab.setAttribute(
+          'aria-pressed',
+          String(active)
+        );
+
+      });
+
+      panels.forEach(function (panel) {
+
+        panel.hidden =
+          panel.dataset.faqPanel !== category;
+
+      });
+
+    }
+
+
+    tabs.forEach(function (tab) {
+
+      tab.addEventListener('click', function () {
+
+        activateTab(tab.dataset.faqTab);
+
+      });
+
+    });
+
+
+    // ========================================
+    // RESIZE
+    // ========================================
+
+    window.addEventListener(
+      'resize',
+      finishAnimation
+    );
+
+
+    // ========================================
+    // INITIALIZATION
+    // ========================================
+
+    faq.classList.add('faq--ready');
+
+    if (tabsContainer) {
+
+      tabsContainer.hidden = false;
+
+    }
+
+    if (tabs.length) {
+
+      activateTab(tabs[0].dataset.faqTab);
+
+    }
+
+  }
+
+
+  if (document.readyState === 'loading') {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initMagicFaq
+    );
+
+  } else {
+
+    initMagicFaq();
+
+  }
+
+})();
