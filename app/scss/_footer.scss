@@ -1,0 +1,1056 @@
+// ========================================
+// FOOTER
+// ========================================
+
+.footer {
+
+  --footer-bg: #080f20;
+  --footer-navy: #101c30;
+  --footer-gold: #c5a36a;
+  --footer-gold-light: #e8d5aa;
+  --footer-cream: #f6dfad;
+  --footer-text: #dcd5c5;
+  --footer-muted: #b2b5c0;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 65px 0 25px;
+
+  background:
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(55, 76, 113, 0.22),
+      transparent 45%
+    ),
+    linear-gradient(
+      135deg,
+      var(--footer-navy) 0%,
+      var(--footer-bg) 60%,
+      #0c1425 100%
+    );
+
+  color: var(--footer-text);
+
+  font-family: "Manrope", sans-serif;
+
+  scroll-margin-top: 100px;
+
+  // ========================================
+  // ВЕРХНЯЯ ЗОЛОТАЯ ЛИНИЯ
+  // ========================================
+
+  &::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(197, 163, 106, 0.5) 15%,
+      #e8d5aa 50%,
+      rgba(197, 163, 106, 0.5) 85%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 8px rgba(232, 213, 170, 0.45),
+      0 0 20px rgba(197, 163, 106, 0.18);
+
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    transition:
+      color 0.3s ease,
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease,
+      transform 0.3s ease,
+      text-shadow 0.3s ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--footer-gold-light);
+      outline-offset: 5px;
+      border-radius: 3px;
+    }
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  // ========================================
+  // ОСНОВНАЯ СЕТКА
+  // ========================================
+
+  &__main {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(0, 0.8fr)
+      minmax(0, 1.25fr)
+      minmax(0, 1.35fr);
+
+    align-items: stretch;
+
+    gap: 26px;
+
+    padding-bottom: 45px;
+  }
+
+  &__column {
+    position: relative;
+
+    min-width: 0;
+
+    padding-left: 26px;
+
+    // Вертикальные разделители
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+
+      width: 1px;
+
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(197, 163, 106, 0.65) 10%,
+        rgba(197, 163, 106, 0.28) 75%,
+        transparent 100%
+      );
+    }
+  }
+
+  // ========================================
+  // ЛОГОТИП
+  // ========================================
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    padding-right: 10px;
+  }
+
+  &__logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 265px;
+
+    text-align: center;
+    color: var(--footer-cream);
+
+    &:hover {
+      color: var(--footer-gold-light);
+
+      .footer__logo-icon {
+        filter: drop-shadow(
+          0 0 10px rgba(232, 189, 112, 0.5)
+        );
+      }
+    }
+  }
+
+  &__logo-icon {
+    display: block;
+
+    width: 160px;
+    height: auto;
+
+    margin-bottom: 12px;
+
+    color: var(--footer-gold-light);
+
+    filter: drop-shadow(
+      0 0 5px rgba(232, 189, 112, 0.2)
+    );
+
+    transition: filter 0.4s ease;
+  }
+
+  &__logo-name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(27px, 2.5vw, 38px);
+    font-weight: 600;
+    line-height: 0.98;
+
+    color: var(--footer-cream);
+  }
+
+  &__logo-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 85%;
+
+    gap: 14px;
+
+    margin-top: 18px;
+
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 5px;
+
+    color: var(--footer-gold-light);
+
+    &::before,
+    &::after {
+      content: "";
+
+      flex: 1;
+
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--footer-gold)
+      );
+    }
+
+    &::after {
+      transform: rotate(180deg);
+    }
+  }
+
+  // ========================================
+  // СОЦИАЛЬНЫЕ СЕТИ
+  // ========================================
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 35px;
+  }
+
+  &__social-item {
+    display: flex;
+  }
+
+  &__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid rgba(197, 163, 106, 0.6);
+    border-radius: 50%;
+
+    background: rgba(197, 163, 106, 0.035);
+
+    color: var(--footer-gold-light);
+
+    svg {
+      display: block;
+
+      width: 19px;
+      height: 19px;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+
+      border-color: var(--footer-gold-light);
+
+      background: linear-gradient(
+        135deg,
+        #f3dfa7,
+        #c5a36a
+      );
+
+      color: var(--footer-bg);
+
+      box-shadow:
+        0 0 18px rgba(197, 163, 106, 0.3);
+    }
+
+    &--max {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+  }
+
+  // ========================================
+  // ЗАГОЛОВКИ КОЛОНОК
+  // ========================================
+
+  &__heading {
+    margin: 0 0 25px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+
+    color: var(--footer-gold-light);
+  }
+
+  // ========================================
+  // МЕНЮ
+  // ========================================
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+
+    li {
+      line-height: 1.5;
+    }
+
+    a {
+      display: inline-block;
+
+      font-size: 15px;
+      font-weight: 500;
+
+      color: var(--footer-text);
+
+      &:hover {
+        transform: translateX(4px);
+
+        color: var(--footer-cream);
+
+        text-shadow:
+          0 0 12px rgba(232, 189, 112, 0.35);
+      }
+    }
+  }
+
+  // ========================================
+  // КОНТАКТЫ
+  // ========================================
+
+  &__phone {
+    display: inline-block;
+
+    margin-bottom: 22px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(21px, 2vw, 29px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: var(--footer-gold-light);
+
+    &:hover {
+      color: var(--footer-cream);
+
+      text-shadow:
+        0 0 12px rgba(232, 189, 112, 0.45);
+    }
+  }
+
+  &__contact-row {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__icon {
+    display: block;
+    flex-shrink: 0;
+
+    width: 19px;
+    height: 19px;
+
+    margin-top: 3px;
+
+    color: var(--footer-gold);
+  }
+
+  &__contact-content {
+    min-width: 0;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.75;
+
+    color: var(--footer-text);
+  }
+
+  &__address {
+    margin: 0;
+
+    font-style: normal;
+  }
+
+  &__route {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    margin-top: 7px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--footer-gold-light);
+
+    span {
+      display: inline-block;
+
+      transition: transform 0.3s ease;
+    }
+
+    &:hover {
+      color: var(--footer-cream);
+
+      span {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  &__email {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+
+    color: var(--footer-text);
+
+    &:hover {
+      color: var(--footer-gold-light);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  p.footer__pr-label {
+    margin-top: 10px;
+
+    color: var(--footer-muted);
+  }
+
+  // ========================================
+  // РЕКВИЗИТЫ
+  // ========================================
+
+  &__company {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: var(--footer-muted);
+
+    p + p {
+      margin-top: 4px;
+    }
+
+    p.footer__legal-address {
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+  }
+
+  &__documents {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+    a {
+      font-size: 13px;
+      line-height: 1.55;
+
+      color: var(--footer-gold-light);
+
+      text-decoration: underline;
+      text-decoration-color: rgba(197, 163, 106, 0.35);
+      text-underline-offset: 4px;
+
+      &:hover {
+        color: var(--footer-cream);
+        text-decoration-color: currentColor;
+
+        text-shadow:
+          0 0 10px rgba(232, 189, 112, 0.3);
+      }
+    }
+  }
+
+  // ========================================
+  // НИЖНЯЯ ЧАСТЬ
+  // ========================================
+
+  &__bottom {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding-top: 25px;
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      width: 100%;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        rgba(197, 163, 106, 0.12),
+        rgba(197, 163, 106, 0.75) 50%,
+        rgba(197, 163, 106, 0.12)
+      );
+    }
+  }
+
+  &__copyright {
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--footer-muted);
+  }
+
+  &__additional {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    a {
+      font-size: 13px;
+      font-weight: 500;
+
+      color: var(--footer-gold-light);
+
+      &:hover {
+        color: var(--footer-cream);
+
+        text-shadow:
+          0 0 10px rgba(232, 189, 112, 0.4);
+      }
+    }
+  }
+
+  &__separator {
+    flex-shrink: 0;
+
+    width: 1px;
+    height: 15px;
+
+    background-color: rgba(197, 163, 106, 0.5);
+  }
+
+  &__developer {
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--footer-muted);
+
+    span {
+      color: var(--footer-gold-light);
+    }
+
+    small {
+      display: block;
+
+      font-size: 11px;
+      text-align: right;
+    }
+  }
+
+  // ========================================
+  // КНОПКА ВВЕРХ
+  // ========================================
+
+  &__to-top {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(197, 163, 106, 0.65);
+    border-radius: 50%;
+
+    color: var(--footer-gold-light);
+
+    svg {
+      display: block;
+
+      width: 20px;
+      height: 20px;
+    }
+
+    &:hover {
+      transform: translateY(-4px);
+
+      border-color: var(--footer-cream);
+
+      background: rgba(197, 163, 106, 0.1);
+
+      box-shadow:
+        0 0 18px rgba(197, 163, 106, 0.25);
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 1200 PX
+// ========================================
+
+@media (max-width: 1200px) {
+
+  .footer {
+
+    padding-top: 50px;
+
+    &__main {
+      gap: 20px;
+    }
+
+    &__column {
+      padding-left: 20px;
+    }
+
+    &__heading {
+      font-size: 28px;
+    }
+
+    &__logo-icon {
+      width: 145px;
+    }
+
+    &__menu a {
+      font-size: 14px;
+    }
+
+    &__contact-content {
+      font-size: 13px;
+    }
+
+    &__contact-row {
+      gap: 8px;
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 1024 PX
+// ========================================
+
+@media (max-width: 1024px) {
+
+  .footer {
+
+    &__main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      column-gap: 45px;
+      row-gap: 40px;
+    }
+
+    &__brand {
+      align-items: flex-start;
+
+      padding-right: 0;
+    }
+
+    &__logo {
+      max-width: 250px;
+    }
+
+    &__column {
+      padding-left: 30px;
+    }
+
+    &__contacts {
+      padding-left: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &__heading {
+      font-size: 30px;
+    }
+
+    &__phone {
+      font-size: 28px;
+    }
+
+    &__menu a {
+      font-size: 15px;
+    }
+
+    &__contact-content,
+    &__company,
+    &__email,
+    &__documents a {
+      font-size: 14px;
+    }
+
+    &__bottom {
+      flex-wrap: wrap;
+
+      gap: 20px;
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 960 PX
+// ========================================
+
+@media (max-width: 960px) {
+
+  .footer {
+
+    &__bottom {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr auto;
+
+      gap: 20px;
+    }
+
+    &__copyright {
+      grid-column: 1 / 3;
+    }
+
+    &__additional {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    &__developer {
+      grid-column: 2;
+      grid-row: 2;
+
+      text-align: right;
+    }
+
+    &__to-top {
+      grid-column: 3;
+      grid-row: 1 / 3;
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 639 PX
+// ========================================
+
+@media (max-width: 639px) {
+
+  .footer {
+
+    padding: 40px 0 20px;
+
+    &__main {
+      grid-template-columns: 1fr;
+
+      gap: 28px;
+
+      padding-bottom: 30px;
+    }
+
+    &__brand {
+      align-items: center;
+
+      padding-bottom: 25px;
+    }
+
+    &__logo {
+      max-width: 250px;
+    }
+
+    &__logo-icon {
+      width: 135px;
+    }
+
+    &__logo-name {
+      font-size: 34px;
+    }
+
+    &__socials {
+      margin-top: 25px;
+    }
+
+    &__column {
+      padding: 25px 0 0;
+
+      &::before {
+        display: block;
+
+        top: 0;
+        bottom: auto;
+
+        width: 100%;
+        height: 1px;
+
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(197, 163, 106, 0.5),
+          transparent
+        );
+      }
+    }
+
+    &__heading {
+      margin-bottom: 20px;
+
+      font-size: 29px;
+    }
+
+    &__menu {
+      display: grid;
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 12px 15px;
+    }
+
+    &__phone {
+      margin-bottom: 20px;
+
+      font-size: 27px;
+    }
+
+    &__contact-row {
+      gap: 12px;
+
+      margin-bottom: 18px;
+    }
+
+    &__contact-content,
+    &__company,
+    &__email,
+    &__documents a {
+      font-size: 14px;
+    }
+
+    &__documents {
+      margin-top: 20px;
+    }
+
+    &__bottom {
+      grid-template-columns: 1fr auto;
+
+      gap: 15px;
+
+      padding-top: 20px;
+    }
+
+    &__copyright {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    &__additional {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    &__developer {
+      grid-column: 1;
+      grid-row: 3;
+
+      text-align: left;
+
+      small {
+        text-align: left;
+      }
+    }
+
+    &__to-top {
+      grid-column: 2;
+      grid-row: 1 / 4;
+
+      align-self: center;
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 480 PX
+// ========================================
+
+@media (max-width: 480px) {
+
+  .footer {
+
+    padding-top: 35px;
+
+    &__main {
+      gap: 22px;
+    }
+
+    &__heading {
+      font-size: 27px;
+    }
+
+    &__logo-name {
+      font-size: 32px;
+    }
+
+    &__logo-icon {
+      width: 125px;
+    }
+
+    &__column {
+      padding-top: 22px;
+    }
+
+    &__menu a {
+      font-size: 14px;
+    }
+
+    &__social-link {
+      width: 42px;
+      height: 42px;
+    }
+
+    &__contact-content,
+    &__company,
+    &__email,
+    &__documents a {
+      font-size: 13px;
+    }
+
+    &__phone {
+      font-size: 26px;
+    }
+  }
+}
+
+
+// ========================================
+// ADAPTIVE — 360 PX
+// ========================================
+
+@media (max-width: 360px) {
+
+  .footer {
+
+    &__logo-name {
+      font-size: 29px;
+    }
+
+    &__logo-icon {
+      width: 115px;
+    }
+
+    &__heading {
+      font-size: 26px;
+    }
+
+    &__menu {
+      gap: 10px;
+    }
+
+    &__menu a {
+      font-size: 13px;
+    }
+
+    &__phone {
+      font-size: 24px;
+    }
+
+    &__additional {
+      gap: 12px;
+    }
+
+    &__copyright {
+      font-size: 11px;
+    }
+
+    &__to-top {
+      width: 38px;
+      height: 38px;
+    }
+  }
+}
+
+
+// ========================================
+// ACCESSIBILITY
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .footer {
+
+    a,
+    svg,
+    span {
+      transition: none;
+    }
+  }
+}

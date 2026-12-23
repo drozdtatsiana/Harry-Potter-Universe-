@@ -25,9 +25,11 @@
           viewBox="0 0 100 46"
           fill="none"
         >
-          <g stroke="currentColor"
-             stroke-width="1.5"
-             stroke-linejoin="round">
+          <g
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
 
             <path d="M50 17
               C36 4 15 3 3 8
@@ -130,17 +132,7 @@
             aria-pressed="true"
             aria-controls="faq-visit"
           >
-            Посещение парка
-          </button>
-
-          <button
-            class="faq__tab"
-            type="button"
-            data-faq-tab="tickets"
-            aria-pressed="false"
-            aria-controls="faq-tickets"
-          >
-            Билеты и условия
+            Правила посещения
           </button>
 
           <button
@@ -150,13 +142,23 @@
             aria-pressed="false"
             aria-controls="faq-workshops"
           >
-            Мастер-классы
+            Программа
+          </button>
+
+          <button
+            class="faq__tab"
+            type="button"
+            data-faq-tab="tickets"
+            aria-pressed="false"
+            aria-controls="faq-tickets"
+          >
+            Билеты
           </button>
 
         </div>
 
         <!-- ==================================
-             ПОСЕЩЕНИЕ ПАРКА
+             ПРАВИЛА ПОСЕЩЕНИЯ
         =================================== -->
 
         <div
@@ -166,71 +168,233 @@
         >
 
           <h3 class="faq__panel-title">
-            Посещение парка
+            Правила посещения
           </h3>
 
-          <details class="faq__item" name="faq-visit">
-
-            <summary class="faq__question">
-              <span>Сколько длится посещение?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-              <p class="faq__text">В среднем посещение занимает 1,5–2 часа. Время пребывания в парке не ограничено, поэтому можно подольше задержаться в любимых локациях и сделать фотографии.</p>
-            </div>
-
-          </details>
+          <!-- QUESTION 1 -->
 
           <details class="faq__item" name="faq-visit">
 
             <summary class="faq__question">
+
               <span>С какого возраста будет интересно?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Выставка рассчитана на детей от 5 лет и взрослых. Дети до 3 лет включительно посещают парк бесплатно в сопровождении взрослого.</p>
+
+              <p class="faq__text">
+                Выставка рассчитана на детей от 5 лет
+                и взрослых. Дети до 3 лет включительно
+                посещают парк бесплатно
+                в сопровождении взрослого.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 2 -->
+
           <details class="faq__item" name="faq-visit">
 
             <summary class="faq__question">
-              <span>Можно ли взять мантию напрокат?</span>
+
+              <span>Можно ли прийти в парк без детей?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Да. Прокат мантии стоит 300 ₽ на всё время посещения. Доступны цвета четырёх факультетов, а также размеры для детей и взрослых.</p>
+
+              <p class="faq__text">
+                Да, парк открыт для взрослых посетителей
+                независимо от того, сопровождают ли они детей.
+
+                Во время новогодней программы взрослый
+                входной билет стоимостью 3 500 ₽
+                позволяет посетить парк и пройти экскурсию.
+
+                На детский новогодний интерактив взрослый
+                проходит вместе с ребёнком.
+                Один родитель сопровождает одного ребёнка
+                без дополнительной оплаты представления.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 3 -->
+
           <details class="faq__item" name="faq-visit">
 
             <summary class="faq__question">
+
+              <span>Можно ли ребёнку прийти без взрослого?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Дети до 13 лет включительно посещают
+                парк в сопровождении взрослого.
+
+                С 14 лет возможно самостоятельное посещение.
+
+                Во время новогоднего интерактива родитель
+                может остаться с ребёнком в зале
+                или вернуться за ним через час.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 4 -->
+
+          <details class="faq__item" name="faq-visit">
+
+            <summary class="faq__question">
+
+              <span>
+                Где родителю подождать во время новогоднего интерактива?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Рекомендуем остаться с ребёнком в зале.
+
+                Аниматоры проводят праздничную программу,
+                индивидуальный присмотр за детьми
+                не предусмотрен.
+
+                Если вы хотите прогуляться по ЦДМ,
+                проводите ребёнка в зал и вернитесь
+                за ним к окончанию интерактива через час.
+
+                Зона ожидания в парке небольшая,
+                наличие свободных мест не гарантируется.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 5 -->
+
+          <details class="faq__item" name="faq-visit">
+
+            <summary class="faq__question">
+
+              <span>
+                За сколько времени нужно прийти на новогоднюю программу?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Рекомендуем прийти за 15 минут
+                до начала экскурсии.
+
+                В расписании указано время
+                начала экскурсии по парку.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 6 -->
+
+          <details class="faq__item" name="faq-visit">
+
+            <summary class="faq__question">
+
               <span>Можно ли фотографировать?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Фотографироваться можно во всех локациях, в том числе со вспышкой. Профессиональную фотосъёмку необходимо заранее согласовать по телефону.</p>
+
+              <p class="faq__text">
+                Фотографироваться можно во всех локациях,
+                в том числе со вспышкой.
+
+                Профессиональную фотосъёмку необходимо
+                заранее согласовать по телефону.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 7 -->
+
           <details class="faq__item" name="faq-visit">
 
             <summary class="faq__question">
-              <span>Где вас найти?</span>
+
+              <span>Где находится гардероб?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
 
-              <p class="faq__text">Москва, Театральный проезд, 5, строение 1. Центральный детский магазин на Лубянке, 4-й этаж. От метро «Лубянка» около двух минут пешком.</p>
+              <p class="faq__text">
+                Перед посещением парка верхнюю одежду
+                можно оставить в гардеробе Центрального
+                детского магазина на нулевом этаже.
+
+                Вход в парк расположен на 4-м этаже.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 8 -->
+
+          <details class="faq__item" name="faq-visit">
+
+            <summary class="faq__question">
+
+              <span>Где вас найти?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Москва, Театральный проезд, 5, строение 1.
+
+                Центральный детский магазин на Лубянке,
+                4-й этаж.
+
+                От станции метро «Лубянка»
+                около двух минут пешком.
+              </p>
 
               <a class="faq__link" href="#contacts">
                 Как добраться →
@@ -240,15 +404,258 @@
 
           </details>
 
-          <details class="faq__item" name="faq-visit">
+        </div>
+
+        <!-- ==================================
+             ПРОГРАММА
+        =================================== -->
+
+        <div
+          class="faq__panel"
+          id="faq-workshops"
+          data-faq-panel="workshops"
+        >
+
+          <h3 class="faq__panel-title">
+            Программа
+          </h3>
+
+          <!-- QUESTION 1 -->
+
+          <details class="faq__item" name="faq-workshops">
 
             <summary class="faq__question">
-              <span>Где находится гардероб?</span>
+
+              <span>Сколько длится посещение парка?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Верхнюю одежду можно оставить в гардеробе ЦДМ на нулевом этаже. Вход в парк расположен на 4-м этаже.</p>
+
+              <p class="faq__text">
+                В среднем посещение занимает 1,5–2 часа.
+
+                Время пребывания в парке не ограничено,
+                поэтому можно подольше задержаться
+                в любимых локациях
+                и сделать фотографии.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 2 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>Сколько длится новогодняя программа?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Общая продолжительность новогодней
+                программы составляет 2,5 часа.
+
+                Экскурсия по парку занимает 1,5 часа,
+                а праздничный интерактив
+                в отдельном зале — ещё 1 час.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 3 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>
+                С какого возраста можно участвовать в мастер-классах?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Творческие мастер-классы доступны
+                для детей от 4 лет.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 4 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>Какие мастер-классы доступны?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                На выбор предлагаются четыре занятия:
+                создание волшебной палочки,
+                зельеварение, мыловарение
+                и письмо из Хогвартса.
+
+                Продолжительность занятия —
+                от 20 до 30 минут.
+
+                Всё, что вы создадите,
+                можно забрать с собой.
+              </p>
+
+              <a class="faq__link" href="#workshops">
+                Смотреть мастер-классы →
+              </a>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 5 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>
+                Чем мастер-класс отличается от интерактивов парка?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Мастер-класс — это отдельное творческое
+                занятие, на котором участники создают
+                собственные волшебные предметы.
+
+                Интерактивные локации входят в основной
+                маршрут посещения по входному билету.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 6 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>
+                Можно ли добавить мастер-класс к поездке группы?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Да, для организованных групп
+                и школьных классов предусмотрены
+                специальные программы
+                с творческими мастер-классами.
+              </p>
+
+              <a
+                class="faq__link"
+                href="https://harrypotterpark.ru/groups"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Подробнее о групповых программах →
+              </a>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 7 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>
+                Будут ли фотографии с героями на новогодней программе?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Да, праздничная программа предусматривает
+                возможность сделать памятные фотографии
+                с любимыми героями волшебного мира.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 8 -->
+
+          <details class="faq__item" name="faq-workshops">
+
+            <summary class="faq__question">
+
+              <span>
+                Что можно забрать с собой после новогоднего интерактива?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Вместе с Добби ребёнок создаст
+                волшебный кулон защиты от злых чар.
+
+                Юные волшебники смогут самостоятельно
+                выбрать его наполнение —
+                гриву единорога или слёзы дракона.
+
+                Созданный кулон останется
+                на память о приключении.
+
+                Мини-мастер-класс входит
+                в детский билет на новогодний интерактив.
+              </p>
+
             </div>
 
           </details>
@@ -256,7 +663,7 @@
         </div>
 
         <!-- ==================================
-             БИЛЕТЫ И УСЛОВИЯ
+             БИЛЕТЫ
         =================================== -->
 
         <div
@@ -266,73 +673,319 @@
         >
 
           <h3 class="faq__panel-title">
-            Билеты и условия
+            Билеты
           </h3>
 
+          <!-- QUESTION 1 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
+
               <span>Как действует билет?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Билет действует 45 дней с даты покупки. Удобный день и время посещения можно выбрать на сайте или в кассе парка.</p>
+
+              <p class="faq__text">
+                Обычный входной билет действует
+                45 дней с даты покупки.
+
+                Удобный день и время посещения
+                можно выбрать на сайте
+                или непосредственно в кассе парка.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 2 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
+
               <span>Что входит во входной билет?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Посещение интерактивных локаций, более 15 фотозон, взаимодействие с актёрами и волшебными артефактами. Мантии и мастер-классы оплачиваются отдельно или входят в расширенные тарифы.</p>
+
+              <p class="faq__text">
+                Входной билет включает посещение
+                интерактивных локаций,
+                более 15 тематических фотозон,
+                взаимодействие с актёрами
+                и волшебными артефактами.
+
+                Прокат мантий и мастер-классы
+                оплачиваются отдельно
+                или входят в расширенные тарифы.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 3 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
+
               <span>Какой билет нужен ребёнку?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
-              <p class="faq__text">Детям до 3 лет включительно вход бесплатный. От 4 до 13 лет включительно приобретается детский билет, с 14 лет — взрослый. Дети младше 14 лет посещают парк вместе со взрослым.</p>
+
+              <p class="faq__text">
+                Детям до 3 лет включительно
+                вход в парк бесплатный.
+
+                От 4 до 13 лет включительно
+                необходимо приобрести детский билет.
+
+                С 14 лет приобретается взрослый билет.
+
+                Дети младше 14 лет посещают парк
+                в сопровождении взрослого.
+              </p>
+
             </div>
 
           </details>
 
+          <!-- QUESTION 4 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
+
+              <span>
+                Нужен ли билет на новогодний интерактив ребёнку до 3 лет?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Для детей до 3 лет включительно
+                обычное посещение парка бесплатное.
+
+                Родитель оплачивает свой входной билет
+                стоимостью 3 500 ₽.
+
+                Если ребёнок хочет участвовать
+                в новогоднем интерактиве,
+                включая мини-мастер-класс
+                по созданию волшебного кулона,
+                необходимо приобрести отдельный
+                детский билет стоимостью 4 000 ₽.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 5 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
+              <span>С какого возраста нужен взрослый билет?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Взрослый билет приобретается с 14 лет.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 6 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
               <span>Есть ли льготные билеты?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
 
-              <p class="faq__text">Многодетным семьям предоставляется скидка 20% на входные билеты. Пенсионерам, участникам СВО, ветеранам боевых действий и сопровождающим гостей с ОВЗ — 10% на взрослый билет. Посетителям с ОВЗ, ветеранам ВОВ и ветеранам труда — бесплатный вход. Необходимо предъявить документ, подтверждающий право на льготу.</p>
+              <p class="faq__text">
+                Многодетным семьям предоставляется
+                скидка 20% на входные билеты.
+
+                Пенсионерам, участникам СВО,
+                ветеранам боевых действий
+                и сопровождающим гостей с ОВЗ —
+                скидка 10% на взрослый входной билет.
+
+                Посетителям с ОВЗ, ветеранам ВОВ
+                и ветеранам труда предоставляется
+                бесплатный вход.
+
+                Для оформления льготного билета
+                необходимо предъявить документ,
+                подтверждающий право на льготу.
+              </p>
 
             </div>
 
           </details>
 
+          <!-- QUESTION 7 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
-              <span>Как оформить посещение для группы?</span>
+
+              <span>Сколько стоит мастер-класс?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
 
-              <p class="faq__text">Заявки принимаются от 10 человек. Специальные групповые тарифы доступны для групп от 15 человек с понедельника по пятницу.</p>
+              <p class="faq__text">
+                Стоимость одного мастер-класса —
+                1 000 ₽ за участника.
+
+                Продолжительность занятия —
+                20–30 минут.
+
+                Созданное изделие можно забрать с собой.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 8 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
+              <span>
+                Входит ли посещение парка в стоимость мастер-класса?
+              </span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Нет, при отдельной покупке мастер-класса
+                входной билет в парк
+                оплачивается дополнительно.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 9 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
+              <span>Можно ли купить мастер-класс на кассе?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Да, билет на мастер-класс
+                можно приобрести непосредственно
+                в кассе парка.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 10 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
+              <span>Можно ли взять мантию напрокат?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Да. Стоимость проката мантии —
+                300 ₽ на всё время посещения парка.
+
+                Можно выбрать цвета любого
+                из четырёх факультетов.
+
+                Доступны размеры как для детей,
+                так и для взрослых.
+              </p>
+
+            </div>
+
+          </details>
+
+          <!-- QUESTION 11 -->
+
+          <details class="faq__item" name="faq-tickets">
+
+            <summary class="faq__question">
+
+              <span>Как оформить посещение для группы?</span>
+
+              <span class="faq__icon" aria-hidden="true"></span>
+
+            </summary>
+
+            <div class="faq__answer">
+
+              <p class="faq__text">
+                Заявки на групповые посещения
+                принимаются от 10 человек.
+
+                Специальные групповые тарифы
+                доступны для групп от 15 человек
+                с понедельника по пятницу.
+              </p>
 
               <a
                 class="faq__link"
@@ -347,16 +1000,28 @@
 
           </details>
 
+          <!-- QUESTION 12 -->
+
           <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
-              <span>Как оформить возврат?</span>
+
+              <span>Как оформить возврат обычного билета?</span>
+
               <span class="faq__icon" aria-hidden="true"></span>
+
             </summary>
 
             <div class="faq__answer">
 
-              <p class="faq__text">Порядок оформления возврата указан на официальном сайте парка. Если билет приобретён через билетного оператора, необходимо обращаться по месту покупки.</p>
+              <p class="faq__text">
+                Порядок оформления возврата указан
+                на официальном сайте парка.
+
+                Если билет приобретён через
+                билетного оператора,
+                необходимо обращаться по месту покупки.
+              </p>
 
               <a
                 class="faq__link"
@@ -371,125 +1036,28 @@
 
           </details>
 
-        </div>
+          <!-- QUESTION 13 -->
 
-        <!-- ==================================
-             МАСТЕР-КЛАССЫ
-        =================================== -->
-
-        <div
-          class="faq__panel"
-          id="faq-workshops"
-          data-faq-panel="workshops"
-        >
-
-          <h3 class="faq__panel-title">
-            Мастер-классы
-          </h3>
-
-          <details class="faq__item" name="faq-workshops">
+          <details class="faq__item" name="faq-tickets">
 
             <summary class="faq__question">
-              <span>С какого возраста можно участвовать?</span>
+
+              <span>
+                Как оформить возврат или перенос новогоднего билета?
+              </span>
+
               <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
 
-            <div class="faq__answer">
-              <p class="faq__text">Мастер-классы доступны для детей от 4 лет.</p>
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Сколько стоит мастер-класс?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-              <p class="faq__text">Стоимость одного занятия составляет 1 000 ₽ за участника. Продолжительность — 20–30 минут. Созданное изделие можно забрать с собой.</p>
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Какие мастер-классы доступны?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
             </summary>
 
             <div class="faq__answer">
 
-              <p class="faq__text">На выбор предлагаются четыре занятия: создание волшебной палочки, зельеварение, мыловарение и письмо из Хогвартса.</p>
-
-              <a class="faq__link" href="#workshops">
-                Смотреть мастер-классы →
-              </a>
-
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Входит ли посещение парка в эту цену?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-              <p class="faq__text">Нет, при отдельной покупке мастер-класса входной билет в парк оплачивается дополнительно.</p>
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Можно ли купить мастер-класс на кассе?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-              <p class="faq__text">Да, билет на мастер-класс можно приобрести непосредственно в кассе парка.</p>
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Чем мастер-класс отличается от интерактивов парка?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-              <p class="faq__text">Мастер-класс — это отдельное творческое занятие. Интерактивные локации входят в маршрут посещения по входному билету.</p>
-            </div>
-
-          </details>
-
-          <details class="faq__item" name="faq-workshops">
-
-            <summary class="faq__question">
-              <span>Можно ли добавить мастер-класс к поездке группы?</span>
-              <span class="faq__icon" aria-hidden="true"></span>
-            </summary>
-
-            <div class="faq__answer">
-
-              <p class="faq__text">Да, для организованных групп и школьных классов предусмотрены специальные программы с мастер-классами.</p>
-
-              <a
-                class="faq__link"
-                href="https://harrypotterpark.ru/groups"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Подробнее о групповых программах →
-              </a>
+              <p class="faq__text">
+                По вопросам возврата билетов
+                или переноса даты посещения
+                новогодней программы необходимо
+                обратиться в службу поддержки Telegreen.
+              </p>
 
             </div>
 

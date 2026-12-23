@@ -2435,15 +2435,36 @@ if (document.readyState === "loading") {
     }
 
 
-    tabs.forEach(function (tab) {
+   tabs.forEach((tab) => {
+  tab.addEventListener("click", () => {
 
-      tab.addEventListener('click', function () {
+    const category = tab.dataset.faqTab;
 
-        activateTab(tab.dataset.faqTab);
+    tabs.forEach((item) => {
 
-      });
+      const isActive = item === tab;
+
+      item.classList.toggle(
+        "faq__tab--active",
+        isActive
+      );
+
+      item.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
 
     });
+
+    panels.forEach((panel) => {
+
+      panel.hidden =
+        panel.dataset.faqPanel !== category;
+
+    });
+
+  });
+});
 
 
     // ========================================
@@ -2491,3 +2512,147 @@ if (document.readyState === "loading") {
   }
 
 })();
+
+// ========================================
+// FAQ — SHOW MORE QUESTIONS
+// ========================================
+
+function initFaqShowMore() {
+
+  const faq = document.querySelector("#faq");
+
+  if (!faq || faq.dataset.showMoreInitialized === "true") {
+    return;
+  }
+
+  faq.dataset.showMoreInitialized = "true";
+
+  const LIMIT = 5;
+
+  const panels = faq.querySelectorAll(".faq__panel");
+  const tabs = faq.querySelectorAll(".faq__tab");
+
+  const resetFunctions = [];
+
+
+  panels.forEach((panel) => {
+
+    const items = Array.from(
+      panel.querySelectorAll(".faq__item")
+    );
+
+    if (items.length <= LIMIT) {
+      return;
+    }
+
+    let expanded = false;
+
+
+    // CREATE BUTTON
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "faq__more";
+
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", panel.id);
+
+    panel.append(button);
+
+
+    // UPDATE QUESTIONS
+
+    function updateQuestions() {
+
+      items.forEach((item, index) => {
+
+        const shouldHide =
+          !expanded && index >= LIMIT;
+
+        if (shouldHide && item.open) {
+          item.open = false;
+        }
+
+        item.hidden = shouldHide;
+
+      });
+
+
+      // UPDATE BUTTON
+
+      button.textContent = expanded
+        ? "Свернуть вопросы ↑"
+        : `Показать все вопросы (${items.length}) ↓`;
+
+      button.setAttribute(
+        "aria-expanded",
+        String(expanded)
+      );
+
+    }
+
+
+    // SHOW / HIDE QUESTIONS
+
+    button.addEventListener("click", () => {
+
+      expanded = !expanded;
+
+      updateQuestions();
+
+    });
+
+
+    // RESET CATEGORY
+
+    resetFunctions.push(() => {
+
+      expanded = false;
+
+      updateQuestions();
+
+    });
+
+
+    // INITIAL STATE
+
+    updateQuestions();
+
+  });
+
+
+  // RESET ON CATEGORY CHANGE
+
+  tabs.forEach((tab) => {
+
+    tab.addEventListener("click", () => {
+
+      resetFunctions.forEach((reset) => {
+        reset();
+      });
+
+    });
+
+  });
+
+}
+
+
+// ========================================
+// INITIALIZATION
+// ========================================
+
+if (document.readyState === "loading") {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    initFaqShowMore,
+    { once: true }
+  );
+
+} else {
+
+  initFaqShowMore();
+
+}
