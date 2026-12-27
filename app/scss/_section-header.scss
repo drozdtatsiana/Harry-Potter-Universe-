@@ -1,0 +1,357 @@
+/* ========================================
+   SECTION HEADER — ЕДИНЫЕ СТИЛИ
+======================================== */
+
+$header-gold: #e8bd70;
+$header-gold-light: #ffe6a6;
+$header-cream: #f6dfad;
+
+$header-eyebrow-size: 14px;
+$header-title-size: 50px;
+$header-subtitle-size: 19px;
+
+$header-sections:
+  tickets,
+  locations,
+  workshops,
+  certificates,
+  birthday,
+  gallery,
+  faq,
+  reviews;
+
+
+/* ========================================
+   ОБЩАЯ ШАПКА СЕКЦИЙ
+======================================== */
+
+@each $section in $header-sections {
+
+  section##{$section}.#{$section} {
+
+    .#{$section}__header {
+      position: relative;
+      z-index: 2;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+
+      gap: 0;
+
+      width: 100%;
+
+      margin: 0 auto 38px;
+      padding: 0;
+
+      text-align: center;
+    }
+
+
+    /* ======================================
+       НАДЗАГОЛОВОК — 14 PX
+    ====================================== */
+
+    .#{$section}__header > .#{$section}__eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 14px;
+
+      margin: 0 0 16px;
+      padding: 0;
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: $header-eyebrow-size;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      color: $header-gold;
+
+      span {
+        font-size: 18px;
+        color: $header-gold-light;
+      }
+    }
+
+
+    /* ======================================
+       ЗАГОЛОВОК — 50 PX
+    ====================================== */
+
+    .#{$section}__header > :is(
+      .#{$section}__heading,
+      .#{$section}__title,
+      h2
+    ) {
+      width: 100%;
+
+      max-width: 1100px;
+
+      margin: 0 auto;
+      padding: 0;
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: $header-title-size;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0;
+
+      text-align: center;
+
+      color: $header-cream;
+    }
+
+
+    /* ======================================
+       ПОДЗАГОЛОВОК — 19 PX
+    ====================================== */
+
+    .#{$section}__header > .#{$section}__subtitle {
+      width: 100%;
+      max-width: 850px;
+
+      margin: 0 auto;
+      padding: 0;
+
+      font-family: "Cormorant Garamond", serif;
+      font-size: $header-subtitle-size;
+      font-weight: 600;
+      line-height: 1.55;
+      letter-spacing: 0;
+
+      text-align: center;
+
+      color: $header-cream;
+    }
+
+
+    /* ======================================
+       ЗОЛОТОЙ РАЗДЕЛИТЕЛЬ
+    ====================================== */
+
+    .section-heading__decoration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-shrink: 0;
+
+      gap: 18px;
+
+      width: 100%;
+      max-width: 390px;
+      height: 50px;
+
+      margin: 12px auto 16px;
+
+      color: $header-gold-light;
+    }
+
+
+    /* ======================================
+       СОВА
+    ====================================== */
+
+    .section-heading__owl {
+      display: block;
+
+      flex-shrink: 0;
+
+      width: 105px;
+      height: 46px;
+
+      color: $header-gold-light;
+
+      filter: drop-shadow(
+        0 0 7px rgba(232, 189, 112, .25)
+      );
+    }
+
+
+    /* ======================================
+       ЗОЛОТЫЕ ЛИНИИ
+    ====================================== */
+
+    .section-heading__line {
+      display: block;
+
+      flex: 1 1 0;
+
+      min-width: 0;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        $header-gold
+      );
+
+      &:last-child {
+        background: linear-gradient(
+          90deg,
+          $header-gold,
+          transparent
+        );
+      }
+    }
+  }
+}
+
+
+/* ========================================
+   TABLET — 1024 PX
+======================================== */
+
+@media (max-width: 1024px) {
+
+  @each $section in $header-sections {
+
+    section##{$section}.#{$section} {
+
+      .#{$section}__header {
+        margin-bottom: 35px;
+      }
+
+      .#{$section}__header > .#{$section}__subtitle {
+        max-width: 690px;
+      }
+    }
+  }
+}
+
+
+/* ========================================
+   MOBILE — 639 PX
+======================================== */
+
+@media (max-width: 639px) {
+
+  @each $section in $header-sections {
+
+    section##{$section}.#{$section} {
+
+      .#{$section}__header {
+        margin-bottom: 30px;
+      }
+
+      .#{$section}__header > .#{$section}__eyebrow {
+        margin-bottom: 12px;
+
+        font-size: 12px;
+        letter-spacing: 3px;
+      }
+
+      .#{$section}__header > :is(
+        .#{$section}__heading,
+        .#{$section}__title,
+        h2
+      ) {
+        font-size: 38px;
+      }
+
+      .#{$section}__header > .#{$section}__subtitle {
+        font-size: 17px;
+      }
+
+      .section-heading__decoration {
+        max-width: 320px;
+        height: 44px;
+
+        gap: 14px;
+
+        margin: 10px auto 12px;
+      }
+
+      .section-heading__owl {
+        width: 90px;
+        height: 42px;
+      }
+    }
+  }
+}
+
+
+/* ========================================
+   SMALL MOBILE — 480 PX
+======================================== */
+
+@media (max-width: 480px) {
+
+  @each $section in $header-sections {
+
+    section##{$section}.#{$section} {
+
+      .#{$section}__header {
+        margin-bottom: 28px;
+      }
+
+      .#{$section}__header > :is(
+        .#{$section}__heading,
+        .#{$section}__title,
+        h2
+      ) {
+        font-size: 34px;
+      }
+
+      .#{$section}__header > .#{$section}__subtitle {
+        font-size: 16px;
+      }
+
+      .section-heading__decoration {
+        max-width: 280px;
+
+        gap: 12px;
+      }
+
+      .section-heading__owl {
+        width: 80px;
+        height: 38px;
+      }
+    }
+  }
+}
+
+
+/* ========================================
+   VERY SMALL MOBILE — 360 PX
+======================================== */
+
+@media (max-width: 360px) {
+
+  @each $section in $header-sections {
+
+    section##{$section}.#{$section} {
+
+      .#{$section}__header > .#{$section}__eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+
+      .#{$section}__header > :is(
+        .#{$section}__heading,
+        .#{$section}__title,
+        h2
+      ) {
+        font-size: 30px;
+      }
+
+      .#{$section}__header > .#{$section}__subtitle {
+        font-size: 15px;
+      }
+
+      .section-heading__decoration {
+        max-width: 240px;
+      }
+
+      .section-heading__owl {
+        width: 75px;
+        height: 35px;
+      }
+    }
+  }
+}

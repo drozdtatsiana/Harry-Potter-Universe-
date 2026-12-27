@@ -15,6 +15,21 @@ $ticket-gold-light: #fff0c9;
 $ticket-cream: #faf3df;
 $ticket-cream-dark: #e4d2a9;
 
+$ticket-heading: #f6dfad;
+$ticket-owl: #e8bd70;
+
+$ticket-description-dark: #654d73;
+$ticket-description-light: #e8d5aa;
+
+
+// ========================================
+// TICKETS — ANIMATION
+// ========================================
+
+$ticket-transition: 1.4s ease-in-out;
+
+$ticket-motion: .55s cubic-bezier(.22, 1, .36, 1);
+
 
 // ========================================
 // TICKETS — SECTION
@@ -23,12 +38,19 @@ $ticket-cream-dark: #e4d2a9;
 .magic-world .tickets {
   position: relative;
   isolation: isolate;
+
   padding: 55px 0 45px;
+
   overflow: hidden;
+
   background: #101626;
+
   border: none;
   border-top: 1px solid #d9b778;
-  box-shadow: inset 0 8px 20px -15px rgba(229, 189, 112, .65);
+
+  box-shadow:
+    inset 0 8px 20px -15px rgba(229, 189, 112, .65);
+
   scroll-margin-top: 90px;
 
   > .container {
@@ -36,110 +58,209 @@ $ticket-cream-dark: #e4d2a9;
     z-index: 2;
   }
 
-  // HEADER
+  // ======================================
+  // CANVAS — MAGICAL GOLDEN PARTICLES
+  // ======================================
+
+  &__canvas {
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: 250px;
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  // ======================================
+  // PICTURE
+  // ======================================
+
+  &__picture {
+    display: contents;
+  }
+
+  // ======================================
+  // SECTION HEADER
+  // STANDARD: 14 / 50 / 19
+  // ======================================
 
   &__header {
     position: relative;
     z-index: 2;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     width: 100%;
+
     margin: 0 auto 38px;
+
     text-align: center;
   }
+
+  // EYEBROW — 14 PX
 
   &__eyebrow {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 14px;
-    margin-bottom: 18px;
-    font-family: $font-title;
+
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    line-height: 1.4;
     letter-spacing: 4px;
-    color: $ticket-gold;
+    text-transform: uppercase;
+
+    color: $ticket-owl;
 
     span {
-      font-size: 19px;
-      color: $ticket-gold-light;
+      font-size: 17px;
+
+      color: #ffe6a6;
     }
   }
 
+  // HEADING — 50 PX
+
   &__heading {
-  margin: 0;
+    width: 100%;
 
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(36px, 4vw, 50px);
-  font-weight: 700;
-  line-height: 1.15;
+    margin: 0;
+    padding: 0;
 
-  color: #f6dfad;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.15;
 
-  text-align: center;
+    color: $ticket-heading;
 
-  text-shadow: none;
-}
+    text-align: center;
+    text-shadow: none;
+  }
+
+  // ======================================
+  // DECORATION — GOLDEN OWL
+  // ======================================
 
   &__decoration {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    width: min(520px, 90%);
-    margin: 18px auto 15px;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 520px;
+    height: 50px;
+
+    margin: 18px auto 16px;
+
+    color: $ticket-owl;
+
+    pointer-events: none;
   }
 
   &__line {
     display: block;
-    flex: 1;
+
+    flex: 1 1 0;
+
+    min-width: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #e8bd70, #ffe6a6);
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      $ticket-owl 100%
+    );
 
     &:last-child {
-      transform: rotate(180deg);
+      background: linear-gradient(
+        90deg,
+        $ticket-owl 0%,
+        transparent 100%
+      );
     }
   }
 
   &__bird {
     display: block;
-    flex: 0 0 auto;
-    width: 150px;
-    height: 65px;
-    overflow: visible;
+
+    flex-shrink: 0;
+
+    width: 105px;
+    min-width: 105px;
+    height: 48px;
+
+    color: $ticket-owl;
+
+    filter: drop-shadow(
+      0 0 7px rgba(232, 189, 112, .2)
+    );
   }
 
+  // SUBTITLE — 19 PX
+
   &__subtitle {
-    margin: 0;
-    font-family: $font-title;
-    font-size: 20px;
-    font-weight: 500;
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
     line-height: 1.5;
-    color: $ticket-gold-light;
+
+    color: $ticket-heading;
+
     text-align: center;
   }
 
+  // ======================================
   // DECORATIONS
+  // ======================================
 
   &__decor {
     position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
     z-index: 0;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
   }
 
   // PURPLE CLOAK
 
   &__cloak {
     position: absolute;
+
     top: 130px;
     left: -65px;
+
     width: clamp(200px, 25vw, 360px);
     max-width: none;
     height: auto;
+
     opacity: .95;
+
     transform: rotate(-6deg);
   }
 
@@ -147,64 +268,94 @@ $ticket-cream-dark: #e4d2a9;
 
   &__wand {
     position: absolute;
+
     right: -25px;
     bottom: 60px;
+
     width: clamp(200px, 26vw, 380px);
     max-width: none;
     height: auto;
+
     opacity: .95;
+
     transform: rotate(-10deg);
   }
 
+  // ======================================
   // CARDS GRID
+  // ======================================
 
   &__inner {
     position: relative;
+    z-index: 2;
+
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
     align-items: stretch;
+
     gap: 15px;
+
     width: 100%;
     max-width: 1080px;
+
     margin: 0 auto;
-    z-index: 2;
   }
 
+  // ======================================
   // TICKET CARD
+  // ======================================
 
   &__card {
     --ticket-active: 0;
     --ticket-text: #{$ticket-purple};
-    --ticket-description: #654d73;
+    --ticket-description: #{$ticket-description-dark};
 
     position: relative;
     isolation: isolate;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     width: 100%;
     min-width: 0;
     min-height: 500px;
+
     margin: 0;
+
     padding: 36px 25px 64px;
+
     border: none;
     border-radius: 0;
+
     background: transparent;
+
     box-shadow: none;
+
     text-align: center;
+
     color: var(--ticket-text);
 
     transition:
-      color .8s cubic-bezier(.22, 1, .36, 1),
-      transform .8s cubic-bezier(.22, 1, .36, 1),
-      filter .8s ease;
+      color $ticket-transition,
+      transform $ticket-motion,
+      filter $ticket-motion;
 
+    // ====================================
     // LIGHT BACKGROUND
+    // ====================================
 
     &::before {
       content: "";
+
       position: absolute;
+      z-index: -2;
+
       inset: 4.8% 5.2%;
+
       border: none;
       border-radius: 28px;
 
@@ -221,16 +372,22 @@ $ticket-cream-dark: #e4d2a9;
         );
 
       box-shadow: none;
+
       pointer-events: none;
-      z-index: -2;
     }
 
+    // ====================================
     // PURPLE BACKGROUND
+    // ====================================
 
     &::after {
       content: "";
+
       position: absolute;
+      z-index: -1;
+
       inset: 4.8% 5.2%;
+
       border: none;
       border-radius: 28px;
 
@@ -248,10 +405,10 @@ $ticket-cream-dark: #e4d2a9;
 
       opacity: var(--ticket-active);
 
-      transition: opacity .8s cubic-bezier(.22, 1, .36, 1);
+      transition:
+        opacity $ticket-transition;
 
       pointer-events: none;
-      z-index: -1;
     }
 
     // DEFAULT ACTIVE CARD
@@ -259,52 +416,67 @@ $ticket-cream-dark: #e4d2a9;
     &--accent {
       --ticket-active: 1;
       --ticket-text: #fff0d0;
-      --ticket-description: #ebd9f3;
+      --ticket-description: #{$ticket-description-light};
     }
   }
 
+  // ======================================
   // ORIGINAL GOLDEN FRAME
+  // ======================================
 
   &__frame {
     position: absolute;
+    z-index: 5;
+
     inset: 0;
+
     width: 100%;
     height: 100%;
-    background: url("../images/ticket-frame.png") center / 100% 100% no-repeat;
+
+    background:
+      url("../images/ticket-frame.png")
+      center / 100% 100% no-repeat;
+
     pointer-events: none;
-    z-index: 5;
   }
 
+  // ======================================
   // KEYBOARD FOCUS
+  // ======================================
 
   &__inner:has(.tickets__card:focus-within) {
+
     .tickets__card {
       --ticket-active: 0;
       --ticket-text: #{$ticket-purple};
-      --ticket-description: #654d73;
+      --ticket-description: #{$ticket-description-dark};
     }
 
     .tickets__card:focus-within {
       --ticket-active: 1;
       --ticket-text: #fff0d0;
-      --ticket-description: #ebd9f3;
+      --ticket-description: #{$ticket-description-light};
     }
   }
 
+  // ======================================
   // SMOOTH HOVER
+  // ======================================
 
   @media (hover: hover) {
+
     &__inner:has(.tickets__card:hover) {
+
       .tickets__card {
         --ticket-active: 0;
         --ticket-text: #{$ticket-purple};
-        --ticket-description: #654d73;
+        --ticket-description: #{$ticket-description-dark};
       }
 
       .tickets__card:hover {
         --ticket-active: 1;
         --ticket-text: #fff0d0;
-        --ticket-description: #ebd9f3;
+        --ticket-description: #{$ticket-description-light};
 
         transform: translateY(-5px);
 
@@ -315,100 +487,157 @@ $ticket-cream-dark: #e4d2a9;
     }
   }
 
+  // ======================================
   // STAR
+  // ======================================
 
   &__star {
     position: relative;
+
     display: block;
+
     margin-bottom: 5px;
+
     font-size: 18px;
     line-height: 1;
+
     color: $ticket-gold;
-    text-shadow: 0 0 8px rgba(229, 189, 112, .4);
+
+    text-shadow:
+      0 0 8px rgba(229, 189, 112, .4);
   }
 
+  // ======================================
   // LABEL
+  // ======================================
 
   &__label {
     margin: 0 0 10px;
+
     font-family: $font-title;
     font-size: 16px;
     font-weight: 500;
     line-height: 1.2;
+
     color: var(--ticket-description);
-    transition: color .8s cubic-bezier(.22, 1, .36, 1);
+
+    transition:
+      color $ticket-transition;
   }
 
+  // ======================================
   // ICON
+  // ======================================
 
   &__icon {
     display: block;
+
     width: 76px;
     height: 76px;
+
     margin: 0 auto 10px;
+
     object-fit: contain;
+
     flex-shrink: 0;
-    filter: drop-shadow(0 3px 5px rgba(229, 189, 112, .25));
+
+    filter: drop-shadow(
+      0 3px 5px rgba(229, 189, 112, .25)
+    );
   }
 
-  // TITLE
+  // ======================================
+  // CARD TITLE
+  // ======================================
 
   &__title {
     display: flex;
     align-items: center;
     justify-content: center;
+
     min-height: 56px;
+
     margin: 0 0 7px;
+
     font-family: $font-title;
     font-size: 28px;
     font-weight: 700;
     line-height: 1.05;
+
     color: var(--ticket-text);
-    transition: color .8s cubic-bezier(.22, 1, .36, 1);
+
+    transition:
+      color $ticket-transition;
   }
 
+  // ======================================
   // AGE
+  // ======================================
 
   &__age {
     margin: 0 0 8px;
+
     font-family: $font-title;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.2;
+
     color: var(--ticket-text);
-    transition: color .8s cubic-bezier(.22, 1, .36, 1);
+
+    transition:
+      color $ticket-transition;
   }
 
+  // ======================================
   // DESCRIPTION
+  // ======================================
 
   &__description {
     min-height: 44px;
+
     margin: 0 0 10px;
+
     font-family: $font-title;
     font-size: 17px;
     font-weight: 500;
     line-height: 1.3;
+
     color: var(--ticket-description);
-    transition: color .8s cubic-bezier(.22, 1, .36, 1);
+
+    transition:
+      color $ticket-transition;
   }
 
+  // ======================================
   // DIVIDER
+  // ======================================
 
   &__divider {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
+
     width: 100%;
+
     margin: auto 0 8px;
+
     font-size: 12px;
+
     color: $ticket-gold;
 
     span {
       display: block;
+
       width: 40px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, $ticket-gold);
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        $ticket-gold
+      );
 
       &:last-child {
         transform: rotate(180deg);
@@ -416,32 +645,48 @@ $ticket-cream-dark: #e4d2a9;
     }
   }
 
+  // ======================================
   // PRICE
+  // ======================================
 
   &__price {
     display: block;
+
     margin: 0 0 12px;
+
     font-family: $font-title;
     font-size: 34px;
     font-weight: 700;
     line-height: 1.1;
+
     color: var(--ticket-text);
+
     white-space: nowrap;
-    transition: color .8s cubic-bezier(.22, 1, .36, 1);
+
+    transition:
+      color $ticket-transition;
   }
 
+  // ======================================
   // BUTTON
+  // ======================================
 
   &__button {
     position: relative;
+    z-index: 6;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 10px;
+
     width: 100%;
     max-width: 195px;
     min-height: 40px;
+
     padding: 8px 12px;
+
     border: 1px solid #fff0ca;
     border-radius: 30px;
 
@@ -461,7 +706,10 @@ $ticket-cream-dark: #e4d2a9;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.1;
+
     color: $ticket-purple;
+
+    text-decoration: none;
     white-space: nowrap;
 
     transition:
@@ -469,29 +717,45 @@ $ticket-cream-dark: #e4d2a9;
       transform .35s ease,
       filter .35s ease;
 
-    z-index: 6;
-
     span {
       font-size: 18px;
     }
 
     &:hover {
+      color: $ticket-purple;
+
       transform: translateY(-2px);
+
       filter: brightness(1.08);
-      box-shadow: 0 0 18px rgba(229, 189, 112, .65);
+
+      box-shadow:
+        0 0 18px rgba(229, 189, 112, .65);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ticket-purple-light;
+      outline-offset: 4px;
     }
   }
 
+  // ======================================
   // MAGIC BOOK
+  // ======================================
 
   &__book {
     position: absolute;
+    z-index: 6;
+
     bottom: 22px;
     left: 50%;
+
     width: 65px;
     height: 38px;
+
     object-fit: contain;
+
     transform: translateX(-50%);
+
     opacity: var(--ticket-active);
 
     filter: drop-shadow(
@@ -499,47 +763,62 @@ $ticket-cream-dark: #e4d2a9;
     );
 
     transition:
-      opacity .8s cubic-bezier(.22, 1, .36, 1),
-      filter .8s ease;
+      opacity $ticket-transition,
+      filter $ticket-transition;
 
     pointer-events: none;
-    z-index: 6;
   }
 
+  // ======================================
   // FREE ADMISSION NOTICE
+  // ======================================
 
   &__notice {
     position: relative;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 12px;
+
     width: fit-content;
     max-width: 100%;
+
     margin: 22px auto 0;
     padding: 12px 25px;
+
     border: 1px solid rgba(229, 189, 112, .55);
     border-radius: 30px;
+
     background: rgba(64, 35, 83, .35);
+
     font-family: $font-title;
     font-size: 21px;
     font-weight: 500;
-    color: #e8d5f5;
+
+    color: $ticket-description-light;
+
     text-align: center;
-    box-shadow: 0 0 15px rgba(117, 75, 150, .15);
+
+    box-shadow:
+      0 0 15px rgba(117, 75, 150, .15);
 
     p {
       margin: 0;
+
       color: inherit;
     }
 
     span {
-      color: $ticket-gold;
       font-size: 15px;
+
+      color: $ticket-gold;
     }
 
     strong {
       font-weight: 700;
+
       color: $ticket-gold-light;
     }
   }
@@ -551,14 +830,18 @@ $ticket-cream-dark: #e4d2a9;
 // ========================================
 
 @media (max-width: 1440px) {
+
   .magic-world .tickets {
+
     &__cloak {
       left: -80px;
+
       width: 320px;
     }
 
     &__wand {
       right: -45px;
+
       width: 340px;
     }
   }
@@ -570,11 +853,14 @@ $ticket-cream-dark: #e4d2a9;
 // ========================================
 
 @media (max-width: 1200px) {
+
   .magic-world .tickets {
+
     padding: 50px 0 40px;
 
     &__inner {
       max-width: 870px;
+
       gap: 15px;
     }
 
@@ -588,11 +874,13 @@ $ticket-cream-dark: #e4d2a9;
 
     &__cloak {
       left: -100px;
+
       width: 290px;
     }
 
     &__wand {
       right: -65px;
+
       width: 300px;
     }
   }
@@ -604,7 +892,9 @@ $ticket-cream-dark: #e4d2a9;
 // ========================================
 
 @media (max-width: 1024px) {
+
   .magic-world .tickets {
+
     &__inner {
       gap: 12px;
     }
@@ -643,17 +933,25 @@ $ticket-cream-dark: #e4d2a9;
 // ========================================
 
 @media (max-width: 960px) {
+
   .magic-world .tickets {
+
     &__inner {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
       max-width: 600px;
+
       gap: 20px;
     }
 
     &__card {
+
       &:last-child {
         grid-column: 1 / -1;
+
         justify-self: center;
+
         width: calc((100% - 20px) / 2);
       }
     }
@@ -672,25 +970,92 @@ $ticket-cream-dark: #e4d2a9;
 
 
 // ========================================
-// RESPONSIVE — 639
+// RESPONSIVE — 767
 // ========================================
 
-@media (max-width: 639px) {
-  .magic-world .tickets {
-    padding: 40px 0 35px;
+@media (max-width: 767px) {
 
-    &__heading {
-      font-size: 32px;
+  .magic-world .tickets {
+
+    // CANVAS
+
+    &__canvas {
+      height: 230px;
+    }
+
+    // HEADER
+
+    &__header {
+      margin-bottom: 32px;
     }
 
     &__subtitle {
-      margin-bottom: 20px;
-      font-size: 20px;
+      max-width: 450px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 639
+// HEADER STANDARD: 12 / 38 / 17
+// ========================================
+
+@media (max-width: 639px) {
+
+  .magic-world .tickets {
+
+    padding: 40px 0 35px;
+
+    // CANVAS
+
+    &__canvas {
+      height: 210px;
     }
 
+    // HEADER
+
+    &__eyebrow {
+      gap: 10px;
+
+      margin-bottom: 14px;
+
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    &__heading {
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    // OWL
+
+    &__decoration {
+      max-width: 340px;
+      height: 42px;
+
+      gap: 16px;
+
+      margin: 14px auto 12px;
+    }
+
+    &__bird {
+      width: 85px;
+      min-width: 85px;
+      height: 40px;
+    }
+
+    // CARDS
+
     &__inner {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+
       max-width: 290px;
+
       gap: 15px;
     }
 
@@ -699,6 +1064,7 @@ $ticket-cream-dark: #e4d2a9;
 
       &:last-child {
         grid-column: auto;
+
         width: 100%;
       }
     }
@@ -710,19 +1076,23 @@ $ticket-cream-dark: #e4d2a9;
     &__cloak {
       top: 100px;
       left: -110px;
+
       width: 230px;
     }
 
     &__wand {
       right: -100px;
       bottom: 60px;
+
       width: 250px;
     }
 
     &__notice {
       gap: 8px;
+
       margin-top: 20px;
       padding: 10px 15px;
+
       font-size: 18px;
     }
   }
@@ -731,16 +1101,42 @@ $ticket-cream-dark: #e4d2a9;
 
 // ========================================
 // RESPONSIVE — 480
+// HEADER STANDARD: 12 / 34 / 16
 // ========================================
 
 @media (max-width: 480px) {
+
   .magic-world .tickets {
+
+    // CANVAS
+
+    &__canvas {
+      height: 190px;
+    }
+
+    // HEADER
+
     &__heading {
-      font-size: 30px;
+      font-size: 34px;
     }
 
     &__subtitle {
-      font-size: 19px;
+      font-size: 16px;
+    }
+
+    &__decoration {
+      max-width: 280px;
+      height: 38px;
+
+      gap: 12px;
+
+      margin: 12px auto 10px;
+    }
+
+    &__bird {
+      width: 80px;
+      min-width: 80px;
+      height: 37px;
     }
 
     &__cloak,
@@ -757,12 +1153,43 @@ $ticket-cream-dark: #e4d2a9;
 
 // ========================================
 // RESPONSIVE — 360
+// HEADER STANDARD: 11 / 30 / 15
 // ========================================
 
 @media (max-width: 360px) {
+
   .magic-world .tickets {
+
+    // CANVAS
+
+    &__canvas {
+      height: 180px;
+    }
+
+    // HEADER
+
+    &__eyebrow {
+      font-size: 11px;
+
+      letter-spacing: 2px;
+    }
+
     &__heading {
-      font-size: 28px;
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    &__decoration {
+      max-width: 240px;
+    }
+
+    &__bird {
+      width: 72px;
+      min-width: 72px;
+      height: 34px;
     }
 
     &__card {
@@ -797,7 +1224,9 @@ $ticket-cream-dark: #e4d2a9;
 // ========================================
 
 @media (prefers-reduced-motion: reduce) {
+
   .magic-world .tickets {
+
     &__card,
     &__card::after,
     &__label,
@@ -808,6 +1237,17 @@ $ticket-cream-dark: #e4d2a9;
     &__book,
     &__button {
       transition: none;
+    }
+
+    &__inner:has(.tickets__card:hover) {
+
+      .tickets__card:hover {
+        transform: none;
+      }
+    }
+
+    &__button:hover {
+      transform: none;
     }
   }
 }

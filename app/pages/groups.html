@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Групповые посещения интерактивного парка для школ, кружков и компаний. Согласуйте программу и дату визита."
+  >
+
+  <title>
+    Для групп и школ — Вселенная Гарри Поттера
+  </title>
+
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+
+<body id="top">
+
+  <div class="wrapper">
+
+<!--=include header.html -->
+
+    <main class="main groups">
+
+      <!-- ОБЩАЯ ИКОНКА СОВЫ -->
+
+      <svg
+        class="groups__symbols"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <symbol id="groups-owl" viewBox="0 0 100 46">
+
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+
+            <path d="M50 17C36 4 15 3 3 8C15 12 20 25 36 29L43 26M50 17C64 4 85 3 97 8C85 12 80 25 64 29L57 26"/>
+
+            <path d="M40 14L43 7L50 12L57 7L60 14Q65 29 50 40Q35 29 40 14Z"/>
+
+            <circle cx="45" cy="19" r="3"/>
+            <circle cx="55" cy="19" r="3"/>
+
+            <path d="M47 25L50 29L53 25ZM8 9L36 23M92 9L64 23"/>
+
+          </g>
+
+        </symbol>
+      </svg>
+
+
+      <!-- ========================================
+           HERO
+      ======================================== -->
+
+      <section
+        class="groups__hero"
+        aria-labelledby="groups-title"
+      >
+
+        <picture
+          class="groups__background"
+          aria-hidden="true"
+        >
+
+          <source
+            srcset="images/groups-hero.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/groups-hero.webp"
+            type="image/webp"
+          >
+
+          <img
+            src="images/groups-hero.jpg"
+            alt=""
+            fetchpriority="high"
+            decoding="async"
+          >
+
+        </picture>
+
+        <div class="container">
+
+        
+
+          <div class="groups__hero-content">
+
+            <p class="groups__eyebrow">
+              ✧ ГРУППАМ И ШКОЛАМ ✧
+            </p>
+
+            <h1 id="groups-title">
+              В мир волшебства — всей компанией
+            </h1>
+
+            <p class="groups__hero-text">
+              Незабываемое путешествие для школьных
+              классов, организованных групп и друзей.
+            </p>
+
+            <a class="groups__button" href="#form">
+              Оставить заявку
+              <span aria-hidden="true">⟶</span>
+            </a>
+
+          </div>
+
+          <ul class="groups__facts">
+
+            <li>
+              <strong>От 15 человек</strong>
+              <span>групповое посещение</span>
+            </li>
+
+            <li>
+              <strong>Около 2 часов</strong>
+              <span>в мире волшебства</span>
+            </li>
+
+            <li>
+              <strong>По будням</strong>
+              <span>групповые тарифы</span>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========================================
+           ДЛЯ КОГО ПОДХОДИТ ПОСЕЩЕНИЕ
+      ======================================== -->
+
+      <section
+        class="groups__section"
+        aria-labelledby="groups-audience"
+      >
+
+        <canvas
+          class="groups__canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container">
+
+          <header class="groups__header">
+
+            <p class="groups__eyebrow">
+              ✧ ВМЕСТЕ В МИР МАГИИ ✧
+            </p>
+
+            <h2 id="groups-audience">
+              Для кого это путешествие
+            </h2>
+
+            <div
+              class="groups__decoration"
+              aria-hidden="true"
+            >
+              <span></span>
+              <svg><use href="#groups-owl"/></svg>
+              <span></span>
+            </div>
+
+            <p class="groups__subtitle">
+              Разделите радость открытия с теми,
+              кто вам дорог
+            </p>
+
+          </header>
+
+          <div class="groups__grid">
+
+            <!-- ШКОЛЫ -->
+
+            <article class="groups__audience">
+
+              <picture>
+
+                <source
+                  srcset="images/groups-school.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-school.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-school.jpg"
+                  alt="Школьники в волшебном классе"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div>
+
+                <h3>Школьным классам</h3>
+
+                <p>
+                  Совместная поездка для учеников
+                  и учителей.
+                </p>
+
+              </div>
+
+            </article>
+
+
+            <!-- ГРУППЫ -->
+
+            <article class="groups__audience">
+
+              <picture>
+
+                <source
+                  srcset="images/groups-team.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-team.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-team.jpg"
+                  alt="Группа путешественников"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div>
+
+                <h3>Организованным группам</h3>
+
+                <p>
+                  Для кружков, лагерей и
+                  туристических групп.
+                </p>
+
+              </div>
+
+            </article>
+
+
+            <!-- ДРУЗЬЯ -->
+
+            <article class="groups__audience">
+
+              <picture>
+
+                <source
+                  srcset="images/groups-friends.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-friends.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-friends.jpg"
+                  alt="Друзья в волшебном парке"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div>
+
+                <h3>Друзьям и коллегам</h3>
+
+                <p>
+                  Общее приключение для вашей компании.
+                </p>
+
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========================================
+           ГРУППОВЫЕ ТАРИФЫ
+      ======================================== -->
+
+      <section
+        class="groups__section groups__section--tariffs"
+        aria-labelledby="groups-tariffs"
+      >
+
+        <canvas
+          class="groups__canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container">
+
+          <header class="groups__header">
+
+            <p class="groups__eyebrow">
+              ✧ ГРУППОВЫЕ ТАРИФЫ ✧
+            </p>
+
+            <h2 id="groups-tariffs">
+              Выберите своё приключение
+            </h2>
+
+            <div
+              class="groups__decoration"
+              aria-hidden="true"
+            >
+              <span></span>
+              <svg><use href="#groups-owl"/></svg>
+              <span></span>
+            </div>
+
+            <p class="groups__subtitle">
+              Стоимость рассчитывается индивидуально
+            </p>
+
+          </header>
+
+          <div class="groups__grid">
+
+            <!-- ТАРИФ 1 -->
+
+            <article class="groups__tariff">
+
+              <picture>
+
+                <source
+                  srcset="images/groups-park.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-park.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-park.jpg"
+                  alt="Волшебный замок"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div class="groups__tariff-content">
+
+                <h3>Посещение парка</h3>
+
+                <p>
+                  Путешествие по интерактивным
+                  локациям.
+                </p>
+
+                <strong>По запросу</strong>
+
+                <a
+                  class="groups__button groups__button--outline"
+                  href="#form"
+                  data-group-program="park"
+                >
+                  Рассчитать стоимость ⟶
+                </a>
+
+              </div>
+
+            </article>
+
+
+            <!-- ТАРИФ 2 -->
+
+            <article
+              class="groups__tariff groups__tariff--accent"
+            >
+
+              <picture>
+
+                <source
+                  srcset="images/groups-workshop.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-workshop.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-workshop.jpg"
+                  alt="Волшебное зельеварение"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div class="groups__tariff-content">
+
+                <h3>Парк и мастер-класс</h3>
+
+                <p>
+                  Детский билет и творческое
+                  занятие от 4 лет.
+                </p>
+
+                <strong>По запросу</strong>
+
+                <a
+                  class="groups__button groups__button--outline"
+                  href="#form"
+                  data-group-program="workshop"
+                >
+                  Рассчитать стоимость ⟶
+                </a>
+
+              </div>
+
+            </article>
+
+
+            <!-- ТАРИФ 3 -->
+
+            <article class="groups__tariff">
+
+              <picture>
+
+                <source
+                  srcset="images/groups-full.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-full.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-full.jpg"
+                  alt="Волшебная мантия и шляпа"
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
+
+              <div class="groups__tariff-content">
+
+                <h3>Полное погружение</h3>
+
+                <p>
+                  Детский билет, мастер-класс,
+                  прокат мантии и фото.
+                </p>
+
+                <strong>По запросу</strong>
+
+                <a
+                  class="groups__button groups__button--outline"
+                  href="#form"
+                  data-group-program="full"
+                >
+                  Рассчитать стоимость ⟶
+                </a>
+
+              </div>
+
+            </article>
+
+          </div>
+
+          <p class="groups__note">
+            Групповые тарифы не распространяются
+            на дни рождения.
+          </p>
+
+
+          <!-- УСЛОВИЯ ПОСЕЩЕНИЯ -->
+
+          <div class="groups__conditions">
+
+            <article>
+
+              <h3>Сопровождающие</h3>
+
+              <p>
+                Для 10–19 детей необходим один взрослый
+                (бесплатно). От 20 детей — два взрослых,
+                первый бесплатно, второй по групповому
+                тарифу.
+              </p>
+
+            </article>
+
+            <article>
+
+              <h3>Дата визита</h3>
+
+              <p>
+                Групповые тарифы действуют
+                с понедельника по пятницу.
+                Доступность даты согласует администратор.
+              </p>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========================================
+           ЭТАПЫ ОРГАНИЗАЦИИ
+      ======================================== -->
+
+      <section
+        class="groups__section"
+        aria-labelledby="groups-steps"
+      >
+
+        <canvas
+          class="groups__canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container">
+
+          <header class="groups__header">
+
+            <p class="groups__eyebrow">
+              ✧ ОРГАНИЗАЦИЯ ПОЕЗДКИ ✧
+            </p>
+
+            <h2 id="groups-steps">
+              Как организовать визит
+            </h2>
+
+            <div
+              class="groups__decoration"
+              aria-hidden="true"
+            >
+              <span></span>
+              <svg><use href="#groups-owl"/></svg>
+              <span></span>
+            </div>
+
+          </header>
+
+          <ol class="groups__steps">
+
+            <li>
+
+              <picture>
+
+                <source
+                  srcset="images/groups-step-quill.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-step-quill.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-step-quill.png"
+                  alt=""
+                  loading="lazy"
+                >
+
+              </picture>
+
+              <h3>Оставьте заявку</h3>
+
+              <p>
+                Расскажите о группе и желаемой дате.
+              </p>
+
+            </li>
+
+            <li>
+
+              <picture>
+
+                <source
+                  srcset="images/groups-step-phone.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-step-phone.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-step-phone.png"
+                  alt=""
+                  loading="lazy"
+                >
+
+              </picture>
+
+              <h3>Обсудим посещение</h3>
+
+              <p>Уточним ваши пожелания.</p>
+
+            </li>
+
+            <li>
+
+              <picture>
+
+                <source
+                  srcset="images/groups-step-letter.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-step-letter.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-step-letter.png"
+                  alt=""
+                  loading="lazy"
+                >
+
+              </picture>
+
+              <h3>Согласуем условия</h3>
+
+              <p>Обсудим стоимость и документы.</p>
+
+            </li>
+
+            <li>
+
+              <picture>
+
+                <source
+                  srcset="images/groups-step-clock.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-step-clock.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-step-clock.png"
+                  alt=""
+                  loading="lazy"
+                >
+
+              </picture>
+
+              <h3>Оформим визит</h3>
+
+              <p>Уточним порядок оплаты.</p>
+
+            </li>
+
+            <li>
+
+              <picture>
+
+                <source
+                  srcset="images/groups-step-ticket.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/groups-step-ticket.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/groups-step-ticket.png"
+                  alt=""
+                  loading="lazy"
+                >
+
+              </picture>
+
+              <h3>Встретим вас</h3>
+
+              <p>Москва, ЦДМ, 4 этаж.</p>
+
+            </li>
+
+          </ol>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========================================
+           FAQ И ФОРМА
+      ======================================== -->
+
+      <section
+        class="groups__section groups__section--booking"
+        aria-labelledby="groups-booking"
+      >
+
+        <canvas
+          class="groups__canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container">
+
+          <header class="groups__header">
+
+            <p class="groups__eyebrow">
+              ✧ СОВИНАЯ ПОЧТА ✧
+            </p>
+
+            <h2 id="groups-booking">
+              Спланируйте путешествие
+            </h2>
+
+            <div
+              class="groups__decoration"
+              aria-hidden="true"
+            >
+              <span></span>
+              <svg><use href="#groups-owl"/></svg>
+              <span></span>
+            </div>
+
+          </header>
+
+          <div class="groups__booking">
+
+            <!-- СОВА -->
+
+            <picture
+              class="groups__booking-owl"
+              aria-hidden="true"
+            >
+
+              <source
+                srcset="images/groups-owl.avif"
+                type="image/avif"
+              >
+
+              <source
+                srcset="images/groups-owl.webp"
+                type="image/webp"
+              >
+
+              <img
+                src="images/groups-owl.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              >
+
+            </picture>
+
+
+            <!-- FAQ -->
+
+            <div class="groups__faq">
+
+              <h3>Частые вопросы</h3>
+
+              <details name="groups-faq">
+
+                <summary>
+                  От скольких человек можно подать заявку?
+                </summary>
+
+                <p>
+                  Групповые заявки принимаются
+                  от 15 человек.
+                </p>
+
+              </details>
+
+              <details name="groups-faq">
+
+                <summary>
+                  В какие дни действуют тарифы?
+                </summary>
+
+                <p>С понедельника по пятницу.</p>
+
+              </details>
+
+              <details name="groups-faq">
+
+                <summary>
+                  Сколько длится посещение?
+                </summary>
+
+                <p>В среднем около двух часов.</p>
+
+              </details>
+
+              <details name="groups-faq">
+
+                <summary>
+                  Можно ли добавить мастер-класс?
+                </summary>
+
+                <p>
+                  Да, выберите соответствующий формат.
+                  Мастер-классы доступны детям от 4 лет.
+                </p>
+
+              </details>
+
+              <details name="groups-faq">
+
+                <summary>
+                  Заявка бронирует дату?
+                </summary>
+
+                <p>
+                  Нет. Дату и время необходимо
+                  согласовать с администратором.
+                </p>
+
+              </details>
+
+              <div class="groups__contact">
+
+                <a href="tel:+79671248495">
+                  +7 (967) 124-84-95
+                </a>
+
+                <a href="mailto:muzei.harry.pottera@gmail.com">
+                  muzei.harry.pottera@gmail.com
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <!-- ФОРМА -->
+
+            <div class="groups__form-wrap" id="form">
+
+              <h3>
+                Отправьте письмо совиной почтой
+              </h3>
+
+              <form
+                class="groups__form"
+                id="groups-form"
+              >
+
+                <label>
+                  Ваше имя
+
+                  <input
+                    name="name"
+                    autocomplete="name"
+                    required
+                    maxlength="100"
+                  >
+                </label>
+
+                <label>
+                  Телефон
+
+                  <input
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                    maxlength="30"
+                  >
+                </label>
+
+                <label>
+                  Желаемая дата
+
+                  <input
+                    name="date"
+                    type="date"
+                    required
+                  >
+                </label>
+
+                <label>
+                  Количество детей
+
+                  <input
+                    name="children"
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </label>
+
+                <label>
+                  Количество взрослых
+
+                  <input
+                    name="adults"
+                    type="number"
+                    min="0"
+                    step="1"
+                    required
+                  >
+                </label>
+
+                <label>
+                  Возраст детей
+
+                  <input
+                    name="age"
+                    maxlength="80"
+                    placeholder="Например, 9–12 лет"
+                  >
+                </label>
+
+                <label class="groups__field--wide">
+                  Формат
+
+                  <select name="program" required>
+
+                    <option value="">
+                      Выберите программу
+                    </option>
+
+                    <option value="park">
+                      Посещение парка
+                    </option>
+
+                    <option value="workshop">
+                      Парк и мастер-класс
+                    </option>
+
+                    <option value="full">
+                      Полное погружение
+                    </option>
+
+                  </select>
+
+                </label>
+
+                <label class="groups__field--wide">
+                  Пожелания
+
+                  <textarea
+                    name="comment"
+                    rows="3"
+                    maxlength="1000"
+                  ></textarea>
+
+                </label>
+
+                <p class="groups__form-info">
+                  Заявка ещё не бронирует дату.
+                  После заполнения можно подготовить
+                  письмо или скопировать текст.
+                </p>
+
+                <button
+                  class="groups__button groups__field--wide"
+                  type="submit"
+                >
+                  Подготовить письмо ⟶
+                </button>
+
+                <button
+                  class="groups__button groups__button--outline groups__field--wide"
+                  type="button"
+                  data-group-copy
+                >
+                  Скопировать заявку
+                </button>
+
+                <p
+                  class="groups__status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+
+                <noscript>
+                  <p>
+                    <a href="https://harrypotterpark.ru/groups#form">
+                      Перейти к официальной форме
+                    </a>
+                  </p>
+                </noscript>
+
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  <!--=include footer.html -->
+
+  </div>
+
+  <script src="js/main.min.js"></script>
+  <script src="js/groups.js"></script>
+
+</body>
+
+</html>

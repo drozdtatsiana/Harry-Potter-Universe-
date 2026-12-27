@@ -14,67 +14,70 @@
     <div class="locations__header">
 
       <span class="locations__eyebrow">
-        <span>✧</span>
+        <span aria-hidden="true">✧</span>
         ПРОГРАММА ПАРКА
-        <span>✧</span>
+        <span aria-hidden="true">✧</span>
       </span>
 
       <h2 class="locations__heading">
         Тематические локации
       </h2>
 
-      <div class="locations__decoration">
+      <!-- GOLDEN OWL -->
+
+      <div
+        class="locations__decoration"
+        aria-hidden="true"
+      >
 
         <span class="locations__line"></span>
 
-        <!-- GOLDEN BIRD -->
         <svg
           class="locations__bird"
-          viewBox="0 0 150 65"
+          viewBox="0 0 100 46"
           fill="none"
+          color="#e8bd70"
           xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
         >
 
-          <path
-            d="M72 35 C53 15 32 12 8 5 C22 25 39 38 67 42"
-            stroke="#e8bd70"
-            stroke-width="2.5"
-          />
-
-          <path
-            d="M78 35 C97 15 118 12 142 5 C128 25 111 38 83 42"
-            stroke="#e8bd70"
-            stroke-width="2.5"
-          />
-
-          <path
-            d="M67 27 L39 15 M63 34 L27 28 M83 27 L111 15 M87 34 L123 28"
-            stroke="#ffe6a6"
+          <g
+            stroke="currentColor"
             stroke-width="1.5"
-          />
+            stroke-linejoin="round"
+          >
 
-          <path
-            d="M75 20 C61 25 61 43 75 50 C89 43 89 25 75 20Z"
-            fill="#d6a64f"
-            stroke="#ffe6a6"
-            stroke-width="1.5"
-          />
+            <path d="M50 17
+              C36 4 15 3 3 8
+              C15 12 20 25 36 29
+              L43 26"
+            />
 
-          <circle cx="70" cy="32" r="2.5" fill="#17243d"/>
-          <circle cx="80" cy="32" r="2.5" fill="#17243d"/>
+            <path d="M50 17
+              C64 4 85 3 97 8
+              C85 12 80 25 64 29
+              L57 26"
+            />
 
-          <path
-            d="M72 39 L75 43 L78 39"
-            stroke="#17243d"
-            stroke-width="1.5"
-          />
+            <path d="M40 14
+              L43 7
+              L50 12
+              L57 7
+              L60 14
+              Q65 29 50 40
+              Q35 29 40 14Z"
+            />
 
-          <path
-            d="M70 50 L66 56 M80 50 L84 56"
-            stroke="#e8bd70"
-            stroke-width="2"
-          />
+            <circle cx="45" cy="19" r="3"/>
+
+            <circle cx="55" cy="19" r="3"/>
+
+            <path d="M47 25 L50 29 L53 25Z"/>
+
+            <path d="M8 9 L36 23"/>
+
+            <path d="M92 9 L64 23"/>
+
+          </g>
 
         </svg>
 
@@ -87,7 +90,6 @@
       </p>
 
     </div>
-
 
     <!-- ==================================
          CAROUSEL
@@ -103,25 +105,44 @@
         &#8592;
       </button>
 
-
       <div class="locations__viewport">
 
         <div class="locations__track">
 
+          <!-- ==============================
+               01 — MAGIC BUS
+          ============================== -->
 
-          <!-- 01 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/01-magic-bus.jpg"
-                  alt="Волшебный автобус"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/01-magic-bus.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/01-magic-bus.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/01-magic-bus.jpg"
+                    alt="Волшебный автобус"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Волшебный автобус
@@ -146,7 +167,12 @@
                   и сделай памятные фотографии.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -154,20 +180,40 @@
 
           </article>
 
+          <!-- ==============================
+               02 — OLLIVANDERS
+          ============================== -->
 
-          <!-- 02 -->
-          <article class="locations__card is-active" data-location-card>
+          <article
+            class="locations__card is-active"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/02-ollivanders.jpg"
-                  alt="Лавка Олливандера"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/02-ollivanders.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/02-ollivanders.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/02-ollivanders.jpg"
+                    alt="Лавка Олливандера"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Лавка Олливандера
@@ -192,7 +238,12 @@
                   свою частичку волшебства.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -200,20 +251,40 @@
 
           </article>
 
+          <!-- ==============================
+               03 — SORTING HAT
+          ============================== -->
 
-          <!-- 03 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/03-sorting-hat.jpg"
-                  alt="Ваш факультет"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/03-sorting-hat.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/03-sorting-hat.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/03-sorting-hat.jpg"
+                    alt="Ваш факультет"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Ваш факультет
@@ -237,7 +308,12 @@
                   для себя мир волшебных традиций.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -245,20 +321,40 @@
 
           </article>
 
+          <!-- ==============================
+               04 — MANDRAKE GREENHOUSE
+          ============================== -->
 
-          <!-- 04 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/04-mandrake-greenhouse.jpg"
-                  alt="Теплица с мандрагорами"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/04-mandrake-greenhouse.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/04-mandrake-greenhouse.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/04-mandrake-greenhouse.jpg"
+                    alt="Теплица с мандрагорами"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Теплица с мандрагорами
@@ -283,7 +379,12 @@
                   открой тайны зелий и трав.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -291,20 +392,40 @@
 
           </article>
 
+          <!-- ==============================
+               05 — DARK ARTS
+          ============================== -->
 
-          <!-- 05 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/05-dark-arts.jpg"
-                  alt="Класс защиты от тёмных искусств"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/05-dark-arts.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/05-dark-arts.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/05-dark-arts.jpg"
+                    alt="Класс защиты от тёмных искусств"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Класс защиты от тёмных искусств
@@ -329,7 +450,12 @@
                   и защитной магией.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -337,20 +463,40 @@
 
           </article>
 
+          <!-- ==============================
+               06 — QUIDDITCH
+          ============================== -->
 
-          <!-- 06 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/06-quidditch.jpg"
-                  alt="Квиддич"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/06-quidditch.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/06-quidditch.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/06-quidditch.jpg"
+                    alt="Квиддич"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Квиддич
@@ -375,7 +521,12 @@
                   и волшебных полётов.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -383,20 +534,40 @@
 
           </article>
 
+          <!-- ==============================
+               07 — ROOM OF REQUIREMENT
+          ============================== -->
 
-          <!-- 07 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/07-room-of-requirement.jpg"
-                  alt="Выручай-комната"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/07-room-of-requirement.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/07-room-of-requirement.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/07-room-of-requirement.jpg"
+                    alt="Выручай-комната"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Выручай-комната
@@ -421,7 +592,12 @@
                   секретов и неожиданных открытий.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -429,20 +605,40 @@
 
           </article>
 
+          <!-- ==============================
+               08 — MEMORY HALL
+          ============================== -->
 
-          <!-- 08 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/08-memory-hall.jpg"
-                  alt="Зал воспоминаний"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/08-memory-hall.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/08-memory-hall.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/08-memory-hall.jpg"
+                    alt="Зал воспоминаний"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Зал воспоминаний
@@ -466,7 +662,12 @@
                   где оживают истории прошлого.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -474,20 +675,40 @@
 
           </article>
 
+          <!-- ==============================
+               09 — WEASLEY HOUSE
+          ============================== -->
 
-          <!-- 09 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/09-weasley-house.jpg"
-                  alt="Дом Уизли"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/09-weasley-house.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/09-weasley-house.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/09-weasley-house.jpg"
+                    alt="Дом Уизли"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Дом Уизли
@@ -512,7 +733,12 @@
                   домашнего тепла.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -520,20 +746,40 @@
 
           </article>
 
+          <!-- ==============================
+               10 — FORBIDDEN FOREST
+          ============================== -->
 
-          <!-- 10 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/10-forbidden-forest.jpg"
-                  alt="Волшебный лес"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/10-forbidden-forest.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/10-forbidden-forest.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/10-forbidden-forest.jpg"
+                    alt="Волшебный лес"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Волшебный лес
@@ -558,7 +804,12 @@
                   множество волшебных секретов.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -566,20 +817,40 @@
 
           </article>
 
+          <!-- ==============================
+               11 — FINAL BATTLE
+          ============================== -->
 
-          <!-- 11 -->
-          <article class="locations__card" data-location-card>
+          <article
+            class="locations__card"
+            data-location-card
+          >
 
             <div class="locations__card-inner">
 
               <div class="locations__front">
 
-                <img
-                  class="locations__image"
-                  src="images/src/11-final-battle.jpg"
-                  alt="Финальная битва"
-                  loading="lazy"
-                >
+                <picture class="locations__picture">
+
+                  <source
+                    srcset="images/11-final-battle.avif"
+                    type="image/avif"
+                  >
+
+                  <source
+                    srcset="images/11-final-battle.webp"
+                    type="image/webp"
+                  >
+
+                  <img
+                    class="locations__image"
+                    src="images/11-final-battle.jpg"
+                    alt="Финальная битва"
+                    loading="lazy"
+                    decoding="async"
+                  >
+
+                </picture>
 
                 <h3 class="locations__front-title">
                   Финальная битва
@@ -604,7 +875,12 @@
                   добра и зла.
                 </p>
 
-                <span class="locations__divider">✧</span>
+                <span
+                  class="locations__divider"
+                  aria-hidden="true"
+                >
+                  ✧
+                </span>
 
               </div>
 
@@ -612,11 +888,11 @@
 
           </article>
 
-
         </div>
 
       </div>
 
+      <!-- NEXT ARROW -->
 
       <button
         class="locations__arrow locations__arrow--next"
@@ -628,19 +904,23 @@
 
     </div>
 
+    <!-- ==================================
+         PAGINATION
+    ================================== -->
 
-    <!-- PAGINATION -->
     <div
       class="locations__pagination"
       aria-label="Выбор локации"
     ></div>
 
+    <!-- ==================================
+         HINT
+    ================================== -->
 
-    <!-- HINT -->
     <p class="locations__hint">
-      <span>✧</span>
+      <span aria-hidden="true">✧</span>
       Нажми на карточку, чтобы открыть описание
-      <span>✧</span>
+      <span aria-hidden="true">✧</span>
     </p>
 
   </div>

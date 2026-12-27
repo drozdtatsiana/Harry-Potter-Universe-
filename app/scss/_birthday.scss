@@ -1,8 +1,8 @@
-/* ========================================
-   BIRTHDAY — ДЕНЬ РОЖДЕНИЯ
-======================================== */
+// ========================================
+// BIRTHDAY — ДЕНЬ РОЖДЕНИЯ
+// ========================================
 
-.birthday {
+.magic-world .birthday {
   --birthday-gold: #e8bd70;
   --birthday-gold-light: #ffe6a6;
   --birthday-cream: #f6dfad;
@@ -12,12 +12,13 @@
   isolation: isolate;
   overflow: hidden;
 
+  width: 100%;
   padding: 85px 0 55px;
 
   background:
     radial-gradient(
       ellipse at 15% 50%,
-      rgba(91, 45, 72, 0.16),
+      rgba(91, 45, 72, .16),
       transparent 55%
     ),
     #101626;
@@ -27,33 +28,36 @@
 
   scroll-margin-top: 100px;
 
-  /* SECTION BORDERS */
+  // ======================================
+  // SECTION BORDERS
+  // ======================================
 
   &::before,
   &::after {
     content: "";
 
     position: absolute;
+    z-index: 5;
+
     left: 0;
     right: 0;
 
-    height: 1px;
+    height: 2px;
+
+    pointer-events: none;
 
     background: linear-gradient(
       90deg,
       transparent,
-      #98703b,
-      #e8bd70,
-      #ffe6a6,
-      #e8bd70,
-      #98703b,
+      #bd8a42 15%,
+      #ffe8a5 50%,
+      #bd8a42 85%,
       transparent
     );
 
-    box-shadow: 0 0 12px rgba(232, 189, 112, 0.35);
-
-    pointer-events: none;
-    z-index: 5;
+    box-shadow:
+      0 0 8px rgba(232, 189, 112, .6),
+      0 0 18px rgba(232, 189, 112, .25);
   }
 
   &::before {
@@ -64,109 +68,181 @@
     bottom: 0;
   }
 
+  // ======================================
+  // MAGIC CANVAS
+  // ======================================
+
+  &__canvas {
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 250px;
+
+    pointer-events: none;
+  }
+
+  // ======================================
+  // CONTAINER
+  // ======================================
+
   &__container {
     position: relative;
     z-index: 2;
   }
 
-  /* ========================================
-     SECTION HEADER
-  ======================================== */
+  // ======================================
+  // SECTION HEADER
+  // STANDARD: 14 / 50 / 19
+  // ======================================
 
   &__header {
     position: relative;
+    z-index: 3;
 
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    margin-bottom: 25px;
+    width: 100%;
+
+    margin: 0 auto 38px;
 
     text-align: center;
-    z-index: 3;
   }
 
   &__eyebrow {
-    display: inline-flex;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    margin-bottom: 12px;
+    gap: 14px;
 
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 3px;
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
 
     color: var(--birthday-gold);
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 17px;
+
+      color: var(--birthday-gold-light);
+    }
   }
 
   &__heading {
+    width: 100%;
+
     margin: 0;
+    padding: 0;
 
     font-family: "Cormorant Garamond", serif;
-    font-size: clamp(34px, 4vw, 52px);
+    font-size: 50px;
     font-weight: 700;
     line-height: 1.15;
 
+    text-align: center;
+
     color: var(--birthday-cream);
 
-    text-shadow: 0 0 20px rgba(232, 189, 112, 0.2);
+    text-shadow: none;
   }
+
+  // ======================================
+  // GOLDEN OWL
+  // ======================================
 
   &__decoration {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    gap: 18px;
+    gap: 24px;
 
     width: 100%;
-    max-width: 380px;
+    max-width: 520px;
+    height: 50px;
 
-    margin: 15px auto 5px;
+    margin: 18px auto 16px;
+
+    color: var(--birthday-gold);
+
+    pointer-events: none;
   }
 
   &__line {
-    flex: 1;
+    display: block;
 
+    flex: 1 1 0;
+
+    min-width: 0;
     height: 1px;
 
     background: linear-gradient(
       90deg,
       transparent,
-      var(--birthday-gold),
-      transparent
+      var(--birthday-gold)
     );
+
+    &:last-child {
+      background: linear-gradient(
+        90deg,
+        var(--birthday-gold),
+        transparent
+      );
+    }
   }
 
   &__bird {
     display: block;
 
-    flex: 0 0 100px;
+    flex-shrink: 0;
 
-    width: 100px;
-    height: 46px;
+    width: 105px;
+    min-width: 105px;
+    max-width: 105px;
+    height: 48px;
 
     color: var(--birthday-gold);
 
     filter: drop-shadow(
-      0 0 5px rgba(232, 189, 112, 0.5)
+      0 0 7px rgba(232, 189, 112, .2)
     );
   }
 
   &__subtitle {
-    max-width: 800px;
+    width: 100%;
+    max-width: 750px;
 
-    margin: 12px auto 0;
+    margin: 0 auto;
 
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 1.6;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
 
     color: var(--birthday-cream);
   }
 
-  /* ========================================
-     MAIN CONTENT
-  ======================================== */
+  // ======================================
+  // MAIN CONTENT
+  // ======================================
 
   &__inner {
     position: relative;
@@ -184,6 +260,10 @@
     margin-bottom: 35px;
   }
 
+  // ======================================
+  // MAIN IMAGE
+  // ======================================
+
   &__visual {
     position: relative;
 
@@ -191,15 +271,14 @@
 
     min-height: 480px;
 
-    background-image: url("../images/birthday-bg.png");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    overflow: hidden;
 
     &::after {
       content: "";
 
       position: absolute;
+      z-index: 1;
+
       inset: 0;
 
       background:
@@ -222,14 +301,37 @@
     }
   }
 
-  /* DESCRIPTION */
+  // PICTURE
+
+  &__picture {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+  // ======================================
+  // DESCRIPTION
+  // ======================================
 
   &__content {
     position: relative;
+    z-index: 2;
 
     padding: 30px 0 30px 20px;
-
-    z-index: 2;
   }
 
   &__title {
@@ -283,17 +385,17 @@
 
       color: var(--birthday-gold);
 
-      text-shadow: 0 0 12px rgba(255, 207, 113, 0.65);
+      text-shadow:
+        0 0 12px rgba(255, 207, 113, .65);
     }
   }
 
-  /* ========================================
-     MAIN BUTTON
-  ======================================== */
+  // ======================================
+  // MAIN BUTTON
+  // ======================================
 
   &__button {
     position: relative;
-
     isolation: isolate;
     overflow: hidden;
 
@@ -325,17 +427,18 @@
     color: #321641;
 
     box-shadow:
-      0 0 15px rgba(232, 189, 112, 0.45),
-      0 0 35px rgba(232, 189, 112, 0.15);
+      0 0 15px rgba(232, 189, 112, .45),
+      0 0 35px rgba(232, 189, 112, .15);
 
     transition:
-      transform 0.35s ease,
-      box-shadow 0.35s ease;
+      transform .35s ease,
+      box-shadow .35s ease;
 
     &::before {
       content: "";
 
       position: absolute;
+
       top: -50%;
       left: -100%;
 
@@ -345,13 +448,14 @@
       background: linear-gradient(
         90deg,
         transparent,
-        rgba(255, 255, 255, 0.65),
+        rgba(255, 255, 255, .65),
         transparent
       );
 
       transform: skewX(-25deg);
 
-      animation: birthday-shine 6s ease-in-out infinite;
+      animation:
+        birthday-shine 6s ease-in-out infinite;
 
       pointer-events: none;
     }
@@ -359,7 +463,7 @@
     span {
       font-size: 22px;
 
-      transition: transform 0.3s ease;
+      transition: transform .3s ease;
     }
 
     &:hover,
@@ -367,8 +471,8 @@
       transform: translateY(-3px);
 
       box-shadow:
-        0 0 25px rgba(232, 189, 112, 0.7),
-        0 0 50px rgba(232, 189, 112, 0.3);
+        0 0 25px rgba(232, 189, 112, .7),
+        0 0 50px rgba(232, 189, 112, .3);
 
       span {
         transform: translateX(5px);
@@ -392,15 +496,15 @@
     color: var(--birthday-gold);
   }
 
-  /* ========================================
-     BIRTHDAY PACKAGES
-  ======================================== */
+  // ======================================
+  // BIRTHDAY PACKAGES
+  // ======================================
 
   &__packages {
     position: relative;
+    z-index: 3;
 
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     align-items: stretch;
@@ -408,8 +512,6 @@
     gap: 20px;
 
     width: 100%;
-
-    z-index: 3;
 
     @media (max-width: 1200px) {
       gap: 14px;
@@ -428,12 +530,13 @@
     }
   }
 
-  /* ========================================
-     PACKAGE CARD
-  ======================================== */
+  // ======================================
+  // PACKAGE CARD
+  // ======================================
 
   &__card {
     position: relative;
+    isolation: isolate;
 
     display: flex;
     align-items: center;
@@ -450,70 +553,31 @@
 
     padding: 4%;
 
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: 100% 100%;
-
     border-radius: 4px;
 
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, .45);
 
     transition:
-      transform 0.4s ease,
-      box-shadow 0.4s ease;
+      transform .4s ease,
+      box-shadow .4s ease;
 
-    /* STANDARD */
+    // STANDARD
 
     &--standard {
       background-color: #05221d;
-
-      background-image:
-        url("../images/birthday-standard-v2.png");
-
-      background-image: image-set(
-        url("../images/birthday-standard-v2.avif")
-          type("image/avif"),
-        url("../images/birthday-standard-v2.webp")
-          type("image/webp"),
-        url("../images/birthday-standard-v2.png")
-          type("image/png")
-      );
     }
 
-    /* PREMIUM */
+    // PREMIUM
 
     &--premium {
       background-color: #280811;
-
-      background-image:
-        url("../images/birthday-premium-v2.png");
-
-      background-image: image-set(
-        url("../images/birthday-premium-v2.avif")
-          type("image/avif"),
-        url("../images/birthday-premium-v2.webp")
-          type("image/webp"),
-        url("../images/birthday-premium-v2.png")
-          type("image/png")
-      );
     }
 
-    /* VIP */
+    // VIP
 
     &--vip {
       background-color: #190b25;
-
-      background-image:
-        url("../images/birthday-vip-v2.png");
-
-      background-image: image-set(
-        url("../images/birthday-vip-v2.avif")
-          type("image/avif"),
-        url("../images/birthday-vip-v2.webp")
-          type("image/webp"),
-        url("../images/birthday-vip-v2.png")
-          type("image/png")
-      );
     }
 
     &:hover,
@@ -521,9 +585,9 @@
       transform: translateY(-5px);
 
       box-shadow:
-        0 0 15px rgba(232, 189, 112, 0.35),
-        0 0 30px rgba(232, 189, 112, 0.15),
-        0 10px 25px rgba(0, 0, 0, 0.4);
+        0 0 15px rgba(232, 189, 112, .35),
+        0 0 30px rgba(232, 189, 112, .15),
+        0 10px 25px rgba(0, 0, 0, .4);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -536,12 +600,47 @@
     }
   }
 
-  /* ========================================
-     CARD CONTENT
-  ======================================== */
+  // ======================================
+  // CARD PICTURE
+  // ======================================
+
+  &__card-picture {
+    position: absolute;
+    z-index: 0;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+  }
+
+  &__card-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    // Сохраняем прежнее заполнение рамки
+
+    object-fit: fill;
+    object-position: center;
+  }
+
+  // ======================================
+  // CARD CONTENT
+  // ======================================
 
   &__card-content {
     position: relative;
+    z-index: 2;
 
     display: flex;
     flex-direction: column;
@@ -556,11 +655,7 @@
     padding: 0;
 
     text-align: center;
-
-    z-index: 2;
   }
-
-  /* CARD TITLE */
 
   &__card-title {
     margin: 0;
@@ -573,15 +668,13 @@
     color: #ffe6a6;
 
     text-shadow:
-      0 2px 4px rgba(0, 0, 0, 0.6),
-      0 0 15px rgba(232, 189, 112, 0.15);
+      0 2px 4px rgba(0, 0, 0, .6),
+      0 0 15px rgba(232, 189, 112, .15);
 
     @media (max-width: 480px) {
       font-size: clamp(22px, 7cqi, 30px);
     }
   }
-
-  /* CARD DECORATION */
 
   &__card-divider {
     display: flex;
@@ -620,9 +713,9 @@
     }
   }
 
-  /* ========================================
-     CARD INFORMATION
-  ======================================== */
+  // ======================================
+  // CARD INFORMATION
+  // ======================================
 
   &__card-list {
     display: flex;
@@ -669,22 +762,22 @@
       color: #e8bd70;
 
       filter: drop-shadow(
-        0 0 4px rgba(232, 189, 112, 0.25)
+        0 0 4px rgba(232, 189, 112, .25)
       );
     }
 
     @media (max-width: 480px) {
+
       li {
         gap: 5px;
-
         font-size: 12px;
       }
     }
   }
 
-  /* ========================================
-     PRICE — GOLDEN TICKET
-  ======================================== */
+  // ======================================
+  // PRICE — GOLDEN TICKET
+  // ======================================
 
   &__price {
     position: relative;
@@ -727,10 +820,11 @@
     text-align: center;
     white-space: nowrap;
 
-    text-shadow: 0 1px 0 rgba(255, 239, 179, 0.5);
+    text-shadow:
+      0 1px 0 rgba(255, 239, 179, .5);
 
     filter: drop-shadow(
-      0 3px 6px rgba(0, 0, 0, 0.35)
+      0 3px 6px rgba(0, 0, 0, .35)
     );
 
     @media (max-width: 480px) {
@@ -748,13 +842,12 @@
     }
   }
 
-  /* ========================================
-     CARD BUTTON
-  ======================================== */
+  // ======================================
+  // CARD BUTTON
+  // ======================================
 
   &__card-button {
     position: relative;
-
     appearance: none;
 
     display: inline-flex;
@@ -771,7 +864,7 @@
     border: 1px solid #e8bd70;
     border-radius: 40px;
 
-    background: rgba(0, 0, 0, 0.14);
+    background: rgba(0, 0, 0, .14);
 
     font-family: "Manrope", sans-serif;
     font-size: clamp(12px, 3.2cqi, 15px);
@@ -785,10 +878,10 @@
     cursor: pointer;
 
     transition:
-      background-color 0.3s ease,
-      color 0.3s ease,
-      box-shadow 0.3s ease,
-      transform 0.3s ease;
+      background-color .3s ease,
+      color .3s ease,
+      box-shadow .3s ease,
+      transform .3s ease;
 
     &:hover,
     &:focus-visible {
@@ -796,7 +889,8 @@
 
       color: #302319;
 
-      box-shadow: 0 0 15px rgba(232, 189, 112, 0.5);
+      box-shadow:
+        0 0 15px rgba(232, 189, 112, .5);
 
       transform: translateY(-2px);
     }
@@ -825,95 +919,12 @@
       }
     }
   }
-
-  /* ========================================
-     MAGIC PARTICLES
-  ======================================== */
-
-  &__particles {
-    position: absolute;
-    inset: 0;
-
-    overflow: hidden;
-
-    pointer-events: none;
-
-    z-index: 1;
-
-    span {
-      position: absolute;
-
-      width: 3px;
-      height: 3px;
-
-      border-radius: 50%;
-
-      background: #fff4cf;
-
-      box-shadow:
-        0 0 6px #ffe6a6,
-        0 0 12px #ffb83d,
-        0 0 20px #ff9d24;
-
-      opacity: 0;
-
-      animation: birthday-spark 5s ease-in-out infinite;
-
-      &:nth-child(1) {
-        left: 5%;
-        top: 15%;
-        animation-delay: -1s;
-      }
-
-      &:nth-child(2) {
-        left: 20%;
-        top: 6%;
-        animation-delay: -3s;
-      }
-
-      &:nth-child(3) {
-        left: 35%;
-        top: 18%;
-        animation-delay: -2s;
-      }
-
-      &:nth-child(4) {
-        left: 62%;
-        top: 12%;
-        animation-delay: -4s;
-      }
-
-      &:nth-child(5) {
-        left: 87%;
-        top: 30%;
-        animation-delay: -0.5s;
-      }
-
-      &:nth-child(6) {
-        left: 96%;
-        top: 60%;
-        animation-delay: -2.5s;
-      }
-
-      &:nth-child(7) {
-        left: 12%;
-        top: 82%;
-        animation-delay: -3.5s;
-      }
-
-      &:nth-child(8) {
-        left: 70%;
-        top: 94%;
-        animation-delay: -1.5s;
-      }
-    }
-  }
 }
 
 
-/* ========================================
-   BIRTHDAY MODAL
-======================================== */
+// ========================================
+// BIRTHDAY MODAL
+// ========================================
 
 .birthday-modal {
   --modal-brown: #603719;
@@ -926,6 +937,7 @@
   );
 
   position: fixed;
+
   inset: 0;
 
   box-sizing: border-box;
@@ -941,9 +953,9 @@
   margin: auto;
 
   padding:
-    calc(var(--modal-size) * 0.12)
-    calc(var(--modal-size) * 0.075)
-    calc(var(--modal-size) * 0.19);
+    calc(var(--modal-size) * .12)
+    calc(var(--modal-size) * .075)
+    calc(var(--modal-size) * .19);
 
   overflow: hidden;
 
@@ -961,32 +973,34 @@
   font-family: "Manrope", sans-serif;
 
   box-shadow:
-    0 20px 80px rgba(0, 0, 0, 0.7),
-    0 0 35px rgba(230, 176, 75, 0.2);
+    0 20px 80px rgba(0, 0, 0, .7),
+    0 0 35px rgba(230, 176, 75, .2);
 
   &[open] {
     display: flex;
     flex-direction: column;
 
-    animation: birthday-modal-appear 0.4s ease both;
+    animation:
+      birthday-modal-appear .4s ease both;
   }
 
   &:not([open]) {
     display: none;
   }
 
-  /* BACKDROP */
+  // BACKDROP
 
   &::backdrop {
-    background: rgba(7, 10, 23, 0.85);
+    background: rgba(7, 10, 23, .85);
 
     backdrop-filter: blur(7px);
   }
 
-  /* PARCHMENT CONTENT */
+  // PARCHMENT CONTENT
 
   &__paper {
     position: relative;
+    z-index: 1;
 
     display: flex;
     flex-direction: column;
@@ -1007,23 +1021,21 @@
     scrollbar-width: thin;
     scrollbar-color: #b18745 transparent;
 
-    z-index: 1;
-
     > * {
       flex-shrink: 0;
     }
   }
 
-  /* ========================================
-     CLOSE BUTTON
-  ======================================== */
+  // ======================================
+  // CLOSE BUTTON
+  // ======================================
 
   &__close {
     position: absolute;
+    z-index: 3;
+
     top: 6%;
     right: 9%;
-
-    z-index: 3;
 
     appearance: none;
 
@@ -1052,9 +1064,9 @@
     cursor: pointer;
 
     transition:
-      background-color 0.3s ease,
-      color 0.3s ease,
-      transform 0.3s ease;
+      background-color .3s ease,
+      color .3s ease,
+      transform .3s ease;
 
     &:hover {
       background-color: #713b20;
@@ -1070,9 +1082,9 @@
     }
   }
 
-  /* ========================================
-     MODAL HEADER
-  ======================================== */
+  // ======================================
+  // MODAL HEADER
+  // ======================================
 
   &__header {
     margin-bottom: 12px;
@@ -1087,7 +1099,7 @@
 
     font-size: clamp(
       32px,
-      calc(var(--modal-size) * 0.063),
+      calc(var(--modal-size) * .063),
       48px
     );
 
@@ -1099,7 +1111,7 @@
     text-shadow:
       0 1px 0 #ffe8ab,
       0 2px 0 #bc8136,
-      0 3px 4px rgba(94, 46, 12, 0.25);
+      0 3px 4px rgba(94, 46, 12, .25);
   }
 
   &__theme {
@@ -1118,7 +1130,7 @@
 
       font-size: clamp(
         22px,
-        calc(var(--modal-size) * 0.035),
+        calc(var(--modal-size) * .035),
         28px
       );
 
@@ -1148,13 +1160,12 @@
     color: #603a20;
   }
 
-  /* ========================================
-     MODAL PRICES
-  ======================================== */
+  // ======================================
+  // MODAL PRICES
+  // ======================================
 
   &__prices {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 14px;
@@ -1184,21 +1195,23 @@
 
     background: linear-gradient(
       135deg,
-      rgba(255, 243, 209, 0.65),
-      rgba(207, 152, 75, 0.2)
+      rgba(255, 243, 209, .65),
+      rgba(207, 152, 75, .2)
     );
 
     font-family: "Cormorant Garamond", serif;
 
-    box-shadow: inset 0 0 12px rgba(157, 95, 21, 0.12);
+    box-shadow:
+      inset 0 0 12px rgba(157, 95, 21, .12);
 
     &::before {
       content: "";
 
       position: absolute;
+
       inset: 3px;
 
-      border: 1px solid rgba(173, 120, 52, 0.4);
+      border: 1px solid rgba(173, 120, 52, .4);
       border-radius: inherit;
 
       pointer-events: none;
@@ -1223,9 +1236,9 @@
     }
   }
 
-  /* ========================================
-     DECORATIVE DIVIDER
-  ======================================== */
+  // ======================================
+  // DECORATIVE DIVIDER
+  // ======================================
 
   &__decoration {
     display: flex;
@@ -1260,7 +1273,7 @@
     }
   }
 
-  /* PROGRAM HEADING */
+  // PROGRAM HEADING
 
   &__heading {
     margin: 0 0 12px;
@@ -1275,11 +1288,10 @@
     color: #643718;
   }
 
-  /* PROGRAM LIST */
+  // PROGRAM LIST
 
   &__list {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     align-items: start;
@@ -1310,6 +1322,7 @@
       content: "✦";
 
       position: absolute;
+
       top: 0;
       left: 0;
 
@@ -1317,7 +1330,8 @@
 
       color: #a16b20;
 
-      text-shadow: 0 1px 0 #ffedb2;
+      text-shadow:
+        0 1px 0 #ffedb2;
     }
   }
 
@@ -1333,9 +1347,9 @@
     color: #63391c;
   }
 
-  /* ========================================
-     MODAL — SMALL DESKTOP
-  ======================================== */
+  // ======================================
+  // MODAL — SMALL DESKTOP
+  // ======================================
 
   @media (min-width: 769px) and (max-height: 800px) {
 
@@ -1398,9 +1412,9 @@
     }
   }
 
-  /* ========================================
-     MODAL — TABLET
-  ======================================== */
+  // ======================================
+  // MODAL — TABLET
+  // ======================================
 
   @media (max-width: 768px) {
 
@@ -1440,9 +1454,9 @@
     }
   }
 
-  /* ========================================
-     MODAL — MOBILE
-  ======================================== */
+  // ======================================
+  // MODAL — MOBILE
+  // ======================================
 
   @media (max-width: 600px) {
 
@@ -1461,9 +1475,9 @@
     aspect-ratio: auto;
 
     padding:
-      calc(var(--modal-size) * 0.24)
+      calc(var(--modal-size) * .24)
       22px
-      calc(var(--modal-size) * 0.21);
+      calc(var(--modal-size) * .21);
 
     border: 3px double #ad7834;
     border-radius: 10px;
@@ -1476,6 +1490,8 @@
       content: "";
 
       position: absolute;
+      z-index: 0;
+
       left: 0;
       right: 0;
 
@@ -1486,14 +1502,12 @@
       background-size: 100% auto;
 
       pointer-events: none;
-
-      z-index: 0;
     }
 
     &::before {
       top: 0;
 
-      height: calc(var(--modal-size) * 0.23);
+      height: calc(var(--modal-size) * .23);
 
       background-position: center top;
 
@@ -1507,7 +1521,7 @@
     &::after {
       bottom: 0;
 
-      height: calc(var(--modal-size) * 0.2);
+      height: calc(var(--modal-size) * .2);
 
       background-position: center bottom;
 
@@ -1596,7 +1610,7 @@
     }
   }
 
-  /* MODAL — 360px */
+  // MODAL — 360 PX
 
   @media (max-width: 360px) {
 
@@ -1616,6 +1630,7 @@
     }
 
     &__price {
+
       span {
         font-size: 17px;
       }
@@ -1632,20 +1647,21 @@
 }
 
 
-/* ========================================
-   PAGE SCROLL LOCK
-======================================== */
+// ========================================
+// PAGE SCROLL LOCK
+// ========================================
 
 html:has(.birthday-modal[open]) {
   overflow: hidden;
 }
 
 
-/* ========================================
-   ANIMATIONS
-======================================== */
+// ========================================
+// ANIMATIONS
+// ========================================
 
 @keyframes birthday-shine {
+
   0%,
   65% {
     left: -100%;
@@ -1657,49 +1673,39 @@ html:has(.birthday-modal[open]) {
   }
 }
 
-@keyframes birthday-spark {
-  0% {
-    opacity: 0;
-
-    transform: translateY(12px) scale(0.3);
-  }
-
-  50% {
-    opacity: 1;
-
-    transform: translateY(-15px) scale(1.2);
-  }
-
-  100% {
-    opacity: 0;
-
-    transform: translateY(-40px) scale(0.2);
-  }
-}
-
 @keyframes birthday-modal-appear {
+
   from {
     opacity: 0;
 
-    transform: translateY(25px) scale(0.96);
+    transform:
+      translateY(25px)
+      scale(.96);
   }
 
   to {
     opacity: 1;
 
-    transform: translateY(0) scale(1);
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
 
 
-/* ========================================
-   RESPONSIVE — 1024px
-======================================== */
+// ========================================
+// RESPONSIVE — 1024 PX
+// ========================================
 
 @media (max-width: 1024px) {
 
-  .birthday {
+  .magic-world .birthday {
+
     padding: 70px 0;
+
+    &__canvas {
+      height: 230px;
+    }
 
     &__inner {
       grid-template-columns:
@@ -1728,25 +1734,26 @@ html:has(.birthday-modal[open]) {
 }
 
 
-/* ========================================
-   RESPONSIVE — 768px
-======================================== */
+// ========================================
+// RESPONSIVE — 767 PX
+// ========================================
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
 
-  .birthday {
+  .magic-world .birthday {
+
     padding: 55px 0;
 
-    &__header {
-      margin-bottom: 10px;
+    &__canvas {
+      height: 210px;
     }
 
-    &__heading {
-      font-size: 39px;
+    &__header {
+      margin-bottom: 32px;
     }
 
     &__subtitle {
-      font-size: 14px;
+      max-width: 450px;
     }
 
     &__inner {
@@ -1759,8 +1766,6 @@ html:has(.birthday-modal[open]) {
       min-height: 0;
 
       aspect-ratio: 3 / 2;
-
-      background-position: center;
 
       &::after {
         background:
@@ -1785,7 +1790,6 @@ html:has(.birthday-modal[open]) {
       max-width: 550px;
 
       margin: 0 auto;
-
       padding: 5px 15px 20px;
 
       text-align: center;
@@ -1810,30 +1814,92 @@ html:has(.birthday-modal[open]) {
 }
 
 
-/* ========================================
-   RESPONSIVE — 480px
-======================================== */
+// ========================================
+// RESPONSIVE — 639 PX
+// HEADER STANDARD: 12 / 38 / 17
+// ========================================
 
-@media (max-width: 480px) {
+@media (max-width: 639px) {
 
-  .birthday {
-    padding: 45px 0;
+  .magic-world .birthday {
+
+    &__canvas {
+      height: 190px;
+    }
 
     &__eyebrow {
-      font-size: 11px;
-      letter-spacing: 2px;
+      gap: 10px;
+
+      margin-bottom: 14px;
+
+      font-size: 12px;
+      letter-spacing: 3px;
     }
 
     &__heading {
-      font-size: 32px;
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    &__decoration {
+      max-width: 340px;
+      height: 42px;
+
+      gap: 16px;
+
+      margin: 14px auto 12px;
+    }
+
+    &__bird {
+      width: 85px;
+      min-width: 85px;
+      max-width: 85px;
+      height: 40px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 480 PX
+// HEADER STANDARD: 12 / 34 / 16
+// ========================================
+
+@media (max-width: 480px) {
+
+  .magic-world .birthday {
+
+    padding: 45px 0;
+
+    &__canvas {
+      height: 180px;
+    }
+
+    &__heading {
+      font-size: 34px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
     }
 
     &__decoration {
       max-width: 280px;
+      height: 38px;
+
+      gap: 12px;
+
+      margin: 12px auto 10px;
     }
 
-    &__subtitle {
-      font-size: 13px;
+    &__bird {
+      width: 80px;
+      min-width: 80px;
+      max-width: 80px;
+      height: 37px;
     }
 
     &__title {
@@ -1864,34 +1930,54 @@ html:has(.birthday-modal[open]) {
 }
 
 
-/* ========================================
-   RESPONSIVE — 360px
-======================================== */
+// ========================================
+// RESPONSIVE — 360 PX
+// HEADER STANDARD: 11 / 30 / 15
+// ========================================
 
 @media (max-width: 360px) {
 
-  .birthday {
+  .magic-world .birthday {
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
     &__heading {
-      font-size: 29px;
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    &__decoration {
+      max-width: 240px;
+    }
+
+    &__bird {
+      width: 72px;
+      min-width: 72px;
+      max-width: 72px;
+      height: 34px;
     }
   }
 }
 
 
-/* ========================================
-   REDUCED MOTION
-======================================== */
+// ========================================
+// REDUCED MOTION
+// ========================================
 
 @media (prefers-reduced-motion: reduce) {
 
-  .birthday {
-    &__particles span,
+  .magic-world .birthday {
+
+    scroll-behavior: auto;
+
     &__button::before {
       animation: none;
-    }
-
-    &__particles span {
-      opacity: 0.45;
     }
 
     &__button,
@@ -1906,9 +1992,15 @@ html:has(.birthday-modal[open]) {
     &__card-button:hover {
       transform: none;
     }
+
+    &__button:focus-visible span,
+    &__button:hover span {
+      transform: none;
+    }
   }
 
   .birthday-modal {
+
     &[open] {
       animation: none;
     }

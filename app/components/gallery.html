@@ -12,6 +12,12 @@
 
     <div class="gallery__header">
 
+      <span class="gallery__eyebrow">
+        <span aria-hidden="true">✧</span>
+        ФОТОГАЛЕРЕЯ
+        <span aria-hidden="true">✧</span>
+      </span>
+
       <h2 class="gallery__heading">
         Мгновения волшебства
       </h2>
@@ -22,8 +28,11 @@
 
         <svg
           class="gallery__bird"
+          width="105"
+          height="48"
           viewBox="0 0 100 46"
           fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
 
           <g
@@ -74,9 +83,37 @@
 
     </div>
 
-    <!-- MAGIC BOOK -->
+
+    <!-- ========================================
+         MAGIC BOOK
+    ========================================= -->
 
     <div class="gallery__book-wrapper">
+
+      <picture
+        class="gallery__book-picture"
+        aria-hidden="true"
+      >
+
+        <source
+          srcset="images/gallery-book.avif"
+          type="image/avif"
+        >
+
+        <source
+          srcset="images/gallery-book.webp"
+          type="image/webp"
+        >
+
+        <img
+          class="gallery__book-image"
+          src="images/gallery-book.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        >
+
+      </picture>
 
       <div
         class="gallery__book-glow"
@@ -94,7 +131,10 @@
 
     </div>
 
-    <!-- BOOK NAVIGATION -->
+
+    <!-- ========================================
+         BOOK NAVIGATION
+    ========================================= -->
 
     <div class="gallery__navigation">
 
@@ -165,7 +205,10 @@
       Коснись уголка страницы, чтобы продолжить историю
     </p>
 
-    <!-- BOTTOM CONTENT -->
+
+    <!-- ========================================
+         BOTTOM CONTENT
+    ========================================= -->
 
     <div class="gallery__bottom">
 
@@ -359,7 +402,7 @@
         Отправить фотографию
       </button>
 
-      <!-- LOADING AND ERROR STATUS -->
+      <!-- STATUS -->
 
       <p
         class="gallery-dialog__status"
@@ -423,6 +466,7 @@
 
     </div>
 
+
     <!-- MAGIC OWL -->
 
     <div
@@ -432,17 +476,32 @@
 
       <div class="gallery-success__flight">
 
-        <!-- СОВА БЕЗ КОНВЕРТА -->
+        <!-- OWL -->
 
-        <img
-          class="gallery-success__owl"
-          src="images/gallery-success-owl.png"
-          alt=""
-          width="1536"
-          height="1024"
-        >
+        <picture class="gallery-success__picture">
 
-        <!-- ВОЛШЕБНЫЙ КОНВЕРТ -->
+          <source
+            srcset="images/gallery-success-owl.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/gallery-success-owl.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="gallery-success__owl"
+            src="images/gallery-success-owl.png"
+            alt=""
+            width="1536"
+            height="1024"
+          >
+
+        </picture>
+
+
+        <!-- MAGIC LETTER -->
 
         <svg
           class="gallery-success__letter"
@@ -498,8 +557,6 @@
 
           </defs>
 
-          <!-- ENVELOPE BODY -->
-
           <g transform="rotate(-13 120 90)">
 
             <rect
@@ -513,8 +570,6 @@
               stroke-width="2"
             />
 
-            <!-- DECORATIVE BORDER -->
-
             <rect
               x="27"
               y="35"
@@ -526,16 +581,12 @@
               opacity=".6"
             />
 
-            <!-- LOWER ENVELOPE -->
-
             <path
               d="M22 155L120 79L218 155"
               fill="#d5a45d"
               stroke="#a77838"
               stroke-width="1.5"
             />
-
-            <!-- ENVELOPE FLAP -->
 
             <path
               d="M22 30L120 112L218 30"
@@ -544,16 +595,12 @@
               stroke-width="1.5"
             />
 
-            <!-- GOLDEN FLAP LINE -->
-
             <path
               d="M35 35L120 102L205 35"
               stroke="#d1a35c"
               stroke-width=".8"
               opacity=".8"
             />
-
-            <!-- RED WAX SEAL -->
 
             <circle
               cx="120"
@@ -572,8 +619,6 @@
               stroke-width="1"
             />
 
-            <!-- MAGIC SCHOOL EMBLEM -->
-
             <path
               d="M120 94
                  L132 99
@@ -585,8 +630,6 @@
               stroke-width="1.3"
               stroke-linejoin="round"
             />
-
-            <!-- GOLDEN LETTER H -->
 
             <text
               x="120"
@@ -602,24 +645,35 @@
 
         </svg>
 
-        <!--
-          ВЕРХНИЙ СЛОЙ СОВЫ
 
-          Через CSS clip-path оставляем видимыми
-          только лапки поверх конверта.
-        -->
+        <!-- OWL TALONS -->
 
-        <img
-          class="gallery-success__talons"
-          src="images/gallery-success-owl.png"
-          alt=""
-          width="1536"
-          height="1024"
-        >
+        <picture class="gallery-success__picture">
+
+          <source
+            srcset="images/gallery-success-owl.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/gallery-success-owl.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="gallery-success__talons"
+            src="images/gallery-success-owl.png"
+            alt=""
+            width="1536"
+            height="1024"
+          >
+
+        </picture>
 
       </div>
 
     </div>
+
 
     <!-- SUCCESS TITLE -->
 
@@ -631,22 +685,16 @@
       мгновение отправлено!
     </h3>
 
-    <!-- GOLD DECORATION -->
-
     <div
       class="gallery-success__decoration"
       aria-hidden="true"
     >
 
       <span></span>
-
       <i>✦</i>
-
       <span></span>
 
     </div>
-
-    <!-- SUCCESS MESSAGE -->
 
     <p class="gallery-success__text">
       Спасибо за частичку волшебства!
@@ -660,8 +708,6 @@
       своё место на страницах нашей волшебной книги.
     </p>
 
-    <!-- RETURN TO BOOK -->
-
     <button
       class="gallery-success__button"
       type="button"
@@ -670,8 +716,6 @@
     >
       Вернуться к книге
     </button>
-
-    <!-- MAGIC FOOTER -->
 
     <p class="gallery-success__footer">
       Магия продолжается…
@@ -692,8 +736,6 @@
   aria-label="Просмотр фотографии"
 >
 
-  <!-- CLOSE BUTTON -->
-
   <button
     class="gallery-lightbox__close"
     type="button"
@@ -702,14 +744,10 @@
     ×
   </button>
 
-  <!-- PHOTO -->
-
   <img
     class="gallery-lightbox__image"
     alt=""
   >
-
-  <!-- PHOTO INFORMATION -->
 
   <div class="gallery-lightbox__caption">
 

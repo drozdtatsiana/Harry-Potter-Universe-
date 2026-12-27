@@ -2,9 +2,40 @@
      REVIEWS — ПИСЬМА ИЗ МИРА МАГИИ
 ======================================== -->
 
-<section class="reviews" id="reviews">
+<section
+  class="reviews"
+  id="reviews"
+  aria-labelledby="reviews-heading"
+>
 
-  <div class="reviews__particles" aria-hidden="true"></div>
+<picture class="reviews__background" aria-hidden="true">
+
+  <source
+    srcset="images/reviews-bg.avif"
+    type="image/avif"
+  >
+
+  <source
+    srcset="images/reviews-bg.webp"
+    type="image/webp"
+  >
+
+  <img
+    src="images/reviews-bg.png"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  >
+
+</picture>
+
+  <!-- GOLDEN PARTICLES -->
+
+  <canvas
+    class="reviews__canvas"
+    aria-hidden="true"
+  ></canvas>
+
 
   <div class="container">
 
@@ -12,7 +43,16 @@
 
     <div class="reviews__header">
 
-      <h2 class="reviews__heading">
+      <span class="reviews__eyebrow">
+        <span aria-hidden="true">✧</span>
+        ОТЗЫВЫ
+        <span aria-hidden="true">✧</span>
+      </span>
+
+      <h2
+        class="reviews__heading"
+        id="reviews-heading"
+      >
         Письма из мира магии
       </h2>
 
@@ -22,52 +62,46 @@
 
         <svg
           class="reviews__bird"
-          width="100"
-          height="46"
-          viewBox="0 0 150 65"
+          width="105"
+          height="48"
+          viewBox="0 0 100 46"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
 
-          <path
-            d="M72 35 C53 15 32 12 8 5 C22 25 39 38 67 42"
-            stroke="#e8bd70"
-            stroke-width="2.5"
-          />
-
-          <path
-            d="M78 35 C97 15 118 12 142 5 C128 25 111 38 83 42"
-            stroke="#e8bd70"
-            stroke-width="2.5"
-          />
-
-          <path
-            d="M67 27 L39 15 M63 34 L27 28 M83 27 L111 15 M87 34 L123 28"
-            stroke="#ffe6a6"
+          <g
+            stroke="currentColor"
             stroke-width="1.5"
-          />
+            stroke-linejoin="round"
+          >
 
-          <path
-            d="M75 20 C61 25 61 43 75 50 C89 43 89 25 75 20Z"
-            fill="#d6a64f"
-            stroke="#ffe6a6"
-            stroke-width="1.5"
-          />
+            <path d="M50 17
+              C36 4 15 3 3 8
+              C15 12 20 25 36 29
+              L43 26"/>
 
-          <circle cx="70" cy="32" r="2.5" fill="#17243d"/>
-          <circle cx="80" cy="32" r="2.5" fill="#17243d"/>
+            <path d="M50 17
+              C64 4 85 3 97 8
+              C85 12 80 25 64 29
+              L57 26"/>
 
-          <path
-            d="M72 39 L75 43 L78 39"
-            stroke="#17243d"
-            stroke-width="1.5"
-          />
+            <path d="M40 14
+              L43 7
+              L50 12
+              L57 7
+              L60 14
+              Q65 29 50 40
+              Q35 29 40 14Z"/>
 
-          <path
-            d="M70 50 L66 56 M80 50 L84 56"
-            stroke="#e8bd70"
-            stroke-width="2"
-          />
+            <circle cx="45" cy="19" r="3"/>
+            <circle cx="55" cy="19" r="3"/>
+
+            <path d="M47 25 L50 29 L53 25Z"/>
+
+            <path d="M8 9 L36 23"/>
+            <path d="M92 9 L64 23"/>
+
+          </g>
 
         </svg>
 
@@ -81,6 +115,7 @@
 
     </div>
 
+
     <!-- ========================================
          REVIEWS SLIDER
     ======================================== -->
@@ -91,11 +126,36 @@
 
         <div class="swiper-wrapper">
 
+
           <!-- REVIEW 1 -->
 
           <article class="reviews__card swiper-slide">
 
             <div class="reviews__letter">
+
+              <picture
+                class="reviews__letter-picture"
+                aria-hidden="true"
+              >
+
+                <source
+                  srcset="images/reviews-letter-active.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/reviews-letter-active.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/reviews-letter-active.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
 
               <div class="reviews__rating">
 
@@ -138,11 +198,36 @@
 
           </article>
 
+
           <!-- REVIEW 2 -->
 
           <article class="reviews__card swiper-slide">
 
             <div class="reviews__letter">
+
+              <picture
+                class="reviews__letter-picture"
+                aria-hidden="true"
+              >
+
+                <source
+                  srcset="images/reviews-letter-active.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/reviews-letter-active.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/reviews-letter-active.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
 
               <div class="reviews__rating">
 
@@ -185,11 +270,36 @@
 
           </article>
 
+
           <!-- REVIEW 3 -->
 
           <article class="reviews__card swiper-slide">
 
             <div class="reviews__letter">
+
+              <picture
+                class="reviews__letter-picture"
+                aria-hidden="true"
+              >
+
+                <source
+                  srcset="images/reviews-letter-active.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/reviews-letter-active.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/reviews-letter-active.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
 
               <div class="reviews__rating">
 
@@ -232,11 +342,36 @@
 
           </article>
 
+
           <!-- REVIEW 4 -->
 
           <article class="reviews__card swiper-slide">
 
             <div class="reviews__letter">
+
+              <picture
+                class="reviews__letter-picture"
+                aria-hidden="true"
+              >
+
+                <source
+                  srcset="images/reviews-letter-active.avif"
+                  type="image/avif"
+                >
+
+                <source
+                  srcset="images/reviews-letter-active.webp"
+                  type="image/webp"
+                >
+
+                <img
+                  src="images/reviews-letter-active.png"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                >
+
+              </picture>
 
               <div class="reviews__rating">
 
@@ -283,6 +418,7 @@
 
       </div>
 
+
       <!-- PREVIOUS BUTTON -->
 
       <button
@@ -308,6 +444,7 @@
         </svg>
 
       </button>
+
 
       <!-- NEXT BUTTON -->
 
@@ -337,9 +474,11 @@
 
     </div>
 
+
     <!-- PAGINATION -->
 
     <div class="reviews__pagination"></div>
+
 
     <!-- ========================================
          BOTTOM CONTENT
@@ -352,10 +491,11 @@
       </p>
 
       <button
-  class="reviews__btn"
-  type="button"
-  data-review-open
-
+        class="reviews__btn"
+        type="button"
+        data-review-open
+        aria-haspopup="dialog"
+        aria-controls="review-dialog"
       >
 
         Оставить отзыв
@@ -381,24 +521,66 @@
     </div>
 
   </div>
-<dialog class="review-dialog"
-        id="review-dialog"
-        aria-labelledby="review-title">
+
+</section>
+
+
+<!-- ========================================
+     REVIEW DIALOG
+======================================== -->
+
+<dialog
+  class="review-dialog"
+  id="review-dialog"
+  aria-labelledby="review-title"
+>
 
   <div class="review-dialog__paper">
 
-    <button class="review-dialog__close"
-            type="button"
-            aria-label="Закрыть окно">
+    <!-- MODAL BACKGROUND -->
+
+    <picture
+      class="review-dialog__picture"
+      aria-hidden="true"
+    >
+
+      <source
+        srcset="images/reviews-modal-bg.avif"
+        type="image/avif"
+      >
+
+      <source
+        srcset="images/reviews-modal-bg.webp"
+        type="image/webp"
+      >
+
+      <img
+        src="images/reviews-modal-bg.png"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      >
+
+    </picture>
+
+
+    <!-- CLOSE BUTTON -->
+
+    <button
+      class="review-dialog__close"
+      type="button"
+      aria-label="Закрыть окно"
+    >
       ×
     </button>
 
-    <div class="review-dialog__emblem"
-         aria-hidden="true">
-      ✉
-    </div>
 
-    <h3 class="review-dialog__title" id="review-title">
+    <!-- MODAL HEADER -->
+
+    <h3
+      class="review-dialog__title"
+      id="review-title"
+    >
       Ваше письмо из мира магии
     </h3>
 
@@ -407,76 +589,161 @@
       и поделитесь волшебными впечатлениями!
     </p>
 
-    <div class="review-dialog__decoration"
-         aria-hidden="true">
+    <div
+      class="review-dialog__decoration"
+      aria-hidden="true"
+    >
       ✦
     </div>
 
-    <form class="review-dialog__form" id="review-form">
 
-      <label for="visitor-name">Ваше имя</label>
+    <!-- ========================================
+         REVIEW FORM
+    ======================================== -->
 
-      <input id="visitor-name"
-             name="name"
-             type="text"
-             placeholder="Как к вам обращаться?"
-             minlength="2"
-             maxlength="60"
-             autocomplete="given-name"
-             required>
+    <form
+      class="review-dialog__form"
+      id="review-form"
+      method="post"
+    >
+
+      <label for="visitor-name">
+        Ваше имя
+      </label>
+
+      <input
+        id="visitor-name"
+        name="name"
+        type="text"
+        placeholder="Как к вам обращаться?"
+        minlength="2"
+        maxlength="60"
+        autocomplete="given-name"
+        required
+      >
+
+
+      <!-- STAR RATING -->
 
       <fieldset class="review-dialog__rating">
+
         <legend>Ваша оценка</legend>
 
         <div class="review-dialog__stars">
 
-          <input type="radio" name="rating"
-                 id="rating-5" value="5" checked>
-          <label for="rating-5" aria-label="5 звёзд">★</label>
+          <input
+            type="radio"
+            name="rating"
+            id="rating-5"
+            value="5"
+            checked
+            required
+          >
 
-          <input type="radio" name="rating"
-                 id="rating-4" value="4">
-          <label for="rating-4" aria-label="4 звезды">★</label>
+          <label
+            for="rating-5"
+            aria-label="5 звёзд"
+          >★</label>
 
-          <input type="radio" name="rating"
-                 id="rating-3" value="3">
-          <label for="rating-3" aria-label="3 звезды">★</label>
+          <input
+            type="radio"
+            name="rating"
+            id="rating-4"
+            value="4"
+          >
 
-          <input type="radio" name="rating"
-                 id="rating-2" value="2">
-          <label for="rating-2" aria-label="2 звезды">★</label>
+          <label
+            for="rating-4"
+            aria-label="4 звезды"
+          >★</label>
 
-          <input type="radio" name="rating"
-                 id="rating-1" value="1">
-          <label for="rating-1" aria-label="1 звезда">★</label>
+          <input
+            type="radio"
+            name="rating"
+            id="rating-3"
+            value="3"
+          >
+
+          <label
+            for="rating-3"
+            aria-label="3 звезды"
+          >★</label>
+
+          <input
+            type="radio"
+            name="rating"
+            id="rating-2"
+            value="2"
+          >
+
+          <label
+            for="rating-2"
+            aria-label="2 звезды"
+          >★</label>
+
+          <input
+            type="radio"
+            name="rating"
+            id="rating-1"
+            value="1"
+          >
+
+          <label
+            for="rating-1"
+            aria-label="1 звезда"
+          >★</label>
 
         </div>
+
       </fieldset>
 
-      <label for="visitor-message">Ваш отзыв</label>
 
-      <textarea id="visitor-message"
-                name="message"
-                placeholder="Поделитесь своими волшебными впечатлениями..."
-                minlength="10"
-                maxlength="500"
-                rows="4"
-                required></textarea>
+      <!-- REVIEW TEXT -->
+
+      <label for="visitor-message">
+        Ваш отзыв
+      </label>
+
+      <textarea
+        id="visitor-message"
+        name="message"
+        placeholder="Поделитесь своими волшебными впечатлениями..."
+        minlength="10"
+        maxlength="500"
+        rows="4"
+        required
+      ></textarea>
+
+
+      <!-- CHARACTER COUNTER -->
 
       <div class="review-dialog__counter">
         <span id="visitor-counter">0</span> / 500
       </div>
 
-<button class="review-dialog__submit"
-        type="submit">
-  Отправить письмо ✦
-</button>
 
-      <p class="review-dialog__status"
-         role="status"
-         aria-live="polite"></p>
+      <!-- SUBMIT BUTTON -->
+
+      <button
+        class="review-dialog__submit"
+        type="submit"
+      >
+        Отправить письмо ✦
+      </button>
+
+
+      <!-- STATUS -->
+
+      <p
+        class="review-dialog__status"
+        role="status"
+        aria-live="polite"
+      ></p>
 
     </form>
+
+
+    <!-- MODERATION NOTE -->
 
     <p class="review-dialog__note">
       Отзыв появится на сайте после одобрения.
@@ -485,4 +752,3 @@
   </div>
 
 </dialog>
-</section>

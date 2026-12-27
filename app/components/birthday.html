@@ -4,16 +4,7 @@
 
 <section class="birthday" id="birthday">
 
-  <div class="birthday__particles" aria-hidden="true">
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+  <canvas class="birthday__canvas" aria-hidden="true"></canvas>
 
   <div class="birthday__container container">
 
@@ -94,10 +85,11 @@
 
     <div class="birthday__inner">
 
-      <div
-        class="birthday__visual"
-        aria-hidden="true"
-      ></div>
+      <div class="birthday__visual" aria-hidden="true">
+        <picture class="birthday__picture">
+          <img class="birthday__image" src="images/birthday-bg.png" alt="" loading="lazy" decoding="async">
+        </picture>
+      </div>
 
       <div class="birthday__content">
 
@@ -141,9 +133,7 @@
 
         <a
           class="birthday__button"
-          href="https://harrypotterpark.ru/birthday"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="birthday.html#birthday-form"
         >
 
           Обсудить праздник
@@ -173,6 +163,12 @@
       ======================================== -->
 
       <article class="birthday__card birthday__card--standard">
+        <picture class="birthday__card-picture" aria-hidden="true">
+          <source srcset="images/birthday-standard-v2.avif" type="image/avif">
+          <source srcset="images/birthday-standard-v2.webp" type="image/webp">
+          <img class="birthday__card-image" src="images/birthday-standard-v2.png" alt="" loading="lazy" decoding="async">
+        </picture>
+
 
         <div class="birthday__card-content">
 
@@ -264,6 +260,12 @@
       ======================================== -->
 
       <article class="birthday__card birthday__card--premium">
+        <picture class="birthday__card-picture" aria-hidden="true">
+          <source srcset="images/birthday-premium-v2.avif" type="image/avif">
+          <source srcset="images/birthday-premium-v2.webp" type="image/webp">
+          <img class="birthday__card-image" src="images/birthday-premium-v2.png" alt="" loading="lazy" decoding="async">
+        </picture>
+
 
         <div class="birthday__card-content">
 
@@ -355,6 +357,12 @@
       ======================================== -->
 
       <article class="birthday__card birthday__card--vip">
+        <picture class="birthday__card-picture" aria-hidden="true">
+          <source srcset="images/birthday-vip-v2.avif" type="image/avif">
+          <source srcset="images/birthday-vip-v2.webp" type="image/webp">
+          <img class="birthday__card-image" src="images/birthday-vip-v2.png" alt="" loading="lazy" decoding="async">
+        </picture>
+
 
         <div class="birthday__card-content">
 

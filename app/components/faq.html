@@ -4,11 +4,23 @@
 
 <section class="faq" id="faq" aria-labelledby="faq-heading">
 
+  <canvas
+    class="faq__particles-canvas"
+    aria-hidden="true"
+  ></canvas>
+
+
   <div class="faq__container container">
 
     <!-- SECTION HEADER -->
 
     <div class="faq__header">
+
+      <span class="faq__eyebrow">
+        <span aria-hidden="true">✧</span>
+        вопросы
+        <span aria-hidden="true">✧</span>
+      </span>
 
       <h2 class="faq__heading" id="faq-heading">
         Часто задаваемые вопросы
@@ -20,11 +32,13 @@
 
         <svg
           class="faq__bird"
-          width="80"
-          height="38"
+          width="105"
+          height="48"
           viewBox="0 0 100 46"
           fill="none"
+          xmlns="http://www.w3.org/2000/svg"
         >
+
           <g
             stroke="currentColor"
             stroke-width="1.5"
@@ -53,17 +67,28 @@
             <circle cx="55" cy="19" r="3"/>
 
             <path d="M47 25 L50 29 L53 25Z"/>
+
             <path d="M8 9 L36 23"/>
             <path d="M92 9 L64 23"/>
 
           </g>
+
         </svg>
 
         <span class="faq__line"></span>
 
       </div>
 
+      <p class="faq__subtitle">
+        Всё, что нужно знать перед путешествием в мир волшебства
+      </p>
+
     </div>
+
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
 
     <div class="faq__inner">
 
@@ -112,11 +137,14 @@
 
       </div>
 
-      <!-- RIGHT COLUMN -->
+
+      <!-- ========================================
+           RIGHT COLUMN
+      ======================================== -->
 
       <div class="faq__content">
 
-        <!-- CATEGORY BUTTONS -->
+        <!-- CATEGORY TABS -->
 
         <div
           class="faq__tabs"
@@ -157,9 +185,10 @@
 
         </div>
 
-        <!-- ==================================
+
+        <!-- ========================================
              ПРАВИЛА ПОСЕЩЕНИЯ
-        =================================== -->
+        ======================================== -->
 
         <div
           class="faq__panel"
@@ -170,6 +199,7 @@
           <h3 class="faq__panel-title">
             Правила посещения
           </h3>
+
 
           <!-- QUESTION 1 -->
 
@@ -195,6 +225,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 2 -->
 
@@ -228,6 +259,7 @@
 
           </details>
 
+
           <!-- QUESTION 3 -->
 
           <details class="faq__item" name="faq-visit">
@@ -256,6 +288,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 4 -->
 
@@ -292,6 +325,7 @@
 
           </details>
 
+
           <!-- QUESTION 5 -->
 
           <details class="faq__item" name="faq-visit">
@@ -320,6 +354,7 @@
 
           </details>
 
+
           <!-- QUESTION 6 -->
 
           <details class="faq__item" name="faq-visit">
@@ -346,6 +381,7 @@
 
           </details>
 
+
           <!-- QUESTION 7 -->
 
           <details class="faq__item" name="faq-visit">
@@ -371,6 +407,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 8 -->
 
@@ -406,9 +443,10 @@
 
         </div>
 
-        <!-- ==================================
+
+        <!-- ========================================
              ПРОГРАММА
-        =================================== -->
+        ======================================== -->
 
         <div
           class="faq__panel"
@@ -419,6 +457,7 @@
           <h3 class="faq__panel-title">
             Программа
           </h3>
+
 
           <!-- QUESTION 1 -->
 
@@ -447,6 +486,7 @@
 
           </details>
 
+
           <!-- QUESTION 2 -->
 
           <details class="faq__item" name="faq-workshops">
@@ -474,6 +514,7 @@
 
           </details>
 
+
           <!-- QUESTION 3 -->
 
           <details class="faq__item" name="faq-workshops">
@@ -498,6 +539,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 4 -->
 
@@ -534,6 +576,7 @@
 
           </details>
 
+
           <!-- QUESTION 5 -->
 
           <details class="faq__item" name="faq-workshops">
@@ -562,6 +605,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 6 -->
 
@@ -599,6 +643,7 @@
 
           </details>
 
+
           <!-- QUESTION 7 -->
 
           <details class="faq__item" name="faq-workshops">
@@ -624,6 +669,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 8 -->
 
@@ -662,9 +708,10 @@
 
         </div>
 
-        <!-- ==================================
+
+        <!-- ========================================
              БИЛЕТЫ
-        =================================== -->
+        ======================================== -->
 
         <div
           class="faq__panel"
@@ -675,6 +722,7 @@
           <h3 class="faq__panel-title">
             Билеты
           </h3>
+
 
           <!-- QUESTION 1 -->
 
@@ -702,6 +750,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 2 -->
 
@@ -733,6 +782,7 @@
 
           </details>
 
+
           <!-- QUESTION 3 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -763,6 +813,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 4 -->
 
@@ -799,6 +850,7 @@
 
           </details>
 
+
           <!-- QUESTION 5 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -820,6 +872,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 6 -->
 
@@ -857,6 +910,7 @@
 
           </details>
 
+
           <!-- QUESTION 7 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -885,6 +939,7 @@
 
           </details>
 
+
           <!-- QUESTION 8 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -911,6 +966,7 @@
 
           </details>
 
+
           <!-- QUESTION 9 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -934,6 +990,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 10 -->
 
@@ -963,6 +1020,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 11 -->
 
@@ -1000,6 +1058,7 @@
 
           </details>
 
+
           <!-- QUESTION 12 -->
 
           <details class="faq__item" name="faq-tickets">
@@ -1035,6 +1094,7 @@
             </div>
 
           </details>
+
 
           <!-- QUESTION 13 -->
 
