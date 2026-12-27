@@ -1,0 +1,1488 @@
+
+/* ========================================
+   WORKSHOPS — МАСТЕР-КЛАССЫ
+======================================== */
+
+.workshops {
+  --gold: #e8bd70;
+  --gold-light: #ffe6a6;
+
+  --purple-dark: #301b45;
+  --purple: #624578;
+
+  --navy: #0b1428;
+  --navy-light: #101e33;
+  --cream: #f6dfad;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  padding: 80px 20px 70px;
+
+  overflow: hidden;
+
+  background: var(--navy);
+  color: var(--cream);
+
+  /* ======================================
+     CONTAINER
+  ====================================== */
+
+  &__container {
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+  }
+
+  /* ======================================
+     SECTION HEADER
+     STANDARD: 14 / 50 / 19
+  ====================================== */
+
+  &__header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    margin: 0 auto 38px;
+
+    text-align: center;
+  }
+
+  /* EYEBROW — 14 PX */
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: var(--gold);
+
+    span {
+      font-size: 17px;
+      color: var(--gold-light);
+    }
+  }
+
+  /* TITLE — 50 PX */
+
+  &__title {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    text-align: center;
+
+    color: var(--cream);
+  }
+
+  /* ======================================
+     DECORATION — GOLDEN OWL
+  ====================================== */
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 520px;
+    height: 50px;
+
+    margin: 18px auto 16px;
+
+    color: var(--gold);
+
+    pointer-events: none;
+  }
+
+  &__line {
+    display: block;
+    flex: 1 1 0;
+
+    min-width: 0;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--gold) 100%
+    );
+
+    &:last-child {
+      background: linear-gradient(
+        90deg,
+        var(--gold) 0%,
+        transparent 100%
+      );
+    }
+  }
+
+  &__bird {
+    display: block;
+
+    width: 105px;
+    min-width: 105px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    color: var(--gold);
+
+    filter: drop-shadow(
+      0 0 7px rgba(232, 189, 112, .2)
+    );
+  }
+
+  /* SUBTITLE — 19 PX */
+
+  &__subtitle {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--cream);
+
+    text-align: center;
+  }
+
+  /* ======================================
+     GRID
+  ====================================== */
+
+  &__grid {
+    position: relative;
+    z-index: 2;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+
+    width: 100%;
+
+    align-items: stretch;
+  }
+
+  /* ======================================
+     CARD
+  ====================================== */
+
+  &__card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 100%;
+
+    overflow: hidden;
+
+    background: linear-gradient(
+      180deg,
+      #101f33 0%,
+      #071321 100%
+    );
+
+    border: 1px solid rgba(232, 189, 112, .75);
+    border-radius: 23px;
+
+    box-shadow:
+      inset 0 0 0 4px rgba(232, 189, 112, .04),
+      inset 0 0 0 6px rgba(232, 189, 112, .20),
+      0 8px 25px rgba(0, 0, 0, .22);
+
+    transition:
+      transform .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease;
+
+    &:hover {
+      transform: translateY(-7px);
+
+      border-color: var(--gold-light);
+
+      box-shadow:
+        inset 0 0 0 3px rgba(255, 230, 166, .15),
+        inset 0 0 12px rgba(255, 215, 130, .18),
+        0 0 8px rgba(232, 189, 112, .65),
+        0 0 20px rgba(232, 189, 112, .5),
+        0 0 40px rgba(232, 189, 112, .28),
+        0 12px 35px rgba(0, 0, 0, .45);
+    }
+  }
+
+  /* ======================================
+     IMAGE
+  ====================================== */
+
+  &__image-wrap {
+    position: relative;
+
+    width: 100%;
+    height: 215px;
+
+    flex-shrink: 0;
+
+    overflow: hidden;
+
+    background: #111a29;
+  }
+
+  &__image-wrap picture {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform .5s ease;
+  }
+
+  &__card:hover &__image {
+    transform: scale(1.04);
+  }
+
+  /* ======================================
+     NUMBER — PURPLE
+  ====================================== */
+
+  &__number {
+    position: absolute;
+    z-index: 3;
+
+    top: 0;
+    left: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 65px;
+
+    padding-bottom: 8px;
+
+    background: linear-gradient(
+      160deg,
+      #624578 0%,
+      #301b45 65%,
+      #251336 100%
+    );
+
+    border: 1px solid var(--gold);
+    border-top: none;
+
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 85%,
+      50% 100%,
+      0 85%
+    );
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    font-weight: 700;
+
+    color: var(--cream);
+  }
+
+  /* ======================================
+     CONTENT
+  ====================================== */
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    flex: 1;
+
+    padding: 21px 15px 20px;
+
+    text-align: center;
+  }
+
+  &__card-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 42px;
+
+    margin: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(20px, 1.8vw, 25px);
+    font-weight: 700;
+    line-height: 1.2;
+
+    color: var(--cream);
+  }
+
+  /* ======================================
+     CARD DIVIDER
+  ====================================== */
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin: 14px 0 15px;
+
+    color: var(--gold-light);
+    font-size: 18px;
+
+    span {
+      width: 48px;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+      );
+    }
+  }
+
+ /* ======================================
+   DESCRIPTION
+====================================== */
+
+&__description {
+  width: 100%;
+  min-height: 66px;
+
+  margin: 0 0 18px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+
+  color: #e8d5aa;
+}
+  /* ======================================
+     BOTTOM
+  ====================================== */
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 5px;
+
+    width: 100%;
+
+    margin-top: auto;
+  }
+
+  /* ======================================
+     PRICE IMAGE — PNG
+  ====================================== */
+
+  &__price {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 112px;
+    height: 48px;
+
+    flex: 0 1 112px;
+    min-width: 0;
+  }
+
+  &__price-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+  }
+
+  &__price-value {
+    position: relative;
+    z-index: 1;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+
+    color: #321d0b;
+
+    white-space: nowrap;
+  }
+
+  /* ======================================
+     BUTTON — PURPLE
+  ====================================== */
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    min-height: 40px;
+
+    padding: 0 11px;
+
+    flex: 0 1 auto;
+
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+
+    background-color: var(--purple-dark);
+
+    background-image: linear-gradient(
+      145deg,
+      rgba(98, 69, 120, .55),
+      transparent
+    );
+
+    font-family: "Manrope", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    color: var(--cream);
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+      background-color .35s ease,
+      color .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease;
+
+    span {
+      color: var(--gold-light);
+
+      transition: transform .3s ease;
+    }
+
+    &:hover {
+      background-color: var(--purple);
+
+      border-color: var(--gold-light);
+
+      color: #fff0ca;
+
+      box-shadow:
+        0 0 12px rgba(98, 69, 120, .35),
+        0 0 18px rgba(232, 189, 112, .2);
+
+      span {
+        transform: translateX(3px);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+  }
+
+  /* ======================================
+     MAGICAL GOLDEN PARTICLES
+  ====================================== */
+
+  &__particles {
+    position: absolute;
+    z-index: 1;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 230px;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    span {
+      position: absolute;
+
+      display: block;
+
+      width: 3px;
+      height: 3px;
+
+      border-radius: 50%;
+
+      background: var(--gold-light);
+
+      box-shadow:
+        0 0 5px 2px rgba(255, 215, 130, .8),
+        0 0 12px 4px rgba(232, 189, 112, .4);
+
+      opacity: 0;
+
+      animation:
+        workshops-magical-twinkle 3s ease-in-out infinite;
+    }
+
+    span:nth-child(1) {
+      left: 5%;
+      top: 25%;
+      animation-delay: .2s;
+    }
+
+    span:nth-child(2) {
+      left: 12%;
+      top: 65%;
+      animation-delay: 2.1s;
+    }
+
+    span:nth-child(3) {
+      left: 18%;
+      top: 35%;
+      animation-delay: 1.3s;
+    }
+
+    span:nth-child(4) {
+      left: 25%;
+      top: 75%;
+      animation-delay: 3.4s;
+    }
+
+    span:nth-child(5) {
+      left: 31%;
+      top: 18%;
+      animation-delay: .8s;
+    }
+
+    span:nth-child(6) {
+      left: 38%;
+      top: 55%;
+      animation-delay: 2.7s;
+    }
+
+    span:nth-child(7) {
+      left: 44%;
+      top: 30%;
+      animation-delay: 1.7s;
+    }
+
+    span:nth-child(8) {
+      left: 50%;
+      top: 80%;
+      animation-delay: 4.1s;
+    }
+
+    span:nth-child(9) {
+      left: 56%;
+      top: 22%;
+      animation-delay: 2.4s;
+    }
+
+    span:nth-child(10) {
+      left: 62%;
+      top: 60%;
+      animation-delay: .5s;
+    }
+
+    span:nth-child(11) {
+      left: 69%;
+      top: 38%;
+      animation-delay: 3.1s;
+    }
+
+    span:nth-child(12) {
+      left: 75%;
+      top: 72%;
+      animation-delay: 1.1s;
+    }
+
+    span:nth-child(13) {
+      left: 81%;
+      top: 20%;
+      animation-delay: 4.5s;
+    }
+
+    span:nth-child(14) {
+      left: 87%;
+      top: 52%;
+      animation-delay: 2.9s;
+    }
+
+    span:nth-child(15) {
+      left: 94%;
+      top: 30%;
+      animation-delay: .9s;
+    }
+
+    span:nth-child(16) {
+      left: 9%;
+      top: 88%;
+      animation-delay: 3.8s;
+    }
+
+    span:nth-child(17) {
+      left: 47%;
+      top: 12%;
+      animation-delay: 1.9s;
+    }
+
+    span:nth-child(18) {
+      left: 72%;
+      top: 90%;
+      animation-delay: 4.8s;
+    }
+
+    span:nth-child(19) {
+      left: 35%;
+      top: 90%;
+      animation-delay: 2.6s;
+    }
+
+    span:nth-child(20) {
+      left: 91%;
+      top: 82%;
+      animation-delay: 1.5s;
+    }
+  }
+}
+
+/* ========================================
+   MAGICAL PARTICLES ANIMATION
+======================================== */
+
+@keyframes workshops-magical-twinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(.4);
+  }
+
+  20% {
+    opacity: .35;
+    transform: scale(.8);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.7);
+
+    box-shadow:
+      0 0 7px 3px rgba(255, 230, 166, .9),
+      0 0 18px 6px rgba(232, 189, 112, .6);
+  }
+
+  65% {
+    opacity: .25;
+    transform: scale(.7);
+  }
+}
+
+/* ========================================
+   LARGE TABLET — 1100 PX
+======================================== */
+
+@media (max-width: 1100px) {
+  .workshops {
+    &__container {
+      max-width: 900px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 24px;
+    }
+
+    &__image-wrap {
+      height: 250px;
+    }
+
+    &__card-title {
+      font-size: 26px;
+    }
+
+    &__content {
+      padding: 23px 20px;
+    }
+
+    &__price {
+      width: 135px;
+      flex-basis: 135px;
+      height: 52px;
+    }
+
+    &__price-value {
+      font-size: 22px;
+    }
+
+    &__button {
+      padding: 0 16px;
+      font-size: 13px;
+    }
+  }
+}
+
+/* ========================================
+   TABLET — 767 PX
+======================================== */
+
+@media (max-width: 767px) {
+  .workshops {
+    padding: 65px 18px 55px;
+
+    &__header {
+      margin-bottom: 32px;
+    }
+
+    &__subtitle {
+      max-width: 450px;
+    }
+
+    &__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 20px;
+    }
+
+    &__image-wrap {
+      height: 210px;
+    }
+
+    &__content {
+      padding: 20px 13px;
+    }
+
+    &__card-title {
+      font-size: 23px;
+    }
+
+    &__description {
+      font-size: 13px;
+    }
+
+    &__bottom {
+      flex-wrap: wrap;
+      justify-content: center;
+
+      gap: 8px;
+    }
+
+    &__price {
+      width: 135px;
+      flex-basis: 135px;
+      height: 48px;
+    }
+
+    &__price-value {
+      font-size: 21px;
+    }
+
+    &__button {
+      padding: 0 16px;
+      font-size: 12px;
+    }
+  }
+}
+
+/* ========================================
+   HEADER ADAPTIVE — 639 PX
+   STANDARD: 12 / 38 / 17
+======================================== */
+
+@media (max-width: 639px) {
+  .workshops {
+    &__eyebrow {
+      gap: 10px;
+      margin-bottom: 14px;
+
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    &__title {
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    &__decoration {
+      max-width: 340px;
+      height: 42px;
+
+      gap: 16px;
+
+      margin: 14px auto 12px;
+    }
+
+    &__bird {
+      width: 85px;
+      min-width: 85px;
+      height: 40px;
+    }
+  }
+}
+
+/* ========================================
+   SMALL MOBILE — 520 PX
+======================================== */
+
+@media (max-width: 520px) {
+  .workshops {
+    padding: 55px 15px 45px;
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+
+      max-width: 380px;
+
+      margin: 0 auto;
+
+      gap: 24px;
+    }
+
+    &__image-wrap {
+      height: 240px;
+    }
+
+    &__content {
+      padding: 22px 18px 24px;
+    }
+
+    &__card-title {
+      font-size: 26px;
+    }
+
+    &__description {
+      max-width: 300px;
+
+      font-size: 14px;
+    }
+
+    &__bottom {
+      flex-wrap: nowrap;
+      justify-content: space-between;
+    }
+
+    &__price {
+      width: 140px;
+      flex-basis: 140px;
+      height: 52px;
+    }
+
+    &__price-value {
+      font-size: 23px;
+    }
+
+    &__button {
+      padding: 0 16px;
+      font-size: 13px;
+    }
+  }
+}
+
+/* ========================================
+   HEADER ADAPTIVE — 480 PX
+   STANDARD: 12 / 34 / 16
+======================================== */
+
+@media (max-width: 480px) {
+  .workshops {
+    &__title {
+      font-size: 34px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
+    }
+
+    &__decoration {
+      max-width: 280px;
+      height: 38px;
+
+      gap: 12px;
+
+      margin: 12px auto 10px;
+    }
+
+    &__bird {
+      width: 80px;
+      min-width: 80px;
+      height: 37px;
+    }
+  }
+}
+
+/* ========================================
+   VERY SMALL MOBILE — 360 PX
+   STANDARD: 11 / 30 / 15
+======================================== */
+
+@media (max-width: 360px) {
+  .workshops {
+    padding-right: 12px;
+    padding-left: 12px;
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    &__title {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    &__decoration {
+      max-width: 240px;
+    }
+
+    &__bird {
+      width: 72px;
+      min-width: 72px;
+      height: 34px;
+    }
+
+    &__image-wrap {
+      height: 215px;
+    }
+
+    &__content {
+      padding-right: 13px;
+      padding-left: 13px;
+    }
+
+    &__card-title {
+      font-size: 24px;
+    }
+
+    &__bottom {
+      gap: 4px;
+    }
+
+    &__price {
+      width: 125px;
+      flex-basis: 125px;
+      height: 48px;
+    }
+
+    &__price-value {
+      font-size: 20px;
+    }
+
+    &__button {
+      padding: 0 11px;
+      font-size: 11px;
+    }
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .workshops {
+    scroll-behavior: auto;
+
+    &__card,
+    &__image,
+    &__button,
+    &__button span {
+      transition: none;
+    }
+
+    &__card:hover {
+      transform: none;
+    }
+
+    &__card:hover &__image {
+      transform: none;
+    }
+
+    &__button:hover span {
+      transform: none;
+    }
+
+    &__particles span {
+      animation: none;
+
+      opacity: .45;
+    }
+  }
+}
+
+// WORKSHOP MODAL — MAGICAL TICKET
+
+html.workshop-modal-open {
+  overflow: hidden;
+}
+
+.workshops__button {
+  cursor: pointer;
+}
+
+.workshop-modal {
+
+  --ticket-bg: #23132f;
+  --ticket-accent: #7950a0;
+  --ticket-gold: #e8bd70;
+  --ticket-cream: #ffebbd;
+
+  &,
+  & * {
+    box-sizing: border-box;
+  }
+
+  /* ======================================
+     THEMES
+  ====================================== */
+
+  &[data-theme="potion"] {
+    --ticket-bg: #101e30;
+    --ticket-accent: #157b72;
+  }
+
+  &[data-theme="soap"] {
+    --ticket-bg: #201d3c;
+    --ticket-accent: #8e75b6;
+  }
+
+  &[data-theme="letter"] {
+    --ticket-bg: #30121f;
+    --ticket-accent: #702b43;
+  }
+
+  /* ======================================
+     MODAL WINDOW
+  ====================================== */
+
+  position: fixed;
+  inset: 0;
+
+  width: min(620px, calc(100% - 32px));
+
+  max-width: none;
+
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+
+  margin: auto;
+  padding: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  border: 2px solid var(--ticket-gold);
+  border-radius: 28px 28px 20px 20px;
+
+  background: var(--ticket-bg);
+  color: var(--ticket-cream);
+
+  box-shadow:
+    0 0 30px rgba(232, 189, 112, .16),
+    0 16px 70px rgba(0, 0, 0, .6);
+
+  font-family: "Manrope", sans-serif;
+
+  &:not([open]) {
+    display: none;
+  }
+
+  &[open] {
+    animation: workshop-ticket-in .3s ease both;
+  }
+
+  &::backdrop {
+
+    background: rgba(6, 10, 23, .83);
+
+    backdrop-filter: blur(7px);
+  }
+
+  /* ======================================
+     TICKET
+  ====================================== */
+
+  &__ticket {
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border-radius: 26px 26px 18px 18px;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 12%,
+        var(--ticket-accent),
+        transparent 56%
+      ),
+      var(--ticket-bg);
+
+    text-align: center;
+  }
+
+  /* ======================================
+     CLOSE BUTTON
+  ====================================== */
+
+  &__close {
+
+    position: absolute;
+    z-index: 3;
+
+    top: 14px;
+    right: 14px;
+
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid rgba(232, 189, 112, .65);
+    border-radius: 50%;
+
+    background: rgba(12, 9, 25, .8);
+
+    color: var(--ticket-cream);
+
+    font: 28px/1 "Manrope", sans-serif;
+
+    cursor: pointer;
+
+    transition: background .2s;
+
+    &:hover {
+      background: var(--ticket-accent);
+    }
+  }
+
+  /* ======================================
+     IMAGE
+  ====================================== */
+
+  &__visual {
+
+    position: relative;
+
+    width: 100%;
+
+    height: clamp(170px, 29vh, 260px);
+
+    overflow: hidden;
+
+    background: var(--ticket-bg);
+
+    picture,
+    img {
+
+      display: block;
+
+      width: 100%;
+      max-width: 100%;
+
+      height: 100%;
+    }
+
+    img {
+
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &::after {
+
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      pointer-events: none;
+
+      background: linear-gradient(
+        to bottom,
+        transparent 52%,
+        var(--ticket-bg) 100%
+      );
+    }
+  }
+
+  /* ======================================
+     CONTENT
+  ====================================== */
+
+  &__content {
+
+    position: relative;
+
+    min-width: 0;
+
+    padding: 0 28px 24px;
+
+    background: var(--ticket-bg);
+  }
+
+  &__title {
+
+    margin: 0 0 10px;
+
+    font:
+      700 clamp(30px, 4.1vw, 46px)/1.08
+      "Cormorant Garamond", serif;
+
+    color: var(--ticket-cream);
+  }
+
+  &__description {
+
+    max-width: 480px;
+
+    margin: 0 auto;
+
+    font-size: 15px;
+    line-height: 1.65;
+
+    color: #f1e3cf;
+  }
+
+  /* ======================================
+     GOLDEN DIVIDER
+  ====================================== */
+
+  &__divider {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 19px auto;
+
+    color: var(--ticket-gold);
+
+    font-size: 19px;
+
+    &::before,
+    &::after {
+
+      content: "";
+
+      width: 75px;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--ticket-gold)
+      );
+    }
+
+    &::after {
+      transform: scaleX(-1);
+    }
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  &__fact {
+    min-width: 0;
+    padding: 0 7px;
+    color: var(--ticket-cream);
+
+    & + & {
+      border-left: 1px solid rgba(232, 189, 112, .35);
+    }
+
+    svg {
+      display: block;
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 7px;
+      color: var(--ticket-gold);
+    }
+
+    dt {
+      font-size: 11px;
+      color: #d3c5b5;
+    }
+
+    dd {
+      margin: 4px 0 0;
+      font-size: clamp(13px, 2.7vw, 17px);
+      font-weight: 700;
+    }
+  }
+
+  &__footer {
+    position: relative;
+    padding: 22px 28px 27px;
+    border-top: 1px dashed var(--ticket-gold);
+    background: linear-gradient(135deg, var(--ticket-bg), var(--ticket-accent));
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border: 1px solid var(--ticket-gold);
+      border-radius: 50%;
+      background: #0c101d;
+      pointer-events: none;
+    }
+
+    &::before { left: -11px; }
+    &::after { right: -11px; }
+  }
+
+  &__note {
+    max-width: 440px;
+    margin: 0 auto 17px;
+    color: #fff0d8;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  &__buy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    max-width: 420px;
+    min-height: 52px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    border: 3px double #98611f;
+    border-radius: 12px 6px 12px 6px;
+    background: linear-gradient(120deg, #f9e1a5, #c38b35 50%, #f5d794);
+    color: #2d1a0c;
+    box-shadow: inset 0 0 0 2px rgba(255, 241, 192, .5),
+                0 0 16px rgba(232, 189, 112, .22);
+    font: 700 23px/1.15 "Cormorant Garamond", serif;
+    text-decoration: none;
+    transition: filter .2s;
+    &:hover { filter: brightness(1.12); }
+  }
+
+  &__close:focus-visible,
+  &__buy:focus-visible {
+    outline: 2px solid #fff0bf;
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 480px) {
+    width: calc(100% - 24px);
+    border-radius: 20px 20px 14px 14px;
+
+    &__visual { height: 190px; }
+    &__content { padding: 0 14px 18px; }
+    &__description { font-size: 13px; }
+    &__footer { padding: 18px 16px 20px; }
+    &__buy { font-size: 20px; }
+    &__fact { padding: 0 4px; }
+  }
+
+  @media (max-width: 360px) {
+    &__visual { height: 160px; }
+    &__title { font-size: 28px; }
+    &__fact dt { font-size: 10px; }
+    &__fact dd { font-size: 12px; }
+  }
+}
+
+@keyframes workshop-ticket-in {
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-modal[open] {
+    animation: none;
+  }
+
+  .workshop-modal__close,
+  .workshop-modal__buy {
+    transition: none;
+  }
+}

@@ -1,0 +1,521 @@
+
+<!-- ========================================
+     TICKETS — БИЛЕТЫ В МИР ВОЛШЕБСТВА
+======================================== -->
+
+<section class="tickets section" id="tickets">
+
+<!-- MAGICAL GOLDEN PARTICLES -->
+
+<canvas
+  class="tickets__canvas"
+  aria-hidden="true"
+></canvas>
+
+  <!-- ==================================
+       DECORATIONS
+  ================================== -->
+
+  <div class="tickets__decor" aria-hidden="true">
+
+    <!-- MAGIC CLOAK -->
+
+    <picture class="tickets__picture">
+
+      <source
+        srcset="images/tickets-cloak.avif"
+        type="image/avif"
+      >
+
+      <source
+        srcset="images/tickets-cloak.webp"
+        type="image/webp"
+      >
+
+      <img
+        class="tickets__cloak"
+        src="images/tickets-cloak.png"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      >
+
+    </picture>
+
+    <!-- MAGIC WAND -->
+
+    <picture class="tickets__picture">
+
+      <source
+        srcset="images/tickets-wand.avif"
+        type="image/avif"
+      >
+
+      <source
+        srcset="images/tickets-wand.webp"
+        type="image/webp"
+      >
+
+      <img
+        class="tickets__wand"
+        src="images/tickets-wand.png"
+        alt=""
+        loading="lazy"
+        decoding="async"
+      >
+
+    </picture>
+
+  </div>
+
+  <div class="container">
+
+    <!-- ==================================
+         SECTION HEADER
+    ================================== -->
+
+    <div class="tickets__header">
+
+      <span class="tickets__eyebrow">
+        <span aria-hidden="true">✧</span>
+        БИЛЕТЫ
+        <span aria-hidden="true">✧</span>
+      </span>
+
+      <h2 class="tickets__heading">
+        Билеты в мир волшебства
+      </h2>
+
+      <!-- GOLDEN OWL -->
+
+      <div
+        class="tickets__decoration"
+        aria-hidden="true"
+      >
+
+        <span class="tickets__line"></span>
+
+        <svg
+          class="tickets__bird"
+          viewBox="0 0 100 46"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          color="#e8bd70"
+        >
+
+          <g
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          >
+
+            <path d="M50 17
+              C36 4 15 3 3 8
+              C15 12 20 25 36 29
+              L43 26"
+            />
+
+            <path d="M50 17
+              C64 4 85 3 97 8
+              C85 12 80 25 64 29
+              L57 26"
+            />
+
+            <path d="M40 14
+              L43 7
+              L50 12
+              L57 7
+              L60 14
+              Q65 29 50 40
+              Q35 29 40 14Z"
+            />
+
+            <circle cx="45" cy="19" r="3"/>
+
+            <circle cx="55" cy="19" r="3"/>
+
+            <path d="M47 25 L50 29 L53 25Z"/>
+
+            <path d="M8 9 L36 23"/>
+
+            <path d="M92 9 L64 23"/>
+
+          </g>
+
+        </svg>
+
+        <span class="tickets__line"></span>
+
+      </div>
+
+      <p class="tickets__subtitle">
+        Выбери своё путешествие в мир магии
+      </p>
+
+    </div>
+
+    <!-- ==================================
+         TICKETS GRID
+    ================================== -->
+
+    <div class="tickets__inner">
+
+      <!-- ==================================
+           CHILD TICKET — ДЕТСКИЙ БИЛЕТ
+      ================================== -->
+
+      <article class="tickets__card">
+
+        <div
+          class="tickets__frame"
+          aria-hidden="true"
+        ></div>
+
+        <span
+          class="tickets__star"
+          aria-hidden="true"
+        >
+          ✦
+        </span>
+
+        <p class="tickets__label">
+          Для юных волшебников
+        </p>
+
+        <!-- CHILD TICKET ICON -->
+
+        <picture class="tickets__picture">
+
+          <source
+            srcset="images/ticket-child.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/ticket-child.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__icon"
+            src="images/ticket-child.png"
+            width="80"
+            height="80"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+        <h3 class="tickets__title">
+          Детский билет
+        </h3>
+
+        <p class="tickets__age">
+          От 4 до 13 лет включительно
+        </p>
+
+        <p class="tickets__description">
+          Увлекательное путешествие
+          по волшебному миру.
+        </p>
+
+        <div
+          class="tickets__divider"
+          aria-hidden="true"
+        >
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <strong class="tickets__price">
+          2 700 ₽
+        </strong>
+
+        <a
+          class="tickets__button"
+          href="https://harrypotterpark.ru/tickets"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Купить билет
+          <span aria-hidden="true">⟶</span>
+        </a>
+
+        <!-- DECORATIVE BOOK -->
+
+        <picture
+          class="tickets__picture"
+          aria-hidden="true"
+        >
+
+          <source
+            srcset="images/icon-book.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/icon-book.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__book"
+            src="images/icon-book.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+      </article>
+
+      <!-- ==================================
+           ADULT TICKET — ВЗРОСЛЫЙ БИЛЕТ
+      ================================== -->
+
+      <article class="tickets__card tickets__card--accent">
+
+        <div
+          class="tickets__frame"
+          aria-hidden="true"
+        ></div>
+
+        <span
+          class="tickets__star"
+          aria-hidden="true"
+        >
+          ✦
+        </span>
+
+        <p class="tickets__label">
+          Для взрослых волшебников
+        </p>
+
+        <!-- ADULT TICKET ICON -->
+
+        <picture class="tickets__picture">
+
+          <source
+            srcset="images/ticket-adult.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/ticket-adult.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__icon"
+            src="images/ticket-adult.png"
+            width="80"
+            height="80"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+        <h3 class="tickets__title">
+          Взрослый билет
+        </h3>
+
+        <p class="tickets__age">
+          От 14 лет
+        </p>
+
+        <p class="tickets__description">
+          Погружение в атмосферу
+          любимой волшебной истории.
+        </p>
+
+        <div
+          class="tickets__divider"
+          aria-hidden="true"
+        >
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <strong class="tickets__price">
+          3 500 ₽
+        </strong>
+
+        <a
+          class="tickets__button"
+          href="https://harrypotterpark.ru/tickets"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Купить билет
+          <span aria-hidden="true">⟶</span>
+        </a>
+
+        <!-- DECORATIVE BOOK -->
+
+        <picture
+          class="tickets__picture"
+          aria-hidden="true"
+        >
+
+          <source
+            srcset="images/icon-book.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/icon-book.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__book"
+            src="images/icon-book.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+      </article>
+
+      <!-- ==================================
+           GROUP TICKET — ГРУППОВОЙ БИЛЕТ
+      ================================== -->
+
+      <article class="tickets__card">
+
+        <div
+          class="tickets__frame"
+          aria-hidden="true"
+        ></div>
+
+        <span
+          class="tickets__star"
+          aria-hidden="true"
+        >
+          ✦
+        </span>
+
+        <p class="tickets__label">
+          Для отряда волшебников
+        </p>
+
+        <!-- GROUP TICKET ICON -->
+
+        <picture class="tickets__picture">
+
+          <source
+            srcset="images/ticket-family.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/ticket-family.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__icon"
+            src="images/ticket-family.png"
+            width="80"
+            height="80"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+        <h3 class="tickets__title">
+          Групповое посещение
+        </h3>
+
+        <p class="tickets__age">
+          Для групп от 15 человек
+        </p>
+
+        <p class="tickets__description">
+          Волшебное приключение
+          для школьных групп и компаний.
+        </p>
+
+        <div
+          class="tickets__divider"
+          aria-hidden="true"
+        >
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+
+        <strong class="tickets__price">
+          По запросу
+        </strong>
+
+       <a
+  class="tickets__button"
+ href="groups.html#form"
+>
+  Оставить заявку
+  <span aria-hidden="true">⟶</span>
+</a>
+
+        <!-- DECORATIVE BOOK -->
+
+        <picture
+          class="tickets__picture"
+          aria-hidden="true"
+        >
+
+          <source
+            srcset="images/icon-book.avif"
+            type="image/avif"
+          >
+
+          <source
+            srcset="images/icon-book.webp"
+            type="image/webp"
+          >
+
+          <img
+            class="tickets__book"
+            src="images/icon-book.png"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          >
+
+        </picture>
+
+      </article>
+
+    </div>
+
+    <!-- ==================================
+         FREE ADMISSION
+    ================================== -->
+
+    <div class="tickets__notice">
+
+      <span aria-hidden="true">✦</span>
+
+      <p>
+        Дети до 3 лет включительно —
+        <strong>бесплатно</strong>
+      </p>
+
+      <span aria-hidden="true">✦</span>
+
+    </div>
+
+  </div>
+
+</section>

@@ -1,0 +1,1325 @@
+
+@use "vars" as *;
+
+// ========================================
+// HERO — MAIN SECTION
+// ========================================
+
+.hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  height: auto;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding-top: 110px;
+  padding-bottom: 25px;
+
+  // BACKGROUND
+
+  background-color: $navy-dark;
+  background-image: url("../images/hero-bg.webp");
+
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+
+  // ======================================
+  // HERO INNER
+  // ======================================
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+
+    align-items: center;
+
+    flex: 1;
+
+    width: 100%;
+
+    gap: 40px;
+
+    padding-bottom: 45px;
+  }
+
+  // ======================================
+  // HERO CONTENT
+  // ======================================
+
+  &__content {
+    position: relative;
+
+    width: 100%;
+    max-width: 700px;
+    min-width: 0;
+
+    margin: 0;
+    padding: 30px 0;
+
+    text-align: center;
+  }
+
+  // ======================================
+  // EYEBROW
+  // ======================================
+
+  &__eyebrow {
+    display: block;
+
+    color: $white;
+
+    font-family: $font-title;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-transform: uppercase;
+    letter-spacing: 6px;
+  }
+
+  // ======================================
+  // TITLE
+  // ======================================
+
+  &__title {
+    margin: 25px 0;
+
+    font-family: $font-title;
+    font-size: clamp(48px, 5.7vw, 92px);
+    font-weight: 600;
+
+    line-height: .98;
+    letter-spacing: -1px;
+
+    color: $gold-light;
+
+    text-shadow:
+      0 3px 8px rgba(0, 0, 0, .7),
+      0 0 30px rgba(185, 164, 130, .15);
+  }
+
+  // ======================================
+  // DECORATION
+  // ======================================
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 22px auto;
+
+    color: $gold-light;
+    font-size: 28px;
+
+    span {
+      width: 100px;
+      height: 1px;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        $gold-light
+      );
+
+      &:last-child {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  // ======================================
+  // DESCRIPTION
+  // ======================================
+
+  &__text {
+    margin-bottom: 35px;
+
+    font-family: $font-title;
+    font-size: clamp(25px, 2.2vw, 34px);
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    color: $white;
+
+    text-shadow: 0 2px 8px #000;
+  }
+
+  // ======================================
+  // BUTTONS
+  // ======================================
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    .button {
+      min-width: 180px;
+      min-height: 48px;
+    }
+  }
+}
+
+
+// ========================================
+// FACTS — MAGIC GLASS GRID
+// ========================================
+
+@media (max-width: 960px) {
+
+  .facts {
+    width: 100%;
+
+    &__inner {
+      position: relative;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      grid-template-rows:
+        repeat(2, minmax(100px, auto));
+
+      gap: 0;
+
+      padding: 25px 15px;
+
+      box-sizing: border-box;
+
+      // GLASS BORDER
+
+      border: 1px solid rgba(205, 225, 255, .75);
+      border-radius: 28px;
+
+      background-color: rgba(20, 39, 72, .48);
+
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+
+      box-shadow:
+        0 0 12px rgba(190, 215, 255, .12),
+        inset 0 0 20px rgba(190, 215, 255, .05);
+
+      // ==================================
+      // CENTER DIVIDERS
+      // ==================================
+
+      background-image:
+
+        // HORIZONTAL BORDER
+
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(232, 199, 133, .7) 15%,
+          rgba(232, 199, 133, .85) 46%,
+          transparent 49%,
+          transparent 51%,
+          rgba(232, 199, 133, .85) 54%,
+          rgba(232, 199, 133, .7) 85%,
+          transparent 100%
+        ),
+
+        // VERTICAL BORDER
+
+        linear-gradient(
+          180deg,
+          transparent 0%,
+          rgba(232, 199, 133, .7) 15%,
+          rgba(232, 199, 133, .85) 46%,
+          transparent 49%,
+          transparent 51%,
+          rgba(232, 199, 133, .85) 54%,
+          rgba(232, 199, 133, .7) 85%,
+          transparent 100%
+        );
+
+      background-size:
+        100% 1px,
+        1px 100%;
+
+      background-position: center;
+      background-repeat: no-repeat;
+
+      // ==================================
+      // CENTER STAR
+      // ==================================
+
+      &::before {
+        content: "✦";
+
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        z-index: 5;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 42px;
+        height: 42px;
+
+        transform: translate(-50%, -50%);
+
+        color: #ffe6a6;
+
+        font-size: 30px;
+
+        background: #182b4a;
+
+        border-radius: 50%;
+
+        text-shadow:
+          0 0 8px #e8c785,
+          0 0 18px rgba(232, 199, 133, .9),
+          0 0 28px rgba(232, 199, 133, .5);
+
+        pointer-events: none;
+      }
+
+      // REMOVE OLD DIVIDER
+
+      &::after {
+        display: none;
+      }
+    }
+
+    // ====================================
+    // FACTS ITEMS
+    // ====================================
+
+    &__item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 15px;
+
+      min-width: 0;
+
+      padding: 20px 12px;
+
+      border: none;
+    }
+
+    // ====================================
+    // ICONS
+    // ====================================
+
+    &__icon {
+      flex-shrink: 0;
+
+      width: 48px;
+      height: 48px;
+
+      color: #e8c785;
+
+      filter: drop-shadow(
+        0 0 5px rgba(232, 199, 133, .2)
+      );
+    }
+
+    // ====================================
+    // TEXT
+    // ====================================
+
+    &__content {
+      min-width: 0;
+
+      strong {
+        display: block;
+
+        color: #f2dfb9;
+
+        font-family: $font-title;
+        font-size: 27px;
+        font-weight: 600;
+      }
+
+      p {
+        margin-top: 3px;
+
+        color: #f0e7d9;
+
+        font-family: $font-title;
+        font-size: 17px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// TABLET — 639px
+// ========================================
+
+@media (max-width: 639px) {
+
+  .facts {
+
+    &__inner {
+      grid-template-rows:
+        repeat(2, minmax(90px, auto));
+
+      padding: 18px 8px;
+
+      border-radius: 22px;
+
+      &::before {
+        width: 34px;
+        height: 34px;
+
+        font-size: 24px;
+      }
+    }
+
+    &__item {
+      gap: 8px;
+
+      padding: 15px 7px;
+    }
+
+    &__icon {
+      width: 35px;
+      height: 35px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// SMALL MOBILE — 480px
+// ========================================
+
+@media (max-width: 480px) {
+
+  .facts {
+
+    &__inner {
+      padding: 16px 6px;
+
+      &::before {
+        width: 30px;
+        height: 30px;
+
+        font-size: 22px;
+      }
+    }
+
+    &__item {
+      gap: 6px;
+
+      padding: 12px 5px;
+    }
+
+    &__icon {
+      width: 32px;
+      height: 32px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 20px;
+      }
+
+      p {
+        font-size: 13px;
+        line-height: 1.2;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// EXTRA SMALL MOBILE — 360px
+// ========================================
+
+@media (max-width: 360px) {
+
+  .facts {
+
+    &__inner {
+      padding: 15px 5px;
+
+      &::before {
+        width: 28px;
+        height: 28px;
+
+        font-size: 20px;
+      }
+    }
+
+    &__item {
+      gap: 5px;
+
+      padding: 12px 5px;
+    }
+
+    &__icon {
+      width: 29px;
+      height: 29px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 19px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+  }
+}
+// ========================================
+// FACTS — RESTORE GLASS DESIGN
+// ========================================
+
+.facts {
+  position: relative;
+
+  width: 100%;
+  flex-shrink: 0;
+
+  margin-top: auto;
+
+  background: transparent;
+  border: none;
+  box-shadow: none;
+
+  &__inner {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 0;
+    padding: 18px 15px;
+
+    border: 1px solid rgba(220, 235, 255, .55);
+    border-radius: 28px;
+
+    background: rgba(184, 213, 245, .025);
+
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+
+    box-shadow:
+      0 0 12px rgba(184, 213, 245, .18),
+      inset 0 1px 5px rgba(229, 232, 239, .2);
+
+    &::before {
+      content: "✧";
+
+      position: absolute;
+      top: 0;
+      left: 50%;
+
+      width: auto;
+      height: auto;
+
+      transform: translate(-50%, -50%);
+
+      color: $gold-light;
+      font-size: 25px;
+      line-height: 1;
+
+      background: transparent;
+
+      text-shadow: 0 0 10px $gold;
+
+      pointer-events: none;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: 15px;
+    padding: 5px 15px;
+
+    &:not(:last-child) {
+      border-right: 1px solid rgba(220, 235, 255, .3);
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+
+    &::after {
+      display: none;
+    }
+
+    strong {
+      display: block;
+
+      color: $gold-light;
+
+      font-family: $font-title;
+      font-size: 27px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    p {
+      margin-top: 4px;
+
+      color: $white;
+
+      font-family: $font-title;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+  }
+
+  &__content {
+    min-width: 0;
+  }
+
+  &__icon {
+    display: block;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    color: $gold-light;
+
+    filter: drop-shadow(
+      0 0 5px rgba(185, 164, 130, .25)
+    );
+  }
+}
+
+// ========================================
+// FACTS — 1200px
+// ========================================
+
+@media (max-width: 1200px) {
+  .facts {
+    &__item {
+      gap: 10px;
+      padding: 5px 10px;
+
+      strong {
+        font-size: 25px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+
+    &__icon {
+      width: 42px;
+      height: 42px;
+    }
+  }
+}
+
+// ========================================
+// FACTS — 1024px
+// ========================================
+
+@media (max-width: 1024px) {
+  .facts {
+    &__item {
+      gap: 8px;
+      padding: 5px 8px;
+
+      strong {
+        font-size: 23px;
+      }
+
+      p {
+        font-size: 15px;
+      }
+    }
+
+    &__icon {
+      width: 38px;
+      height: 38px;
+    }
+  }
+}
+
+// ========================================
+// FACTS — 960px
+// CENTER STAR AND DIVIDERS
+// ========================================
+
+@media (max-width: 960px) {
+  .facts {
+    &__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, 1fr);
+
+      gap: 0;
+      padding: 15px 10px;
+
+      background-color: rgba(184, 213, 245, .025);
+
+      background-image:
+        linear-gradient(
+          90deg,
+          transparent,
+          rgba(232, 199, 133, .75),
+          transparent
+        ),
+        linear-gradient(
+          180deg,
+          transparent,
+          rgba(232, 199, 133, .75),
+          transparent
+        );
+
+      background-size:
+        90% 1px,
+        1px 85%;
+
+      background-position: center;
+      background-repeat: no-repeat;
+
+      &::before {
+        content: "✦";
+
+        top: 50%;
+        left: 50%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 36px;
+        height: 36px;
+
+        padding: 0;
+
+        z-index: 5;
+
+        font-size: 26px;
+        color: #ffe6a6;
+
+        background: #182b4a;
+        border-radius: 50%;
+
+        text-shadow:
+          0 0 8px #e8c785,
+          0 0 18px rgba(232, 199, 133, .7);
+      }
+    }
+
+    &__item {
+      padding: 18px 12px;
+
+      &:nth-child(n) {
+        border: none;
+      }
+    }
+
+    &__icon {
+      width: 42px;
+      height: 42px;
+    }
+  }
+}
+
+// ========================================
+// FACTS — 639px
+// ========================================
+
+@media (max-width: 639px) {
+  .facts {
+    &__inner {
+      padding: 12px 8px;
+      border-radius: 22px;
+
+      &::before {
+        width: 30px;
+        height: 30px;
+        font-size: 22px;
+      }
+    }
+
+    &__item {
+      gap: 8px;
+      padding: 15px 8px;
+
+      strong {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+
+    &__icon {
+      width: 35px;
+      height: 35px;
+    }
+  }
+}
+
+// ========================================
+// FACTS — 480px
+// ========================================
+
+@media (max-width: 480px) {
+  .facts {
+    &__inner {
+      padding: 10px 5px;
+    }
+
+    &__item {
+      gap: 6px;
+      padding: 12px 8px;
+
+      strong {
+        font-size: 20px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+
+    &__icon {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+// ========================================
+// FACTS — 360px
+// ========================================
+
+@media (max-width: 360px) {
+  .facts {
+    &__item {
+      gap: 5px;
+      padding: 12px 6px;
+
+      strong {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    &__icon {
+      width: 26px;
+      height: 26px;
+    }
+  }
+}
+// ========================================
+// HERO BUTTONS — MAGIC GOLD & PURPLE
+// ========================================
+
+.hero__actions {
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+    min-height: 50px;
+
+    padding: 12px 25px;
+
+    border-radius: 50px;
+
+    font-family: $font-title;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+      background .35s ease,
+      color .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease,
+      transform .35s ease;
+
+    cursor: pointer;
+  }
+
+  // GOLD — BUY TICKET
+
+  .button--gold {
+    color: #49321b;
+
+    background: linear-gradient(
+      135deg,
+      #fff0c5 0%,
+      #e8c785 50%,
+      #d5a953 100%
+    );
+
+    border: 1px solid #f8dfaa;
+
+    box-shadow:
+      0 3px 12px rgba(232, 199, 133, .2),
+      inset 0 1px 3px rgba(255, 255, 255, .65);
+
+    &:hover {
+      color: #38230e;
+
+      background: linear-gradient(
+        135deg,
+        #fff8dc,
+        #f5d68e,
+        #e8bd69
+      );
+
+      border-color: #fff0c5;
+
+      box-shadow:
+        0 0 10px rgba(255, 224, 155, .8),
+        0 0 25px rgba(232, 199, 133, .55),
+        0 0 45px rgba(232, 199, 133, .25);
+
+      transform: translateY(-3px);
+    }
+  }
+
+  // PURPLE — CHOOSE PROGRAM
+
+  .button--outline {
+    color: #f6e6ff;
+
+    background: linear-gradient(
+      135deg,
+      rgba(125, 67, 177, .65),
+      rgba(69, 35, 112, .8)
+    );
+
+    border: 1px solid rgba(218, 165, 255, .85);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+      0 0 10px rgba(174, 105, 235, .2),
+      inset 0 0 12px rgba(218, 165, 255, .12);
+
+    &:hover {
+      color: #fff5d9;
+
+      background: linear-gradient(
+        135deg,
+        rgba(160, 95, 210, .85),
+        rgba(91, 45, 145, .95)
+      );
+
+      border-color: #e7c2ff;
+
+      box-shadow:
+        0 0 10px rgba(218, 165, 255, .8),
+        0 0 25px rgba(174, 105, 235, .65),
+        0 0 45px rgba(174, 105, 235, .3);
+
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// KEYBOARD ACCESSIBILITY
+
+.hero__actions .button:focus-visible {
+  outline: 2px solid #ffe6ad;
+  outline-offset: 5px;
+}
+
+// CLICK
+
+.hero__actions .button:active {
+  transform: translateY(0);
+}
+
+// REDUCED MOTION
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__actions .button {
+    transition: none;
+  }
+}
+
+
+ // ========================================
+ // HERO BUTTONS — MAGIC GOLD & PURPLE
+ // ========================================
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 20px;
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 180px;
+    min-height: 50px;
+
+    padding: 12px 25px;
+
+    border-radius: 50px;
+
+    font-family: $font-title;
+    font-size: 17px;
+    font-weight: 600;
+
+    text-decoration: none;
+    text-align: center;
+
+    transition:
+      background .35s ease,
+      color .35s ease,
+      border-color .35s ease,
+      box-shadow .35s ease,
+      transform .35s ease;
+
+    cursor: pointer;
+  }
+
+  // ======================================
+  // GOLD — BUY TICKET
+  // ======================================
+
+  .button--gold {
+    color: #49321b;
+
+    background: linear-gradient(
+      135deg,
+      #fff0c5 0%,
+      #e8c785 50%,
+      #d5a953 100%
+    );
+
+    border: 1px solid #f8dfaa;
+
+    box-shadow:
+      0 3px 12px rgba(232, 199, 133, .2),
+      inset 0 1px 3px rgba(255, 255, 255, .65);
+
+    &:hover {
+      color: #38230e;
+
+      background: linear-gradient(
+        135deg,
+        #fff8dc,
+        #f5d68e,
+        #e8bd69
+      );
+
+      border-color: #fff0c5;
+
+      box-shadow:
+        0 0 10px rgba(255, 224, 155, .8),
+        0 0 25px rgba(232, 199, 133, .55),
+        0 0 45px rgba(232, 199, 133, .25);
+
+      transform: translateY(-3px);
+    }
+  }
+
+  // ======================================
+  // PURPLE — CHOOSE PROGRAM
+  // ======================================
+
+  .button--outline {
+    color: #f6e6ff;
+
+    background: linear-gradient(
+      135deg,
+      rgba(125, 67, 177, .65),
+      rgba(69, 35, 112, .8)
+    );
+
+    border: 1px solid rgba(218, 165, 255, .85);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    box-shadow:
+      0 0 10px rgba(174, 105, 235, .2),
+      inset 0 0 12px rgba(218, 165, 255, .12);
+
+    &:hover {
+      color: #fff5d9;
+
+      background: linear-gradient(
+        135deg,
+        rgba(160, 95, 210, .85),
+        rgba(91, 45, 145, .95)
+      );
+
+      border-color: #e7c2ff;
+
+      box-shadow:
+        0 0 10px rgba(218, 165, 255, .8),
+        0 0 25px rgba(174, 105, 235, .65),
+        0 0 45px rgba(174, 105, 235, .3);
+
+      transform: translateY(-3px);
+    }
+  }
+}
+
+// ========================================
+// FOCUS
+// ========================================
+
+.hero__actions .button:focus-visible {
+  outline: 2px solid #ffe6ad;
+  outline-offset: 5px;
+}
+
+// ========================================
+// ACTIVE
+// ========================================
+
+.hero__actions .button:active {
+  transform: translateY(0);
+}
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__actions .button {
+    transition: none;
+  }
+}
+// ========================================
+// FACTS — NEW MAGIC ICONS
+// ========================================
+
+.facts {
+
+  &__item {
+    gap: 15px;
+    min-width: 0;
+  }
+
+  &__icon {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+      0 0 8px rgba(232, 199, 133, .35)
+    );
+
+    transition: filter .3s ease;
+  }
+
+  &__item:hover &__icon {
+    filter: drop-shadow(
+      0 0 12px rgba(232, 199, 133, .8)
+    );
+  }
+
+  &__content {
+
+    strong {
+      font-family: $font-title;
+      font-size: 25px;
+      font-weight: 600;
+      line-height: 1.1;
+
+      color: $gold-light;
+    }
+
+    p {
+      margin-top: 5px;
+
+      font-family: $font-title;
+      font-size: 19px;
+      line-height: 1.2;
+
+      color: $white;
+    }
+  }
+}
+
+// ========================================
+// 1200px
+// ========================================
+
+@media (max-width: 1200px) {
+  .facts {
+
+    &__icon {
+      width: 55px;
+      height: 55px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 22px;
+      }
+
+      p {
+        font-size: 17px;
+      }
+    }
+  }
+}
+
+// ========================================
+// 960px
+// ========================================
+
+@media (max-width: 960px) {
+  .facts {
+
+    &__icon {
+      width: 60px;
+      height: 60px;
+    }
+  }
+}
+
+// ========================================
+// 639px
+// ========================================
+
+@media (max-width: 639px) {
+  .facts {
+
+    &__item {
+      flex-direction: column;
+      justify-content: center;
+
+      gap: 8px;
+
+      text-align: center;
+    }
+
+    &__icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 20px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+// ========================================
+// 480px
+// ========================================
+
+@media (max-width: 480px) {
+  .facts {
+
+    &__icon {
+      width: 45px;
+      height: 45px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 18px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}
+
+// ========================================
+// 360px
+// ========================================
+
+@media (max-width: 360px) {
+  .facts {
+
+    &__icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    &__content {
+
+      strong {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  }
+}

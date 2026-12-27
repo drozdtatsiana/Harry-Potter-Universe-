@@ -1,0 +1,1375 @@
+@use "vars" as *;
+
+// ========================================
+// THEMATIC LOCATIONS
+// ========================================
+
+.magic-world .locations {
+  --gold: #e8bd70;
+  --gold-light: #ffe6a6;
+
+  --purple: #321641;
+  --purple-dark: #251133;
+  --purple-light: #624578;
+
+  --cream: #f6dfad;
+  --description: #e8d5aa;
+
+  // CARD DIMENSIONS
+
+  --card-width: 300px;
+  --card-height: 390px;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  padding: 75px 0 65px;
+
+  overflow: hidden;
+
+  // ======================================
+  // SECTION BACKGROUND
+  // ======================================
+
+  &.section {
+    background-color: #0b1428;
+
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(8, 15, 32, .12),
+        rgba(8, 15, 32, .18)
+      ),
+      url("../images/locations-bg.png");
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  // ======================================
+  // GOLDEN SECTION BORDERS
+  // ======================================
+
+  &::before,
+  &::after {
+    content: "";
+
+    position: absolute;
+    z-index: 10;
+
+    left: 0;
+    width: 100%;
+    height: 2px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #bd8a42 15%,
+      #ffe8a5 50%,
+      #bd8a42 85%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 8px rgba(232, 189, 112, .6),
+      0 0 18px rgba(232, 189, 112, .25);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  // ======================================
+  // CONTAINER
+  // ======================================
+
+  > .container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 45px;
+  }
+
+  // ======================================
+  // SECTION HEADER
+  // STANDARD: 14 / 50 / 19
+  // ======================================
+
+  &__header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
+  }
+
+  // EYEBROW — 14 PX
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: var(--gold);
+
+    span {
+      font-size: 17px;
+      color: var(--gold-light);
+    }
+  }
+
+  // HEADING — 50 PX
+
+  &__heading {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    text-align: center;
+
+    color: var(--cream);
+    text-shadow: none;
+  }
+
+  // ======================================
+  // DECORATION — GOLDEN OWL
+  // ======================================
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 520px;
+    height: 50px;
+
+    margin: 18px auto 16px;
+
+    color: var(--gold);
+    pointer-events: none;
+  }
+
+  &__line {
+    display: block;
+
+    flex: 1 1 0;
+
+    min-width: 0;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--gold) 100%
+    );
+
+    &:last-child {
+      background: linear-gradient(
+        90deg,
+        var(--gold) 0%,
+        transparent 100%
+      );
+    }
+  }
+
+  &__bird {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 105px;
+    min-width: 105px;
+    height: 48px;
+
+    color: var(--gold);
+
+    filter: drop-shadow(
+      0 0 7px rgba(232, 189, 112, .2)
+    );
+  }
+
+  // SUBTITLE — 19 PX
+
+  &__subtitle {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: var(--cream);
+  }
+
+  // ======================================
+  // CAROUSEL
+  // ======================================
+
+  &__carousel {
+    position: relative;
+
+    width: 100%;
+  }
+
+  &__viewport {
+    position: relative;
+
+    width: 100%;
+
+    overflow: hidden;
+
+    padding: 35px 0;
+  }
+
+  &__track {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    width: max-content;
+    min-width: 100%;
+
+    padding: 10px 8px;
+
+    transition:
+      transform .85s cubic-bezier(.22, .61, .36, 1);
+
+    will-change: transform;
+  }
+
+  // ======================================
+  // CARD — STABLE DIMENSIONS
+  // ======================================
+
+  &__card {
+    --frame-x: 16px;
+    --frame-y: 18px;
+
+    position: relative;
+
+    flex: 0 0 var(--card-width);
+
+    width: var(--card-width);
+    height: var(--card-height);
+    min-width: 0;
+
+    perspective: 1800px;
+    perspective-origin: center;
+
+    border: none;
+    outline: none;
+    border-radius: 14px;
+
+    background: transparent;
+    box-shadow: none;
+
+    filter: brightness(.92);
+
+    transition:
+      filter .7s ease-in-out;
+
+    cursor: pointer;
+
+    // ACTIVE CARD
+
+    &.is-active {
+      z-index: 5;
+
+      filter: brightness(1);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 5px;
+    }
+  }
+
+  // ======================================
+  // CARD INNER — 3D FLIP
+  // ======================================
+
+  &__card-inner {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    transform: rotateY(0deg);
+
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+
+    transition:
+      transform 1.2s cubic-bezier(.45, .05, .25, 1);
+
+    will-change: transform;
+  }
+
+  // ======================================
+  // FLIPPED CARD
+  // ======================================
+
+  &__card.is-flipped .locations__card-inner {
+    transform: rotateY(180deg);
+  }
+
+  // ======================================
+  // FRONT AND BACK
+  // ======================================
+
+  &__front,
+  &__back {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    border: none;
+    border-radius: 100px;
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  // ======================================
+  // FRONT
+  // ======================================
+
+  &__front {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    transform: rotateY(0deg);
+
+    // GOLDEN FRAME
+
+    &::after {
+      content: "";
+
+      position: absolute;
+      z-index: 5;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      background-image:
+        url("../images/src/location-card-inactive.png");
+
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    // DARK OVERLAY
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      z-index: 2;
+
+      left: 12%;
+      bottom: 5%;
+
+      width: 76%;
+      height: 65%;
+
+      pointer-events: none;
+
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(8, 10, 24, .18) 30%,
+        rgba(8, 10, 24, .65) 70%,
+        rgba(8, 10, 24, .88) 100%
+      );
+
+      border-radius: 0 0 30px 30px;
+    }
+  }
+
+  // ======================================
+  // ACTIVE GOLDEN FRAME
+  // ======================================
+
+  &__card.is-active .locations__front::after {
+    background-image:
+      url("../images/src/location-card-active-ornate.png");
+  }
+
+  // ======================================
+  // PICTURE — AVIF / WEBP / JPEG
+  // ======================================
+
+  &__picture {
+    position: absolute;
+    z-index: 1;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    pointer-events: none;
+  }
+
+  // ======================================
+  // IMAGE — DEFAULT / INACTIVE
+  // ======================================
+
+  &__image {
+    position: absolute;
+    z-index: 1;
+
+    top: 11.538%;
+    left: 15%;
+
+    display: block;
+
+    width: 77%;
+    height: 83.333%;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: none;
+    border-radius: 25px;
+
+    filter: brightness(.85) saturate(.85);
+
+    transition:
+      left .7s ease-in-out,
+      width .7s ease-in-out,
+      filter .7s ease-in-out;
+  }
+
+  // ======================================
+  // ACTIVE IMAGE
+  // ======================================
+
+  &__card.is-active .locations__image {
+    left: 14%;
+
+    width: 75%;
+
+    filter: brightness(.92) saturate(.9);
+  }
+
+  // ======================================
+  // IMAGE HOVER
+  // ======================================
+
+  @media (hover: hover) {
+    &__card:hover .locations__image {
+      filter: brightness(.95) saturate(.95);
+    }
+  }
+
+  // ======================================
+  // FRONT TITLE
+  // ======================================
+
+  &__front-title {
+    position: absolute;
+    z-index: 6;
+
+    left: calc(var(--frame-x) + 12px);
+    right: calc(var(--frame-x) + 12px);
+    bottom: calc(var(--frame-y) + 28px);
+
+    margin: 0;
+    padding: 0 6px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.15;
+
+    text-align: center;
+
+    color: #fff0c9;
+
+    text-shadow:
+      0 2px 8px rgba(0, 0, 0, .9);
+  }
+
+  // ======================================
+  // BACK
+  // ======================================
+
+  &__back {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+      calc(var(--frame-y) + 42px)
+      calc(var(--frame-x) + 26px);
+
+    transform: rotateY(180deg);
+
+    overflow: hidden;
+
+    background:
+      radial-gradient(
+        ellipse at center,
+        rgba(110, 62, 135, .85),
+        transparent 80%
+      ),
+      linear-gradient(
+        145deg,
+        #4a215d,
+        var(--purple-dark)
+      );
+
+    box-sizing: border-box;
+
+    // GOLDEN FRAME
+
+    &::after {
+      content: "";
+
+      position: absolute;
+      z-index: 4;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      background-image:
+        url("../images/src/location-card-inactive.png");
+
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+  }
+
+  // ACTIVE BACK FRAME
+
+  &__card.is-active .locations__back::after {
+    background-image:
+      url("../images/src/location-card-active-ornate.png");
+  }
+
+  // ======================================
+  // BACK CONTENT
+  // ======================================
+
+  &__back > * {
+    position: relative;
+    z-index: 3;
+
+    max-width: 100%;
+
+    overflow-wrap: break-word;
+  }
+
+  &__crest {
+    display: none;
+  }
+
+  // BACK LABEL
+
+  &__back-label {
+    margin-bottom: 15px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--gold-light);
+
+    text-align: center;
+  }
+
+  // BACK TITLE
+
+  &__title {
+    width: 100%;
+
+    margin: 0 0 16px;
+    padding: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.12;
+
+    text-align: center;
+
+    color: var(--cream);
+
+    overflow-wrap: break-word;
+  }
+
+  // BACK DESCRIPTION
+
+  &__description {
+    width: 100%;
+    max-width: 220px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    text-align: center;
+
+    color: var(--description);
+  }
+
+  // BACK DIVIDER
+
+  &__divider {
+    margin-top: 15px;
+
+    color: var(--gold-light);
+
+    font-size: 20px;
+
+    text-shadow:
+      0 0 10px rgba(232, 189, 112, .6);
+  }
+
+  // ======================================
+  // INACTIVE CARD TEXT
+  // ======================================
+
+  &__card:not(.is-active) {
+
+    .locations__front-title {
+      bottom: 50px;
+
+      font-size: 1.1em;
+
+      transform: translateX(6px);
+    }
+
+    .locations__back > * {
+      position: relative;
+
+      left: 8px;
+      top: -23px;
+    }
+
+    .locations__back-label {
+      font-size: 12px;
+    }
+
+    .locations__title {
+      font-size: 30px;
+      line-height: 1.15;
+    }
+
+    .locations__description {
+      font-size: 15px;
+      line-height: 1.55;
+    }
+  }
+
+  // ======================================
+  // ACTIVE CARD TEXT
+  // ======================================
+
+  &__card.is-active {
+
+    .locations__front-title {
+      bottom: 75px;
+
+      font-size: 1.5em;
+      font-weight: 600;
+      line-height: 1.15;
+
+      transform: translate(6px, -5px);
+    }
+  }
+
+  // ======================================
+  // ARROWS
+  // ======================================
+
+  &__arrow {
+    position: absolute;
+    z-index: 8;
+
+    top: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    background: #28143b;
+
+    color: var(--gold-light);
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition:
+      background .35s ease,
+      box-shadow .35s ease,
+      opacity .35s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--purple-light);
+
+      box-shadow:
+        0 0 15px rgba(232, 189, 112, .4);
+    }
+
+    &:disabled {
+      opacity: .35;
+
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    &--prev {
+      left: -20px;
+    }
+
+    &--next {
+      right: -20px;
+    }
+  }
+
+  // ======================================
+  // PAGINATION
+  // ======================================
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    width: 100%;
+
+    margin-top: 25px;
+  }
+
+  &__dot {
+    display: block;
+
+    flex: 0 0 11px;
+
+    width: 11px;
+    height: 11px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 1px solid rgba(232, 189, 112, .65);
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+    opacity: 1;
+
+    transition:
+      background .3s ease,
+      border-color .3s ease,
+      box-shadow .3s ease,
+      transform .3s ease;
+
+    &:hover {
+      border-color: var(--gold-light);
+
+      transform: scale(1.15);
+    }
+
+    &.is-active {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+
+      box-shadow:
+        0 0 10px rgba(232, 189, 112, .7);
+
+      transform: scale(1.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+  }
+
+  // ======================================
+  // HINT
+  // ======================================
+
+  &__hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 25px 0 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+
+    color: var(--description);
+
+    text-align: center;
+
+    span {
+      color: var(--gold-light);
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 1200
+// ========================================
+
+@media (max-width: 1200px) {
+
+  .magic-world .locations {
+
+    --card-width: 245px;
+    --card-height: 365px;
+
+    padding: 65px 0 55px;
+
+    > .container {
+      padding: 0 35px;
+    }
+
+    &__card {
+      --frame-x: 14px;
+      --frame-y: 16px;
+    }
+
+    &__back {
+      padding: 60px 35px;
+    }
+
+    &__card:not(.is-active) {
+
+      .locations__title {
+        font-size: 26px;
+      }
+
+      .locations__description {
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 1024
+// ========================================
+
+@media (max-width: 1024px) {
+
+  .magic-world .locations {
+
+    --card-width: 230px;
+    --card-height: 350px;
+
+    > .container {
+      padding: 0 30px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 960
+// ========================================
+
+@media (max-width: 960px) {
+
+  .magic-world .locations {
+
+    &__track {
+      gap: 18px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 780
+// ========================================
+
+@media (max-width: 780px) {
+
+  .magic-world .locations {
+
+    --card-width: 220px;
+    --card-height: 340px;
+
+    padding: 55px 0 45px;
+
+    > .container {
+      padding: 0 25px;
+    }
+
+    &__card {
+      --frame-x: 12px;
+      --frame-y: 14px;
+    }
+
+    &__back {
+      padding: 55px 30px;
+    }
+
+    &__title {
+      font-size: 23px;
+    }
+
+    &__description {
+      font-size: 12px;
+    }
+
+    &__card:not(.is-active) {
+
+      .locations__title {
+        font-size: 23px;
+      }
+
+      .locations__description {
+        font-size: 12px;
+      }
+    }
+
+    &__arrow {
+      width: 38px;
+      height: 38px;
+
+      font-size: 20px;
+
+      &--prev {
+        left: -15px;
+      }
+
+      &--next {
+        right: -15px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 767
+// ========================================
+
+@media (max-width: 767px) {
+
+  .magic-world .locations {
+
+    &__header {
+      margin-bottom: 32px;
+    }
+
+    &__subtitle {
+      max-width: 450px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 639
+// HEADER STANDARD: 12 / 38 / 17
+// ========================================
+
+@media (max-width: 639px) {
+
+  .magic-world .locations {
+
+    padding: 50px 0 40px;
+
+    // SECTION HEADER
+
+    &__eyebrow {
+      gap: 10px;
+
+      margin-bottom: 14px;
+
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    &__heading {
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    // OWL
+
+    &__decoration {
+      max-width: 340px;
+      height: 42px;
+
+      gap: 16px;
+
+      margin: 14px auto 12px;
+    }
+
+    &__bird {
+      width: 85px;
+      min-width: 85px;
+      height: 40px;
+    }
+
+    // CAROUSEL
+
+    &__track {
+      gap: 16px;
+    }
+
+    &__viewport {
+      padding: 25px 0;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 480
+// HEADER STANDARD: 12 / 34 / 16
+// ========================================
+
+@media (max-width: 480px) {
+
+  .magic-world .locations {
+
+    --card-width: 205px;
+    --card-height: 315px;
+
+    padding: 45px 0;
+
+    > .container {
+      padding: 0 18px;
+    }
+
+    // SECTION HEADER
+
+    &__heading {
+      font-size: 34px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
+    }
+
+    &__decoration {
+      max-width: 280px;
+      height: 38px;
+
+      gap: 12px;
+
+      margin: 12px auto 10px;
+    }
+
+    &__bird {
+      width: 80px;
+      min-width: 80px;
+      height: 37px;
+    }
+
+    // CARDS
+
+    &__card {
+      --frame-x: 10px;
+      --frame-y: 12px;
+    }
+
+    &__image {
+      border-radius: 20px;
+    }
+
+    &__back {
+      padding: 48px 25px;
+    }
+
+    &__title {
+      font-size: 21px;
+    }
+
+    &__description {
+      max-width: 180px;
+
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    &__front-title {
+      bottom: calc(var(--frame-y) + 22px);
+
+      font-size: 20px;
+    }
+
+    &__card:not(.is-active),
+    &__card.is-active {
+
+      .locations__front-title {
+        bottom: 40px;
+
+        font-size: 20px;
+
+        transform: none;
+      }
+
+      .locations__title {
+        font-size: 21px;
+      }
+
+      .locations__description {
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .locations__back > * {
+        top: 0;
+        left: 0;
+      }
+
+      .locations__back-label {
+        margin-bottom: 10px;
+
+        font-size: 10px;
+      }
+    }
+
+    // ARROWS
+
+    &__arrow {
+      width: 32px;
+      height: 32px;
+
+      &--prev {
+        left: -12px;
+      }
+
+      &--next {
+        right: -12px;
+      }
+    }
+
+    // PAGINATION
+
+    &__pagination {
+      gap: 9px;
+    }
+
+    &__dot {
+      flex-basis: 9px;
+
+      width: 9px;
+      height: 9px;
+    }
+
+    // HINT
+
+    &__hint {
+      gap: 7px;
+
+      font-size: 13px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 360
+// HEADER STANDARD: 11 / 30 / 15
+// ========================================
+
+@media (max-width: 360px) {
+
+  .magic-world .locations {
+
+    --card-width: 195px;
+    --card-height: 300px;
+
+    > .container {
+      padding: 0 12px;
+    }
+
+    // SECTION HEADER
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    &__heading {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    &__decoration {
+      max-width: 240px;
+    }
+
+    &__bird {
+      width: 72px;
+      min-width: 72px;
+      height: 34px;
+    }
+
+    // CARDS
+
+    &__front-title {
+      font-size: 18px;
+    }
+
+    &__title {
+      font-size: 19px;
+    }
+
+    &__description {
+      font-size: 10px;
+    }
+
+    &__card:not(.is-active),
+    &__card.is-active {
+
+      .locations__front-title {
+        font-size: 18px;
+      }
+
+      .locations__title {
+        font-size: 19px;
+      }
+
+      .locations__description {
+        font-size: 11px;
+      }
+    }
+
+    &__arrow {
+      width: 29px;
+      height: 29px;
+
+      font-size: 17px;
+    }
+  }
+}
+
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .magic-world .locations {
+
+    scroll-behavior: auto;
+
+    &__track,
+    &__card,
+    &__card-inner,
+    &__image,
+    &__arrow,
+    &__dot {
+      transition: none;
+      animation: none;
+    }
+  }
+}

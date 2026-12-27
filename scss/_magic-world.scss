@@ -1,0 +1,30 @@
+@use "vars" as *;
+
+// ========================================
+// MAGIC WORLD
+// ========================================
+
+.magic-world {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-width: 0;
+
+  background: #101626;
+
+  .locations,
+  .activities,
+  .workshops,
+  .events,
+  .gallery,
+  .information,
+  .reviews,
+  .faq,
+  .contacts {
+    position: relative;
+
+    background: transparent;
+    border: none;
+  }
+}

@@ -1,0 +1,66 @@
+// ========================================
+// HERO — RESPONSIVE BACKGROUND
+// ========================================
+
+@media (min-width: 1921px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center center;
+  }
+}
+
+@media (max-width: 1920px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 1440px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center top;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center 70px;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero {
+    background-size: 100% auto;
+    background-position: center 70px;
+  }
+}

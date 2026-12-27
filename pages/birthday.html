@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="День рождения в мире волшебства: праздничные программы, банкетные залы и мастер-классы.">
+  <title>День рождения — Вселенная Гарри Поттера</title>
+  <link rel="stylesheet" href="css/style.min.css">
+</head>
+<body id="top">
+  <div class="wrapper">
+    <!--=include header.html -->
+
+    <main class="main birthday-page">
+      <svg class="birthday-page__symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="birthday-page-owl" viewBox="0 0 100 46">
+          <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M50 17C36 4 15 3 3 8C15 12 20 25 36 29L43 26M50 17C64 4 85 3 97 8C85 12 80 25 64 29L57 26"/>
+            <path d="M40 14L43 7L50 12L57 7L60 14Q65 29 50 40Q35 29 40 14Z"/>
+            <circle cx="45" cy="19" r="3"/><circle cx="55" cy="19" r="3"/>
+            <path d="M47 25L50 29L53 25ZM8 9L36 23M92 9L64 23"/>
+          </g>
+        </symbol>
+      </svg>
+
+      <!-- HERO -->
+      <section class="birthday-page__hero" aria-labelledby="birthday-page-title">
+        <picture class="birthday-page__background">
+          <source srcset="images/birthday-hero.avif" type="image/avif">
+          <source srcset="images/birthday-hero.webp" type="image/webp">
+          <img src="images/birthday-hero.jpg" alt="" fetchpriority="high" decoding="async">
+        </picture>
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <div class="birthday-page__hero-content">
+            <p class="birthday-page__eyebrow">✧ ВОЛШЕБНЫЙ ПРАЗДНИК ✧</p>
+
+            <h1 id="birthday-page-title">
+              <span>День рождения</span>
+              <span>в мире волшебства</span>
+            </h1>
+
+            <div class="birthday-page__hero-decoration" aria-hidden="true">
+              <span></span>
+              <span>✦</span>
+              <span></span>
+            </div>
+
+            <p class="birthday-page__hero-text">
+              Подари имениннику незабываемое
+              приключение в мире магии
+            </p>
+
+            <a class="birthday-page__button" href="#birthday-form">
+              Обсудить праздник <span aria-hidden="true">⟶</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM -->
+      <section class="birthday-page__section" aria-labelledby="birthday-program">
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <header class="birthday-page__header">
+            <p class="birthday-page__eyebrow">✧ ПРОГРАММА ✧</p>
+            <h2 id="birthday-program">Праздник в волшебном мире</h2>
+            <div class="birthday-page__decoration" aria-hidden="true"><span></span><svg><use href="#birthday-page-owl"/></svg><span></span></div>
+            <p class="birthday-page__subtitle">Четыре шага к незабываемому приключению</p>
+          </header>
+          <ol class="birthday-page__steps birthday-page__grid--four">
+            <li class="birthday-page__step">
+              <picture><source srcset="images/birthday-step-friends.avif" type="image/avif"><source srcset="images/birthday-step-friends.webp" type="image/webp"><img src="images/birthday-step-friends.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><span>1</span><h3>Соберите команду друзей</h3></div>
+            </li>
+            <li class="birthday-page__step">
+              <picture><source srcset="images/birthday-step-quest.avif" type="image/avif"><source srcset="images/birthday-step-quest.webp" type="image/webp"><img src="images/birthday-step-quest.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><span>2</span><h3>Отправьтесь в интерактивное приключение</h3></div>
+            </li>
+            <li class="birthday-page__step">
+              <picture><source srcset="images/birthday-step-workshop.avif" type="image/avif"><source srcset="images/birthday-step-workshop.webp" type="image/webp"><img src="images/birthday-step-workshop.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><span>3</span><h3>Создайте волшебный сувенир</h3></div>
+            </li>
+            <li class="birthday-page__step">
+              <picture><source srcset="images/birthday-step-banquet.avif" type="image/avif"><source srcset="images/birthday-step-banquet.webp" type="image/webp"><img src="images/birthday-step-banquet.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><span>4</span><h3>Отметьте праздник на банкете</h3></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PACKAGES -->
+      <section class="birthday-page__section" aria-labelledby="birthday-packages">
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <header class="birthday-page__header">
+            <p class="birthday-page__eyebrow">✧ ПАКЕТЫ ✧</p>
+            <h2 id="birthday-packages">Выберите формат праздника</h2>
+            <div class="birthday-page__decoration" aria-hidden="true"><span></span><svg><use href="#birthday-page-owl"/></svg><span></span></div>
+            <p class="birthday-page__subtitle">Именинник бесплатно в составе пакета</p>
+          </header>
+          <div class="magic-world birthday-page__packages-scope">
+            <div class="birthday__packages">
+              <article class="birthday__card birthday__card--standard">
+                <picture class="birthday__card-picture" aria-hidden="true">
+                  <source srcset="images/birthday-standard-v2.avif" type="image/avif">
+                  <source srcset="images/birthday-standard-v2.webp" type="image/webp">
+                  <img class="birthday__card-image" src="images/birthday-standard-v2.png" alt="" loading="lazy" decoding="async">
+                </picture>
+                <div class="birthday__card-content">
+                  <h3 class="birthday__card-title">Стандарт</h3>
+                  <div class="birthday__card-divider" aria-hidden="true"><span></span>✦<span></span></div>
+                  <ul class="birthday__card-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>7 детей + именинник</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3 5 5 6-2 1-5 3-5 6v3m10-18v3c0 3-3 5-5 6 2 1 5 3 5 6v3"/></svg>3 часа</li>
+                  </ul>
+                  <p class="birthday__price">от 52 500 ₽</p>
+                  <button type="button" class="birthday__card-button" data-birthday-open="standard" aria-label="Подробнее о пакете Стандарт" aria-haspopup="dialog" aria-controls="birthday-modal">Подробнее</button>
+                </div>
+              </article>
+              <article class="birthday__card birthday__card--premium">
+                <picture class="birthday__card-picture" aria-hidden="true">
+                  <source srcset="images/birthday-premium-v2.avif" type="image/avif">
+                  <source srcset="images/birthday-premium-v2.webp" type="image/webp">
+                  <img class="birthday__card-image" src="images/birthday-premium-v2.png" alt="" loading="lazy" decoding="async">
+                </picture>
+                <div class="birthday__card-content">
+                  <h3 class="birthday__card-title">Премиум</h3>
+                  <div class="birthday__card-divider" aria-hidden="true"><span></span>✦<span></span></div>
+                  <ul class="birthday__card-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>7 детей + именинник</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3 5 5 6-2 1-5 3-5 6v3m10-18v3c0 3-3 5-5 6 2 1 5 3 5 6v3"/></svg>4 часа</li>
+                  </ul>
+                  <p class="birthday__price">от 72 000 ₽</p>
+                  <button type="button" class="birthday__card-button" data-birthday-open="premium" aria-label="Подробнее о пакете Премиум" aria-haspopup="dialog" aria-controls="birthday-modal">Подробнее</button>
+                </div>
+              </article>
+              <article class="birthday__card birthday__card--vip">
+                <picture class="birthday__card-picture" aria-hidden="true">
+                  <source srcset="images/birthday-vip-v2.avif" type="image/avif">
+                  <source srcset="images/birthday-vip-v2.webp" type="image/webp">
+                  <img class="birthday__card-image" src="images/birthday-vip-v2.png" alt="" loading="lazy" decoding="async">
+                </picture>
+                <div class="birthday__card-content">
+                  <h3 class="birthday__card-title">ВИП</h3>
+                  <div class="birthday__card-divider" aria-hidden="true"><span></span>✦<span></span></div>
+                  <ul class="birthday__card-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>15 детей + именинник</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3 5 5 6-2 1-5 3-5 6v3m10-18v3c0 3-3 5-5 6 2 1 5 3 5 6v3"/></svg>4,5 часа</li>
+                  </ul>
+                  <p class="birthday__price">от 114 000 ₽</p>
+                  <button type="button" class="birthday__card-button" data-birthday-open="vip" aria-label="Подробнее о пакете ВИП" aria-haspopup="dialog" aria-controls="birthday-modal">Подробнее</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HALLS -->
+      <section class="birthday-page__section" aria-labelledby="birthday-halls">
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <header class="birthday-page__header">
+            <p class="birthday-page__eyebrow">✧ БАНКЕТНЫЕ ЗАЛЫ ✧</p>
+            <h2 id="birthday-halls">Выберите зал для праздника</h2>
+            <div class="birthday-page__decoration" aria-hidden="true"><span></span><svg><use href="#birthday-page-owl"/></svg><span></span></div>
+            <p class="birthday-page__subtitle">Уютное пространство для волшебного дня рождения</p>
+          </header>
+          <div class="birthday-page__halls">
+           <!-- HALL 1 — ТАЙНАЯ КОМНАТА -->
+
+<article class="birthday-page__hall">
+
+  <picture>
+
+    <source
+      srcset="images/birthday-hall-secret.avif"
+      type="image/avif"
+    >
+
+    <source
+      srcset="images/birthday-hall-secret.webp"
+      type="image/webp"
+    >
+
+    <img
+      src="images/birthday-hall-secret.jpg"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    >
+
+  </picture>
+
+  <div>
+
+    <h3>Тайная комната</h3>
+
+    <strong>20,51 м²</strong>
+
+    <p>До 15 гостей</p>
+
+  </div>
+
+</article>
+            <article class="birthday-page__hall">
+              <picture><source srcset="images/birthday-hall-ministry.avif" type="image/avif"><source srcset="images/birthday-hall-ministry.webp" type="image/webp"><img src="images/birthday-hall-ministry.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><h3>Министерство Магии</h3><strong>27,45 м²</strong><p>До 20 гостей</p></div>
+            </article>
+            <article class="birthday-page__hall">
+              <picture><source srcset="images/birthday-hall-ball.avif" type="image/avif"><source srcset="images/birthday-hall-ball.webp" type="image/webp"><img src="images/birthday-hall-ball.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><h3>Святочный Бал</h3><strong>31,30 м²</strong><p>До 20 гостей</p></div>
+            </article>
+            <article class="birthday-page__hall">
+              <picture><source srcset="images/birthday-hall-sweets.avif" type="image/avif"><source srcset="images/birthday-hall-sweets.webp" type="image/webp"><img src="images/birthday-hall-sweets.jpg" alt="" loading="lazy" decoding="async"></picture>
+              <div><h3>Хогсмид: Сладкое королевство</h3><strong>36,24 м²</strong><p>До 25 гостей</p></div>
+            </article>
+          </div>
+          <p class="birthday-page__note">Доступность залов уточняется при бронировании. Вместимость ориентировочная. Изображения залов иллюстративные.</p>
+          <div class="birthday-page__equipment">
+            <article><h3>Оснащение каждого зала</h3><p>Столы, стулья, кулер, микроволновка.</p></article>
+            <article><h3>Возможные дополнения</h3><p>Диван, пуфики, колонка «Алиса».</p></article>
+            <article><h3>В перспективе</h3><p>Диско-шар, светомузыка, софиты и более мощная музыкальная колонка.</p></article>
+          </div>
+          <aside class="birthday-page__food">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v12a6 6 0 0 0 12 0V5M15 5v37M35 5c-5 4-6 13-6 22h6v15M35 5v22"/></svg>
+            <h3>Еда и напитки</h3>
+            <p>В банкетный зал можно принести свою еду, например пиццу, или самостоятельно заказать кейтеринг. У площадки нет собственной кухни, питание мы не предоставляем.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- WORKSHOPS -->
+      <section class="birthday-page__section" aria-labelledby="birthday-workshops">
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container">
+          <header class="birthday-page__header">
+            <p class="birthday-page__eyebrow">✧ ТВОРЧЕСТВО ✧</p>
+            <h2 id="birthday-workshops">Мастер-классы</h2>
+            <div class="birthday-page__decoration" aria-hidden="true"><span></span><svg><use href="#birthday-page-owl"/></svg><span></span></div>
+            <p class="birthday-page__subtitle">Выберите волшебный сувенир, который создадите своими руками</p>
+          </header>
+          <div class="birthday-page__grid--four birthday-page__workshops-grid">
+            <article class="birthday-page__workshop" data-birthday-workshop="wand">
+              <button type="button" class="birthday-page__flip" data-birthday-flip
+                      aria-label="Подробнее: Волшебная палочка" aria-expanded="false"
+                      aria-controls="birthday-flip-wand">
+                <span class="birthday-page__flip-face birthday-page__flip-front">
+                  <picture><source srcset="images/01-magic-wand-workshop.avif" type="image/avif"><source srcset="images/01-magic-wand-workshop.webp" type="image/webp"><img src="images/01-magic-wand-workshop.png" alt="" loading="lazy" decoding="async"></picture>
+                  <span class="birthday-page__flip-title">Волшебная палочка</span>
+                  <span class="birthday-page__flip-more">Подробнее <span aria-hidden="true">↻</span></span>
+                </span>
+                <span class="birthday-page__flip-face birthday-page__flip-back"
+                      id="birthday-flip-wand" aria-hidden="true">
+                  <span class="birthday-page__flip-title">Волшебная палочка</span>
+                  <span class="birthday-page__flip-text" id="birthday-flip-wand-description">Придумайте оформление, выберите цвета и создайте собственную волшебную палочку.</span>
+                  <span class="birthday-page__flip-facts">
+                    <span>От 4 лет</span><span>20–30 минут</span>
+                  </span>
+                  <span class="birthday-page__flip-more">Назад <span aria-hidden="true">↻</span></span>
+                </span>
+              </button>
+            </article>
+            <article class="birthday-page__workshop" data-birthday-workshop="potion">
+              <button type="button" class="birthday-page__flip" data-birthday-flip
+                      aria-label="Подробнее: Зельеварение" aria-expanded="false"
+                      aria-controls="birthday-flip-potion">
+                <span class="birthday-page__flip-face birthday-page__flip-front">
+                  <picture><source srcset="images/02-potion-workshop.avif" type="image/avif"><source srcset="images/02-potion-workshop.webp" type="image/webp"><img src="images/02-potion-workshop.jpg" alt="" loading="lazy" decoding="async"></picture>
+                  <span class="birthday-page__flip-title">Зельеварение</span>
+                  <span class="birthday-page__flip-more">Подробнее <span aria-hidden="true">↻</span></span>
+                </span>
+                <span class="birthday-page__flip-face birthday-page__flip-back"
+                      id="birthday-flip-potion" aria-hidden="true">
+                  <span class="birthday-page__flip-title">Зельеварение</span>
+                  <span class="birthday-page__flip-text" id="birthday-flip-potion-description">Под руководством ведущего смешайте ингредиенты и наблюдайте за волшебными превращениями.</span>
+                  <span class="birthday-page__flip-facts">
+                    <span>От 4 лет</span><span>20–30 минут</span>
+                  </span>
+                  <span class="birthday-page__flip-more">Назад <span aria-hidden="true">↻</span></span>
+                </span>
+              </button>
+            </article>
+            <article class="birthday-page__workshop" data-birthday-workshop="soap">
+              <button type="button" class="birthday-page__flip" data-birthday-flip
+                      aria-label="Подробнее: Мыловарение" aria-expanded="false"
+                      aria-controls="birthday-flip-soap">
+                <span class="birthday-page__flip-face birthday-page__flip-front">
+                  <picture><source srcset="images/03-magic-soap-workshop.avif" type="image/avif"><source srcset="images/03-magic-soap-workshop.webp" type="image/webp"><img src="images/03-magic-soap-workshop.jpg" alt="" loading="lazy" decoding="async"></picture>
+                  <span class="birthday-page__flip-title">Мыловарение</span>
+                  <span class="birthday-page__flip-more">Подробнее <span aria-hidden="true">↻</span></span>
+                </span>
+                <span class="birthday-page__flip-face birthday-page__flip-back"
+                      id="birthday-flip-soap" aria-hidden="true">
+                  <span class="birthday-page__flip-title">Мыловарение</span>
+                  <span class="birthday-page__flip-text" id="birthday-flip-soap-description">Выберите форму, цвет и аромат и создайте необычное мыло своими руками.</span>
+                  <span class="birthday-page__flip-facts">
+                    <span>От 4 лет</span><span>20–30 минут</span>
+                  </span>
+                  <span class="birthday-page__flip-more">Назад <span aria-hidden="true">↻</span></span>
+                </span>
+              </button>
+            </article>
+            <article class="birthday-page__workshop" data-birthday-workshop="letter">
+              <button type="button" class="birthday-page__flip" data-birthday-flip
+                      aria-label="Подробнее: Письмо из Хогвартса" aria-expanded="false"
+                      aria-controls="birthday-flip-letter">
+                <span class="birthday-page__flip-face birthday-page__flip-front">
+                  <picture><source srcset="images/04-hogwarts-letter-workshop.avif" type="image/avif"><source srcset="images/04-hogwarts-letter-workshop.webp" type="image/webp"><img src="images/04-hogwarts-letter-workshop.jpg" alt="" loading="lazy" decoding="async"></picture>
+                  <span class="birthday-page__flip-title">Письмо из Хогвартса</span>
+                  <span class="birthday-page__flip-more">Подробнее <span aria-hidden="true">↻</span></span>
+                </span>
+                <span class="birthday-page__flip-face birthday-page__flip-back"
+                      id="birthday-flip-letter" aria-hidden="true">
+                  <span class="birthday-page__flip-title">Письмо из Хогвартса</span>
+                  <span class="birthday-page__flip-text" id="birthday-flip-letter-description">Оформите собственное письмо из волшебного мира и запечатайте конверт печатью.</span>
+                  <span class="birthday-page__flip-facts">
+                    <span>От 4 лет</span><span>20–30 минут</span>
+                  </span>
+                  <span class="birthday-page__flip-more">Назад <span aria-hidden="true">↻</span></span>
+                </span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORM -->
+      <section class="birthday-page__section birthday-page__booking" id="birthday-form" aria-labelledby="birthday-booking">
+        <canvas class="birthday-page__canvas" aria-hidden="true"></canvas>
+        <div class="container birthday-page__booking-grid">
+          <div class="birthday-page__booking-info">
+            <p class="birthday-page__eyebrow">✧ СОВИНАЯ ПОЧТА ✧</p>
+            <h2 id="birthday-booking">Обсудим ваш праздник?</h2>
+            <p>Оставьте телефон и расскажите о компании. Если дата ещё не выбрана, укажите примерный период.</p>
+            <p class="birthday-page__notice">Заявка не бронирует дату. Формат и условия согласуем с вами отдельно.</p>
+            <picture class="birthday-page__letter"><source srcset="images/birthday-letter.avif" type="image/avif"><source srcset="images/birthday-letter.webp" type="image/webp"><img src="images/birthday-letter.jpg" alt="" loading="lazy" decoding="async"></picture>
+          </div>
+          <div class="birthday-page__form-card">
+            <h3>Расскажите о празднике</h3>
+            <form class="birthday-page__form" id="birthday-request">
+              <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="30" required></label>
+              <label>Имя<input name="name" autocomplete="name" placeholder="Например, Анна" maxlength="100" required></label>
+              <label>Дата или примерный период<input name="date" placeholder="15 июня или пока не определились" maxlength="100" required></label>
+              <label>Возраст именинника<input name="age" type="number" min="1" max="120" step="1" placeholder="Например, 8" required></label>
+              <div class="birthday-page__form-row">
+                <label>Число детей<input name="children" type="number" min="0" step="1" required></label>
+                <label>Число взрослых<input name="adults" type="number" min="0" step="1" required></label>
+              </div>
+              <label>Пакет<select name="package" required><option value="">Выберите пакет</option><option value="standard">Стандарт</option><option value="premium">Премиум</option><option value="vip">VIP</option><option value="undecided">Пока не определились</option></select></label>
+              <label>Пожелания (необязательно)<textarea name="comment" rows="3" maxlength="1000" placeholder="Расскажите о пожеланиях"></textarea></label>
+              <div class="birthday-page__consent">
+                <input id="birthday-consent" name="consent" type="checkbox" required>
+                <div><label for="birthday-consent">Я принимаю условия документов:</label> <a href="https://harrypotterpark.ru/oferta" target="_blank" rel="noopener noreferrer" data-rules-open aria-controls="offer-dialog">оферты</a>, <a href="https://harrypotterpark.ru/agreement" target="_blank" rel="noopener noreferrer" data-rules-open aria-controls="agreement-dialog">пользовательского соглашения</a> и <a href="https://harrypotterpark.ru/privacy" target="_blank" rel="noopener noreferrer" data-rules-open aria-controls="privacy-dialog">политики обработки персональных данных</a>.</div>
+              </div>
+              <label class="birthday-page__consent"><input name="marketing" type="checkbox"><span>Согласен(на) на рекламные и информационные рассылки.</span></label>
+              <p class="birthday-page__form-note">Кнопка подготовит письмо в вашем почтовом приложении. Отправка выполняется в нём.</p>
+              <button class="birthday-page__button" type="submit">Обсудить день рождения</button>
+              <button class="birthday-page__button birthday-page__button--outline" type="button" data-birthday-copy>Скопировать заявку</button>
+              <p class="birthday-page__status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+
+    <!-- BIRTHDAY MODAL — общий компонент -->
+    <dialog
+      class="birthday-modal"
+      id="birthday-modal"
+      aria-labelledby="birthday-modal-title"
+      aria-describedby="birthday-modal-info"
+    >
+      <!-- CLOSE BUTTON -->
+      <button
+        class="birthday-modal__close"
+        type="button"
+        aria-label="Закрыть окно"
+        data-birthday-close
+      >
+        ×
+      </button>
+      <!-- PARCHMENT CONTENT -->
+      <div class="birthday-modal__paper">
+        <!-- ========================================
+             MODAL HEADER
+        ======================================== -->
+        <header class="birthday-modal__header">
+          <h2
+            class="birthday-modal__title"
+            id="birthday-modal-title"
+          ></h2>
+          <div class="birthday-modal__theme">
+            <span aria-hidden="true">✦</span>
+            <p id="birthday-modal-theme"></p>
+            <span aria-hidden="true">✦</span>
+          </div>
+          <p
+            class="birthday-modal__info"
+            id="birthday-modal-info"
+          ></p>
+        </header>
+        <!-- ========================================
+             PRICES
+        ======================================== -->
+        <div class="birthday-modal__prices">
+          <!-- WEEKDAY -->
+          <div class="birthday-modal__price">
+            <span>
+              Будни —
+            </span>
+            <strong
+              id="birthday-modal-weekday"
+            ></strong>
+          </div>
+          <!-- WEEKEND -->
+          <div class="birthday-modal__price">
+            <span>
+              Выходные —
+            </span>
+            <strong
+              id="birthday-modal-weekend"
+            ></strong>
+          </div>
+        </div>
+        <!-- ========================================
+             DECORATIVE DIVIDER
+        ======================================== -->
+        <div
+          class="birthday-modal__decoration"
+          aria-hidden="true"
+        >
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+        <!-- ========================================
+             PROGRAM
+        ======================================== -->
+        <h3 class="birthday-modal__heading">
+          Что входит в праздник
+        </h3>
+        <ul
+          class="birthday-modal__list"
+          id="birthday-modal-list"
+        >
+          <!-- Список услуг формируется через JavaScript -->
+        </ul>
+        <!-- ========================================
+             DECORATIVE DIVIDER
+        ======================================== -->
+        <div
+          class="birthday-modal__decoration"
+          aria-hidden="true"
+        >
+          <span></span>
+          ✦
+          <span></span>
+        </div>
+        <!-- ========================================
+             ADDITIONAL INFORMATION
+        ======================================== -->
+        <p
+          class="birthday-modal__extra"
+          id="birthday-modal-extra"
+        ></p>
+      </div>
+    </dialog>
+
+    <!--=include footer.html -->
+  </div>
+ 
+
+  <script src="js/main.min.js" defer></script>
+  <script src="js/birthday-page.js" defer></script>
+</body>
+</html>

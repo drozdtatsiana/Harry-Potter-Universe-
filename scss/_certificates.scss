@@ -1,0 +1,1334 @@
+// ========================================
+// CERTIFICATES — ПОДАРОЧНЫЕ СЕРТИФИКАТЫ
+// ========================================
+
+.magic-world .certificates {
+  --gold: #e8bd70;
+  --gold-light: #ffe6a6;
+  --cream: #f6dfad;
+  --description: #f0e2c8;
+  --accent: #f0cf88;
+  --muted-gold: #c5a36a;
+
+  --dark: #080f20;
+  --purple: #321641;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  padding: 80px 0 85px;
+
+  // ======================================
+  // SECTION BACKGROUND
+  // ======================================
+
+  background-color: var(--dark);
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(8, 15, 32, .48) 0%,
+      rgba(8, 15, 32, .42) 50%,
+      rgba(8, 15, 32, .55) 100%
+    ),
+    url("../images/certificates-bg.png");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  font-family: "Manrope", sans-serif;
+  color: var(--cream);
+
+  scroll-margin-top: 100px;
+
+  // ======================================
+  // GOLDEN SECTION BORDERS
+  // ======================================
+
+  &::before,
+  &::after {
+    content: "";
+
+    position: absolute;
+    z-index: 5;
+
+    left: 0;
+    right: 0;
+
+    height: 2px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      #bd8a42 15%,
+      #ffe8a5 50%,
+      #bd8a42 85%,
+      transparent 100%
+    );
+
+    box-shadow:
+      0 0 8px rgba(232, 189, 112, .6),
+      0 0 18px rgba(232, 189, 112, .25);
+  }
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+
+  // ======================================
+  // CONTAINER
+  // ======================================
+
+  &__container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1260px;
+
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  // ======================================
+  // SECTION HEADER
+  // STANDARD: 14 / 50 / 19
+  // ======================================
+
+  &__header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    margin: 0 auto 38px;
+
+    text-align: center;
+  }
+
+  // EYEBROW — 14 PX
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin: 0 0 18px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+    text-align: center;
+
+    color: var(--gold);
+
+    span {
+      flex-shrink: 0;
+      font-size: 17px;
+      color: var(--gold-light);
+    }
+  }
+
+  // HEADING — 50 PX
+
+  &__heading {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    text-align: center;
+
+    color: var(--cream);
+
+    text-shadow: none;
+  }
+
+  // ======================================
+  // DECORATION — GOLDEN OWL
+  // ======================================
+
+  &__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 520px;
+    height: 50px;
+
+    margin: 18px auto 16px;
+
+    color: var(--gold);
+
+    pointer-events: none;
+  }
+
+  &__line {
+    display: block;
+
+    flex: 1 1 0;
+
+    min-width: 0;
+    height: 1px;
+
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--gold) 100%
+    );
+
+    &:last-child {
+      background: linear-gradient(
+        90deg,
+        var(--gold) 0%,
+        transparent 100%
+      );
+    }
+  }
+
+  &__bird {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 105px;
+    min-width: 105px;
+    max-width: 105px;
+    height: 48px;
+
+    color: var(--gold);
+
+    filter: drop-shadow(
+      0 0 7px rgba(232, 189, 112, .2)
+    );
+  }
+
+  // SUBTITLE — 19 PX
+
+  &__subtitle {
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+
+    color: var(--cream);
+  }
+
+  // ======================================
+  // MAIN CONTENT
+  // ======================================
+
+  &__inner {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 45px;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  // ======================================
+  // MAGIC BOOK
+  // ======================================
+
+  &__visual {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+  }
+
+  // ======================================
+  // PICTURE — AVIF / WEBP / PNG
+  // ======================================
+
+  &__picture {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 740px;
+
+    margin: 0;
+    padding: 0;
+  }
+
+  // MAGIC BOOK IMAGE
+
+  &__image {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+    max-width: 740px;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+      0 0 20px rgba(232, 189, 112, .15)
+    );
+
+    transition:
+      filter 1.2s ease-in-out;
+  }
+
+  // ======================================
+  // MAGIC BOOK GLOW
+  // ======================================
+
+  &__glow {
+    position: absolute;
+    z-index: 0;
+
+    top: 48%;
+    left: 50%;
+
+    width: 85%;
+    height: 65%;
+
+    transform: translate(-50%, -50%);
+
+    background: radial-gradient(
+      ellipse,
+      rgba(255, 215, 125, .28) 0%,
+      rgba(184, 110, 255, .15) 35%,
+      transparent 72%
+    );
+
+    filter: blur(35px);
+
+    pointer-events: none;
+
+    animation:
+      certificate-glow
+      5s ease-in-out infinite;
+  }
+
+  // IMAGE HOVER
+
+  @media (hover: hover) {
+
+    &__visual:hover .certificates__image {
+      filter:
+        drop-shadow(
+          0 0 15px rgba(255, 215, 125, .35)
+        )
+        drop-shadow(
+          0 0 35px rgba(170, 105, 240, .2)
+        );
+    }
+  }
+
+  // MAGIC EFFECT
+
+  &__magic {
+    position: absolute;
+    z-index: 3;
+
+    inset: 0;
+
+    pointer-events: none;
+  }
+
+  // ======================================
+  // TEXT CONTENT
+  // ======================================
+
+  &__content {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+
+    padding: 15px 0;
+
+    &::before {
+      content: "";
+
+      position: absolute;
+      z-index: -1;
+
+      inset: -35px -45px;
+
+      background: radial-gradient(
+        ellipse at center,
+        rgba(8, 12, 27, .88) 0%,
+        rgba(8, 12, 27, .65) 45%,
+        transparent 78%
+      );
+
+      pointer-events: none;
+    }
+  }
+
+  // ======================================
+  // DECORATIVE LABEL
+  // ======================================
+
+  &__label {
+    position: relative;
+    isolation: isolate;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 54px;
+
+    padding: 14px 32px;
+    margin: 0 0 25px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 1.5px;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    color: var(--accent);
+
+    text-shadow:
+      0 0 5px rgba(232, 189, 112, .4),
+      0 0 12px rgba(232, 189, 112, .25);
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 21px;
+
+      color: var(--gold-light);
+
+      text-shadow:
+        0 0 5px rgba(255, 230, 166, .6),
+        0 0 12px rgba(232, 189, 112, .4);
+    }
+  }
+
+  // ======================================
+  // GOLDEN LABEL FRAME
+  // ======================================
+
+  &__label-frame {
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    max-width: none;
+    height: 100%;
+
+    pointer-events: none;
+
+    filter:
+      drop-shadow(
+        0 0 3px rgba(232, 189, 112, .75)
+      )
+      drop-shadow(
+        0 0 8px rgba(232, 189, 112, .4)
+      );
+
+    path:first-child {
+      fill: rgba(25, 12, 35, .85);
+
+      stroke: var(--gold-light);
+      stroke-width: 1.5;
+    }
+
+    path:last-child {
+      stroke: var(--gold);
+      stroke-width: 1;
+    }
+  }
+
+  // ======================================
+  // DESCRIPTION — WARM PARCHMENT
+  // ======================================
+
+  &__description {
+    width: 100%;
+    max-width: 550px;
+
+    margin: 0 0 16px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.65;
+
+    color: var(--description);
+
+    text-shadow:
+      0 2px 5px rgba(0, 0, 0, .65);
+
+    strong {
+      font-weight: 700;
+
+      color: var(--accent);
+
+      text-shadow:
+        0 0 8px rgba(240, 207, 136, .25);
+    }
+  }
+
+  // ======================================
+  // ADVANTAGES
+  // ======================================
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    margin: 24px 0 30px;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    color: var(--description);
+
+    text-shadow:
+      0 2px 5px rgba(0, 0, 0, .6);
+
+    span {
+      flex-shrink: 0;
+
+      font-size: 27px;
+      line-height: 1.2;
+
+      color: var(--gold-light);
+
+      text-shadow:
+        0 0 5px var(--gold-light),
+        0 0 12px var(--gold),
+        0 0 20px rgba(232, 189, 112, .3);
+
+      animation:
+        certificate-bright-star
+        3s ease-in-out infinite;
+    }
+
+    &:nth-child(2) span {
+      animation-delay: -1s;
+    }
+
+    &:nth-child(3) span {
+      animation-delay: -2s;
+    }
+  }
+
+  // ======================================
+  // GOLDEN BUTTON — BRIGHT VERSION
+  // ======================================
+
+  &__button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 420px;
+    min-height: 64px;
+
+    padding: 14px 30px;
+
+    border: 1px solid #ffe6a6;
+    border-radius: 40px;
+
+    // BRIGHT GOLDEN GRADIENT
+
+    background: linear-gradient(
+      110deg,
+      #fff0c8 0%,
+      #ffd078 50%,
+      #ffe6a6 100%
+    );
+
+    // GOLDEN GLOW
+
+    box-shadow:
+      0 0 8px rgba(255, 215, 125, .9),
+      0 0 20px rgba(255, 183, 65, .55),
+      0 0 35px rgba(255, 157, 30, .25),
+      inset 0 0 15px rgba(255, 255, 255, .4);
+
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: var(--purple);
+
+    transition:
+      transform .4s ease,
+      box-shadow .7s ease-in-out;
+
+    span {
+      font-size: 28px;
+      line-height: 1;
+
+      transition:
+        transform .4s ease;
+    }
+
+    // BUTTON SHINE
+
+    &::before {
+      content: "";
+
+      position: absolute;
+
+      top: -50%;
+      left: -100%;
+
+      width: 45%;
+      height: 200%;
+
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .65),
+        transparent
+      );
+
+      transform: skewX(-25deg);
+
+      pointer-events: none;
+
+      animation:
+        certificate-shine
+        6s ease-in-out infinite;
+    }
+
+    // BUTTON HOVER
+
+    @media (hover: hover) {
+
+      &:hover {
+        transform: translateY(-3px);
+
+        box-shadow:
+          0 0 12px rgba(255, 230, 166, 1),
+          0 0 30px rgba(255, 183, 65, .8),
+          0 0 55px rgba(255, 157, 30, .45),
+          inset 0 0 15px rgba(255, 255, 255, .45);
+
+        span {
+          transform: translateX(5px);
+        }
+      }
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 5px;
+    }
+  }
+
+  // ======================================
+  // BOTTOM NOTE
+  // ======================================
+
+  &__note {
+    margin: 22px 0 0;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 21px;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: var(--muted-gold);
+
+    text-shadow:
+      0 0 10px rgba(232, 189, 112, .2);
+
+    span {
+      color: var(--gold-light);
+    }
+  }
+
+  // ======================================
+  // MAGIC PARTICLES
+  // ======================================
+
+  &__particles {
+    position: absolute;
+    z-index: 1;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+  }
+
+  &__particle {
+    position: absolute;
+
+    top: var(--y);
+    left: var(--x);
+
+    width: var(--size);
+    height: var(--size);
+
+    border-radius: 50%;
+
+    background: #fff4cf;
+
+    box-shadow:
+      0 0 4px #fff4cf,
+      0 0 8px #ffd478,
+      0 0 14px #ffb83d,
+      0 0 22px rgba(255, 157, 30, .7);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    animation:
+      certificate-magic-spark
+      var(--duration, 3s)
+      ease-in-out
+      var(--delay, 0s)
+      infinite;
+
+    // LARGE MAGIC STARS
+
+    &--star {
+      border-radius: 0;
+
+      background: transparent;
+      box-shadow: none;
+
+      &::before,
+      &::after {
+        content: "";
+
+        position: absolute;
+
+        top: 50%;
+        left: 50%;
+
+        background: #fff4cf;
+
+        border-radius: 50%;
+
+        transform: translate(-50%, -50%);
+
+        box-shadow:
+          0 0 5px #ffe6a6,
+          0 0 10px #ffb83d,
+          0 0 20px #ff9d24;
+      }
+
+      &::before {
+        width: 1.5px;
+        height: 12px;
+      }
+
+      &::after {
+        width: 12px;
+        height: 1.5px;
+      }
+    }
+  }
+}
+
+
+// ========================================
+// ANIMATION — MAGIC BOOK GLOW
+// ========================================
+
+@keyframes certificate-glow {
+
+  0%,
+  100% {
+    opacity: .45;
+
+    transform:
+      translate(-50%, -50%)
+      scale(.95);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%)
+      scale(1.12);
+  }
+}
+
+
+// ========================================
+// ANIMATION — BUTTON SHINE
+// ========================================
+
+@keyframes certificate-shine {
+
+  0%,
+  65% {
+    left: -100%;
+  }
+
+  85%,
+  100% {
+    left: 150%;
+  }
+}
+
+
+// ========================================
+// ANIMATION — GOLDEN STARS
+// ========================================
+
+@keyframes certificate-bright-star {
+
+  0%,
+  100% {
+    opacity: .7;
+
+    text-shadow:
+      0 0 5px #ffe6a6,
+      0 0 10px rgba(232, 189, 112, .4);
+  }
+
+  50% {
+    opacity: 1;
+
+    text-shadow:
+      0 0 8px #fff4cf,
+      0 0 16px #e8bd70,
+      0 0 25px rgba(232, 189, 112, .6);
+  }
+}
+
+
+// ========================================
+// ANIMATION — MAGIC SPARKS
+// ========================================
+
+@keyframes certificate-magic-spark {
+
+  0% {
+    opacity: 0;
+
+    transform:
+      translate3d(0, 15px, 0)
+      scale(.3);
+  }
+
+  25% {
+    opacity: .6;
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate3d(var(--move-x, 0px), -15px, 0)
+      scale(1.3);
+  }
+
+  75% {
+    opacity: .5;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(var(--move-x, 0px), -60px, 0)
+      scale(.2);
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 1200 PX
+// ========================================
+
+@media (max-width: 1200px) {
+
+  .magic-world .certificates {
+
+    padding: 70px 0;
+
+    &__container {
+      padding: 0 35px;
+    }
+
+    &__inner {
+      gap: 30px;
+    }
+
+    &__label {
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    &__description {
+      font-size: 16px;
+    }
+
+    &__item {
+      font-size: 15px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 992 PX
+// ========================================
+
+@media (max-width: 992px) {
+
+  .magic-world .certificates {
+
+    &__inner {
+      grid-template-columns: minmax(0, 1fr);
+
+      gap: 15px;
+    }
+
+    &__visual {
+      max-width: 650px;
+
+      margin: 0 auto;
+    }
+
+    &__picture {
+      max-width: 650px;
+    }
+
+    &__content {
+      max-width: 650px;
+
+      margin: 0 auto;
+
+      text-align: center;
+    }
+
+    &__label {
+      margin: 0 auto 25px;
+    }
+
+    &__description {
+      margin: 0 auto 16px;
+    }
+
+    &__list {
+      align-items: flex-start;
+
+      width: fit-content;
+
+      margin: 25px auto 30px;
+
+      text-align: left;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 767 PX
+// ========================================
+
+@media (max-width: 767px) {
+
+  .magic-world .certificates {
+
+    padding: 55px 0;
+
+    &__container {
+      padding: 0 20px;
+    }
+
+    // SECTION HEADER
+
+    &__header {
+      margin-bottom: 32px;
+    }
+
+    &__subtitle {
+      max-width: 450px;
+    }
+
+    // MAIN CONTENT
+
+    &__label {
+      gap: 10px;
+
+      padding: 12px 20px;
+
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    &__description {
+      font-size: 15px;
+    }
+
+    &__item {
+      font-size: 14px;
+
+      span {
+        font-size: 22px;
+      }
+    }
+
+    &__button {
+      min-height: 56px;
+
+      font-size: 16px;
+    }
+
+    &__note {
+      font-size: 17px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 639 PX
+// HEADER STANDARD: 12 / 38 / 17
+// ========================================
+
+@media (max-width: 639px) {
+
+  .magic-world .certificates {
+
+    padding: 50px 0 40px;
+
+    // SECTION HEADER
+
+    &__eyebrow {
+      gap: 10px;
+
+      margin-bottom: 14px;
+
+      font-size: 12px;
+      letter-spacing: 3px;
+    }
+
+    &__heading {
+      font-size: 38px;
+    }
+
+    &__subtitle {
+      font-size: 17px;
+    }
+
+    // GOLDEN OWL
+
+    &__decoration {
+      max-width: 340px;
+      height: 42px;
+
+      gap: 16px;
+
+      margin: 14px auto 12px;
+    }
+
+    &__bird {
+      width: 85px;
+      min-width: 85px;
+      max-width: 85px;
+      height: 40px;
+    }
+
+    // MAIN CONTENT
+
+    &__inner {
+      gap: 10px;
+    }
+
+    &__content::before {
+      inset: -25px -20px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 480 PX
+// HEADER STANDARD: 12 / 34 / 16
+// ========================================
+
+@media (max-width: 480px) {
+
+  .magic-world .certificates {
+
+    padding: 45px 0;
+
+    &__container {
+      padding: 0 16px;
+    }
+
+    // SECTION HEADER
+
+    &__heading {
+      font-size: 34px;
+    }
+
+    &__subtitle {
+      font-size: 16px;
+    }
+
+    &__decoration {
+      max-width: 280px;
+      height: 38px;
+
+      gap: 12px;
+
+      margin: 12px auto 10px;
+    }
+
+    &__bird {
+      width: 80px;
+      min-width: 80px;
+      max-width: 80px;
+      height: 37px;
+    }
+
+    // MAIN CONTENT
+
+    &__label {
+      gap: 8px;
+
+      padding: 12px 20px;
+
+      font-size: 11px;
+      letter-spacing: .5px;
+
+      span {
+        font-size: 17px;
+      }
+    }
+
+    &__description {
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    &__item {
+      gap: 10px;
+
+      font-size: 13px;
+
+      span {
+        font-size: 18px;
+      }
+    }
+
+    &__button {
+      gap: 16px;
+
+      width: 100%;
+      max-width: 320px;
+      min-height: 54px;
+
+      font-size: 14px;
+
+      span {
+        font-size: 24px;
+      }
+    }
+
+    &__note {
+      font-size: 15px;
+    }
+  }
+}
+
+
+// ========================================
+// RESPONSIVE — 360 PX
+// HEADER STANDARD: 11 / 30 / 15
+// ========================================
+
+@media (max-width: 360px) {
+
+  .magic-world .certificates {
+
+    &__container {
+      padding: 0 12px;
+    }
+
+    // SECTION HEADER
+
+    &__eyebrow {
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    &__heading {
+      font-size: 30px;
+    }
+
+    &__subtitle {
+      font-size: 15px;
+    }
+
+    // GOLDEN OWL
+
+    &__decoration {
+      max-width: 240px;
+    }
+
+    &__bird {
+      width: 72px;
+      min-width: 72px;
+      max-width: 72px;
+      height: 34px;
+    }
+
+    // MAIN CONTENT
+
+    &__label {
+      padding: 10px 16px;
+
+      font-size: 11px;
+    }
+
+    &__description {
+      font-size: 13px;
+    }
+
+    &__item {
+      font-size: 12px;
+    }
+
+    &__button {
+      gap: 12px;
+
+      padding: 12px 20px;
+
+      min-height: 50px;
+    }
+
+    &__note {
+      font-size: 14px;
+    }
+  }
+}
+
+
+// ========================================
+// REDUCED MOTION
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+  .magic-world .certificates {
+
+    scroll-behavior: auto;
+
+    &__glow,
+    &__particle,
+    &__item span,
+    &__button::before {
+      animation: none;
+    }
+
+    &__particle {
+      opacity: .35;
+    }
+
+    &__image,
+    &__button,
+    &__button span {
+      transition: none;
+    }
+  }
+}
